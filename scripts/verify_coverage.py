@@ -17,6 +17,10 @@ def main():
     registered = set(CASES)
     missing = sorted(set(expected) - registered)
     extra = sorted(registered - set(expected))
+    group_mismatch = []
+    for name in sorted(set(expected) & registered):
+        if CASES[name].group != expected[name]["group"]:
+            group_mismatch.append((name, expected[name]["group"], CASES[name].group))
     by_group = {}
     for name, meta in expected.items():
         g = meta["group"]
@@ -29,13 +33,22 @@ def main():
     print(f"registered {len(registered)} / {len(expected)} ops")
     for g in sorted(by_group):
         info = by_group[g]
-        print(f"  {g:12s} {info['done']:3d}/{info['total']:3d}" + (f"  missing: {', '.join(info['missing'][:8])}" + (" ..." if len(info['missing']) > 8 else "") if info["missing"] else ""))
+        tail = ""
+        if info["missing"]:
+            tail = f"  missing: {', '.join(info['missing'][:8])}" + (" ..." if len(info["missing"]) > 8 else "")
+        print(f"  {g:12s} {info['done']:3d}/{info['total']:3d}{tail}")
     if extra:
         print(f"  extra (not in OPS.md): {extra}")
+    if group_mismatch:
+        print("  group mismatches (manifest vs registered):")
+        for name, mg, cg in group_mismatch:
+            print(f"    {name}: manifest={mg} registered={cg}")
     if missing:
         print(f"MISSING ({len(missing)}): {', '.join(missing)}")
         return 1
     if extra:
+        return 1
+    if group_mismatch:
         return 1
     return 0
 

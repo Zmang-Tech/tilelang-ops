@@ -19,3527 +19,7764 @@
     {
       "name": "abs",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "abs_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "absolute",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "absolute_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "acos",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "acos_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "acosh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "acosh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "adaptive_max_pool2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "adaptive_max_pool2d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "adaptive_max_pool3d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "adaptive_max_pool3d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "add",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "add_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addbmm",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addbmm_",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addcdiv",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addcdiv_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addcmul",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addcmul_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addmm",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addmm_",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addmv",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addmv_",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "addr",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "affine_grid_generator",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "alias",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "alias_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "all",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "alpha_dropout",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "amax",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "amin",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "aminmax",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "angle",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "any",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arange",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arccos",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arccos_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arccosh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arccosh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arcsin",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arcsin_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arcsinh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arcsinh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arctan",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arctan2",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arctan2_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arctan_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arctanh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "arctanh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "argmax",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "argmin",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "as_strided",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "as_strided_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "as_strided_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "as_strided_scatter",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "asin",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "asin_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "asinh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "asinh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "atan",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "atan2",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "atan2_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "atan_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "atanh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "atanh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "avg_pool2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "avg_pool2d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "avg_pool3d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "avg_pool3d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "baddbmm",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "baddbmm_",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "batch_norm_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bernoulli",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bernoulli_",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "binary_cross_entropy",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "binary_cross_entropy_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "binary_cross_entropy_with_logits",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bincount",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_and",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_and_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_left_shift",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_left_shift_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_not",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_not_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_or",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_or_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_right_shift",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_right_shift_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_xor",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bitwise_xor_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "block_diag",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bmm",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "broadcast_tensors",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "bucketize",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cat",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cauchy",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cauchy_",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ceil",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ceil_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "celu",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "celu_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "channel_shuffle",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cholesky",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cholesky_inverse",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cholesky_solve",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clamp",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clamp_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clamp_max",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clamp_max_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clamp_min",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clamp_min_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clip",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clip_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "clone",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "col2im",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "complex",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "conj",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "conj_physical",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "conj_physical_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "constant_pad_nd",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "conv2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "convolution",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "convolution_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "copy_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "copysign",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "copysign_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cos",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cos_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cosh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cosh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "count_nonzero",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cudnn_batch_norm",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cudnn_batch_norm_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cummax",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cummin",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cumprod",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cumprod_",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cumsum",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "cumsum_",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "deg2rad",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "deg2rad_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "dense_dim",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "detach",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "diag",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "diag_embed",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "diagonal",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "diagonal_backward",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "diagonal_copy",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "diagonal_scatter",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "digamma",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "digamma_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "dim",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "dist",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "div",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "div_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "divide",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "divide_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "dot",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "dropout",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "elu",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "elu_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "elu_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "embedding",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "embedding_dense_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "empty",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "empty_like",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "empty_permuted",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "empty_strided",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "eq",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "eq_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "erf",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "erf_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "erfc",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "erfc_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "erfinv",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "erfinv_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "exp",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "exp2",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "exp2_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "exp_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "expand",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "expand_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "expm1",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "expm1_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "exponential",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "exponential_",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "eye",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_fft",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_fft2",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_fftn",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_fftshift",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_hfft",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_hfft2",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_hfftn",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_ifft",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_ifft2",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_ifftn",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_ifftshift",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_ihfft",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_ihfft2",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_ihfftn",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_irfft",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_irfft2",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_irfftn",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_rfft",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_rfft2",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fft_rfftn",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fill",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fill_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fix",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fix_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "flip",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "float_power_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "floor",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "floor_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "floor_divide",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "floor_divide_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fmax",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fmin",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fmod",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fmod_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "frac",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "frac_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "fractional_max_pool2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "frexp",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "full",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "full_like",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gather",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gcd",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gcd_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ge",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ge_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gelu",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gelu_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gelu_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "geometric",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "geometric_",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "glu",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "glu_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "greater",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "greater_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "greater_equal",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "greater_equal_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "grid_sampler_2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "grid_sampler_2d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "grid_sampler_3d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "grid_sampler_3d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gru",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gt",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "gt_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardshrink",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardsigmoid",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardsigmoid_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardsigmoid_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardswish",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardswish_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardswish_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardtanh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardtanh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hardtanh_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "heaviside",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "heaviside_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hinge_embedding_loss",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "histc",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "huber_loss",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "huber_loss_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hypot",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "hypot_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "i0",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "i0_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "igamma",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "igamma_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "igammac",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "igammac_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "im2col",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "imag",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_add",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_add_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_copy",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_copy_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_fill",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_fill_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_put",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_put_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_reduce",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_reduce_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "index_select",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "is_coalesced",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "is_complex",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "is_contiguous",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "is_non_overlapping_and_dense",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "is_pinned",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "is_same_size",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "is_strides_like_format",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "isfinite",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "isin",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "isinf",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "isnan",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "isneginf",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "isposinf",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "istft",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "item",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "kthvalue",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lcm",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lcm_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ldexp",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ldexp_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "le",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "le_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "leaky_relu",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "leaky_relu_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "leaky_relu_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lerp",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lerp_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "less",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "less_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "less_equal",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "less_equal_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lgamma",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lgamma_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lift",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lift_fresh",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lift_fresh_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_cholesky_ex",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_cross",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_eig",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_eigvals",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_householder_product",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_inv_ex",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_ldl_factor_ex",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_ldl_solve",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_lu",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_lu_factor_ex",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_lu_solve",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_matrix_exp",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_qr",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_solve_triangular",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linalg_vector_norm",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linear",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linear_backward",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "linspace",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log10",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log10_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log1p",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log1p_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log2",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log2_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log_normal",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log_normal_",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log_sigmoid_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "log_sigmoid_forward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logaddexp",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logaddexp2",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logcumsumexp",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logical_and",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logical_and_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logical_not",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logical_not_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logical_or",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logical_or_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logical_xor",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logical_xor_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logit",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logit_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logit_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logspace",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "logsumexp",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lstm",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lt",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lt_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "lu_unpack",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "margin_ranking_loss",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "masked_fill",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "masked_fill_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "masked_scatter",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "masked_scatter_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "masked_scatter_backward",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "masked_select",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "matmul",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "max",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "max_pool2d_with_indices",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "max_pool2d_with_indices_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "max_pool3d_with_indices",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "max_pool3d_with_indices_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "max_unpool2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "max_unpool3d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "maximum",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mean",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "median",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "meshgrid",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "min",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "minimum",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "miopen_batch_norm",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "miopen_batch_norm_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "miopen_rnn",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mish",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mish_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mish_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mkldnn_rnn_layer",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mkldnn_rnn_layer_backward",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mm",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mode",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mse_loss",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mse_loss_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mul",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mul_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "multi_margin_loss",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "multilabel_margin_loss_forward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "multinomial",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "multiply",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "multiply_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mv",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mvlgamma",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "mvlgamma_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "name",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nan_to_num",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nan_to_num_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nanmedian",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nansum",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "narrow",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "narrow_copy",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "native_batch_norm",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "native_batch_norm_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "native_dropout",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "native_dropout_backward",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "native_group_norm",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "native_group_norm_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "native_layer_norm",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "native_layer_norm_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ne",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ne_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "neg",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "neg_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "negative",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "negative_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "new_empty",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "new_empty_strided",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "new_full",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "new_ones",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "new_zeros",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nextafter",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nextafter_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nll_loss",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nll_loss2d_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nll_loss2d_forward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nll_loss_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nll_loss_forward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nonzero",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nonzero_numpy",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "nonzero_static",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "norm",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "normal",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "normal_",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "not_equal",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "not_equal_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "numel",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ones",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ones_like",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "ormqr",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "pad_sequence",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "pairwise_distance",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "pdist",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "permute",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "permute_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "pin_memory",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "pixel_shuffle",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "pixel_unshuffle",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "poisson",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "polar",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "polygamma",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "positive",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "pow",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "pow_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "prelu",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "prod",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "quantized_gru",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "quantized_lstm",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rad2deg",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rad2deg_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rand",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rand_like",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "randint",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "randint_like",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "randn",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "randn_like",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "randperm",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "real",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reciprocal",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reciprocal_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reflection_pad1d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reflection_pad1d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reflection_pad2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reflection_pad2d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reflection_pad3d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reflection_pad3d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "relu",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "relu6",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "relu_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "remainder",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "remainder_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "renorm",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "renorm_",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "repeat",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "repeat_interleave",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "replication_pad1d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "replication_pad1d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "replication_pad2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "replication_pad2d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "replication_pad3d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "replication_pad3d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "reshape",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "resize",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "resize_as",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "resize_as_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rnn_relu",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rnn_tanh",
       "group": "rnn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "roll",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rot90",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "round",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "round_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rrelu_with_noise",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rrelu_with_noise_",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rrelu_with_noise_backward",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rrelu_with_noise_functional",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rsqrt",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rsqrt_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "rsub",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "scalar_tensor",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "scatter",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "scatter_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "scatter_add",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "scatter_add_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "scatter_reduce",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "scatter_reduce_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "searchsorted",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "segment_reduce",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "select",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "select_backward",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "select_scatter",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "selu",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "selu_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "set_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sgn",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sgn_",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sigmoid",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sigmoid_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sigmoid_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sign",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sign_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "signbit",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "silu",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "silu_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "silu_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sin",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sin_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sinc",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sinc_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sinh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sinh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "size",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "slice",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "slice_backward",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "slice_scatter",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "smooth_l1_loss",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "smooth_l1_loss_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "soft_margin_loss",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "soft_margin_loss_backward",
       "group": "nn",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "softplus",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "softplus_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "softshrink",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sort",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sparse_dim",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_airy_ai",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_bessel_j0",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_bessel_j1",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_bessel_y0",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_bessel_y1",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_chebyshev_polynomial_t",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_chebyshev_polynomial_u",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_chebyshev_polynomial_v",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_chebyshev_polynomial_w",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_entr",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_erfcx",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_hermite_polynomial_h",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_hermite_polynomial_he",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_i0e",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_i1",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_i1e",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_laguerre_polynomial_l",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_legendre_polynomial_p",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_log_ndtr",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_modified_bessel_i0",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_modified_bessel_i1",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_modified_bessel_k0",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_modified_bessel_k1",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_ndtr",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_ndtri",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_scaled_modified_bessel_k0",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_scaled_modified_bessel_k1",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_shifted_chebyshev_polynomial_t",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_shifted_chebyshev_polynomial_u",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_shifted_chebyshev_polynomial_v",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_shifted_chebyshev_polynomial_w",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_spherical_bessel_j0",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_xlog1py",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "special_zeta",
       "group": "special",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "split",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "split_with_sizes",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "split_with_sizes_copy",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sqrt",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sqrt_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "square",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "square_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "squeeze",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "squeeze_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "stack",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "std",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "std_mean",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "stft",
       "group": "fft",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "storage_offset",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "stride",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sub",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sub_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "subtract",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "subtract_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sum",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "svd",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sym_constrain_range",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sym_constrain_range_for_size",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sym_numel",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sym_size",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sym_storage_offset",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "sym_stride",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "t",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "t_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "t_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "take",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tan",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tan_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tanh",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tanh_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tanh_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tensor_split",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "threshold",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "threshold_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "threshold_backward",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "to",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "topk",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "trace",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "transpose",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "transpose_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "transpose_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "triangular_solve",
       "group": "linalg",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tril",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tril_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "tril_indices",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "triu",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "triu_",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "triu_indices",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "true_divide",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "true_divide_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "trunc",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "trunc_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unbind",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unbind_copy",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unfold",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unfold_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unfold_copy",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "uniform",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "uniform_",
       "group": "random",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unique_consecutive",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unique_dim",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unsafe_chunk",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unsafe_split",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unsafe_split_with_sizes",
       "group": "indexing",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unsqueeze",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unsqueeze_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "unsqueeze_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "upsample_bicubic2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "upsample_bilinear2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "upsample_linear1d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "upsample_nearest1d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "upsample_nearest2d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "upsample_nearest2d_backward",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "upsample_nearest3d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "upsample_trilinear3d",
       "group": "spatial",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "var",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "var_mean",
       "group": "reduction",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "vdot",
       "group": "matmul",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "view",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "view_as_complex",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "view_as_real",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": false,
+      "cann_mode": "host",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "view_copy",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "where",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "xlogy",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "xlogy_",
       "group": "elementwise",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "zero",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "zero_",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "zeros",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     },
     {
       "name": "zeros_like",
       "group": "meta",
-      "status": "pending"
+      "status": "implemented",
+      "device_kernel": true,
+      "cann_mode": "kernel",
+      "backends": [
+        "cuda",
+        "cann"
+      ]
     }
+  ],
+  "implemented": 705,
+  "host_meta_ops": 49,
+  "device_kernel_ops": 656,
+  "devices": [
+    "cuda",
+    "cann"
   ]
 }

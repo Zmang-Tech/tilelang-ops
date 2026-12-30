@@ -111,6 +111,7 @@ class ElementwiseSpec:
     dtype: str = "float32"
     dtypes: Optional[tuple[str, ...]] = None
     out_dtype: Optional[str] = None
+    out_dtypes: Optional[tuple[str, ...]] = None
     shape: tuple[int, ...] = (1024,)
     shapes: Optional[tuple[tuple[int, ...], ...]] = None
     gens: tuple[str, ...] = ("normal",)
@@ -160,7 +161,12 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
         raise ValueError(f"{spec.name}: dtypes must have length {spec.arity}")
     in_dtypes = tuple(torch_dtype_of(d) for d in dtype_names)
     out_dtype_name = spec.out_dtype or (spec.dtype if spec.dtype != "float32" or spec.dtypes is None else dtype_names[-1])
-    out_dtype = torch_dtype_of(out_dtype_name)
+    num_outputs = spec.num_outputs if spec.num_outputs > 1 or spec.multi_output else 1
+    out_dtype_names = tuple(spec.out_dtypes) if spec.out_dtypes is not None else (out_dtype_name,) * num_outputs
+    if len(out_dtype_names) != num_outputs:
+        raise ValueError(f"{spec.name}: out_dtypes must have length {num_outputs}")
+    out_dtypes = tuple(torch_dtype_of(d) for d in out_dtype_names)
+    out_dtype = out_dtypes[0]
     in_names = tuple(spec.input_names[: spec.arity])
     gens = tuple(spec.gens) + ("normal",) * max(0, spec.arity - len(spec.gens))
     gen_kwargs = tuple(spec.gen_kwargs) + ({},) * max(0, spec.arity - len(spec.gen_kwargs))
@@ -168,7 +174,7 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
     n_out = n_in
     threads = spec.threads
     tl_in_dtypes = tuple(triton_tl_dtype(d) for d in in_dtypes)
-    tl_out = triton_tl_dtype(out_dtype)
+    tl_out_dtypes = tuple(triton_tl_dtype(d) for d in out_dtypes)
     param_keys = tuple(spec.params)
 
     config = {
@@ -178,6 +184,7 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
         "in_dtypes": list(dtype_names),
         "in_dtype": dtype_names[0],
         "out_dtype": out_dtype_name,
+        "out_dtypes": list(out_dtype_names),
         "gens": list(gens),
         "params": dict(spec.params),
         "threads": threads,
@@ -247,7 +254,7 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
         if spec.inplace:
             out_slots = []
         else:
-            out_slots = [Slot(n, tl_out) for _ in range(spec.num_outputs)]
+            out_slots = [Slot(n, tl_out_dtypes[j]) for j in range(num_outputs)]
         return make_slots(in_slots, out_slots)
 
     def build_kernels(cfg: dict[str, Any], backend: str):
@@ -266,7 +273,7 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
         if n == 0:
             if spec.inplace:
                 return inputs[in_names[0]]
-            return tuple(torch.empty(oshape, dtype=out_dtype, device=inputs[in_names[0]].device) for _ in range(spec.num_outputs)) if spec.multi_output else torch.empty(oshape, dtype=out_dtype, device=inputs[in_names[0]].device)
+            return tuple(torch.empty(oshape, dtype=out_dtypes[j], device=inputs[in_names[0]].device) for j in range(num_outputs)) if num_outputs > 1 else torch.empty(oshape, dtype=out_dtype, device=inputs[in_names[0]].device)
         device = inputs[in_names[0]].device
         thr = int(cfg.get("threads", threads))
         grid = max(1, (n + thr - 1) // thr)
@@ -283,9 +290,9 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
                 self_t.copy_(res)
             return self_t
         outs = []
-        for j in range(spec.num_outputs):
-            outs.append(unflatten_tensor(buffers[8 + j], oshape, out_dtype))
-        if spec.multi_output or spec.num_outputs > 1:
+        for j in range(num_outputs):
+            outs.append(unflatten_tensor(buffers[8 + j], oshape, out_dtypes[j]))
+        if num_outputs > 1:
             return tuple(outs)
         return outs[0]
 

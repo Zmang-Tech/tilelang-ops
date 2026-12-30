@@ -221,9 +221,13 @@ def main(argv: list[str] | None = None) -> int:
 
     # Keep TileLang compile chatter out of the verification report.
     try:
+        import logging
         import tilelang
 
         tilelang.set_log_level("ERROR")
+        for _name in list(logging.root.manager.loggerDict):
+            if str(_name).startswith("tilelang"):
+                logging.getLogger(_name).setLevel(logging.ERROR)
     except Exception:
         pass
 

@@ -1,0 +1,3545 @@
+{
+  "source": "docs/OPS.md",
+  "total": 705,
+  "groups": {
+    "elementwise": 251,
+    "fft": 22,
+    "indexing": 66,
+    "linalg": 21,
+    "matmul": 17,
+    "meta": 87,
+    "nn": 37,
+    "random": 31,
+    "reduction": 48,
+    "rnn": 9,
+    "spatial": 53,
+    "special": 63
+  },
+  "ops": [
+    {
+      "name": "abs",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "abs_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "absolute",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "absolute_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "acos",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "acos_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "acosh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "acosh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "adaptive_max_pool2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "adaptive_max_pool2d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "adaptive_max_pool3d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "adaptive_max_pool3d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "add",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "add_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "addbmm",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "addbmm_",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "addcdiv",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "addcdiv_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "addcmul",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "addcmul_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "addmm",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "addmm_",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "addmv",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "addmv_",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "addr",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "affine_grid_generator",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "alias",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "alias_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "all",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "alpha_dropout",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "amax",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "amin",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "aminmax",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "angle",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "any",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "arange",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "arccos",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arccos_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arccosh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arccosh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arcsin",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arcsin_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arcsinh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arcsinh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arctan",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arctan2",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arctan2_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arctan_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arctanh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "arctanh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "argmax",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "argmin",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "as_strided",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "as_strided_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "as_strided_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "as_strided_scatter",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "asin",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "asin_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "asinh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "asinh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "atan",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "atan2",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "atan2_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "atan_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "atanh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "atanh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "avg_pool2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "avg_pool2d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "avg_pool3d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "avg_pool3d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "baddbmm",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "baddbmm_",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "batch_norm_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "bernoulli",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "bernoulli_",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "binary_cross_entropy",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "binary_cross_entropy_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "binary_cross_entropy_with_logits",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "bincount",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_and",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_and_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_left_shift",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_left_shift_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_not",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_not_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_or",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_or_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_right_shift",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_right_shift_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_xor",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "bitwise_xor_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "block_diag",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "bmm",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "broadcast_tensors",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "bucketize",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "cat",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "cauchy",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "cauchy_",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "ceil",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "ceil_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "celu",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "celu_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "channel_shuffle",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "cholesky",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "cholesky_inverse",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "cholesky_solve",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "clamp",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "clamp_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "clamp_max",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "clamp_max_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "clamp_min",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "clamp_min_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "clip",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "clip_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "clone",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "col2im",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "complex",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "conj",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "conj_physical",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "conj_physical_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "constant_pad_nd",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "conv2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "convolution",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "convolution_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "copy_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "copysign",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "copysign_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "cos",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "cos_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "cosh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "cosh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "count_nonzero",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "cudnn_batch_norm",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "cudnn_batch_norm_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "cummax",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "cummin",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "cumprod",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "cumprod_",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "cumsum",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "cumsum_",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "deg2rad",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "deg2rad_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "dense_dim",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "detach",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "diag",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "diag_embed",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "diagonal",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "diagonal_backward",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "diagonal_copy",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "diagonal_scatter",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "digamma",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "digamma_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "dim",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "dist",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "div",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "div_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "divide",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "divide_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "dot",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "dropout",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "elu",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "elu_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "elu_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "embedding",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "embedding_dense_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "empty",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "empty_like",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "empty_permuted",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "empty_strided",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "eq",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "eq_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "erf",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "erf_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "erfc",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "erfc_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "erfinv",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "erfinv_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "exp",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "exp2",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "exp2_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "exp_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "expand",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "expand_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "expm1",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "expm1_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "exponential",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "exponential_",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "eye",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "fft_fft",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_fft2",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_fftn",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_fftshift",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_hfft",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_hfft2",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_hfftn",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_ifft",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_ifft2",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_ifftn",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_ifftshift",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_ihfft",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_ihfft2",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_ihfftn",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_irfft",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_irfft2",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_irfftn",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_rfft",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_rfft2",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fft_rfftn",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "fill",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "fill_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "fix",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "fix_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "flip",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "float_power_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "floor",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "floor_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "floor_divide",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "floor_divide_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "fmax",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "fmin",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "fmod",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "fmod_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "frac",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "frac_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "fractional_max_pool2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "frexp",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "full",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "full_like",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "gather",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "gcd",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "gcd_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "ge",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "ge_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "gelu",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "gelu_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "gelu_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "geometric",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "geometric_",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "glu",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "glu_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "greater",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "greater_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "greater_equal",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "greater_equal_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "grid_sampler_2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "grid_sampler_2d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "grid_sampler_3d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "grid_sampler_3d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "gru",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "gt",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "gt_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardshrink",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardsigmoid",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardsigmoid_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardsigmoid_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardswish",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardswish_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardswish_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardtanh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardtanh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hardtanh_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "heaviside",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "heaviside_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hinge_embedding_loss",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "histc",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "huber_loss",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "huber_loss_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "hypot",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "hypot_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "i0",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "i0_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "igamma",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "igamma_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "igammac",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "igammac_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "im2col",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "imag",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "index",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_add",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_add_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_copy",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_copy_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_fill",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_fill_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_put",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_put_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_reduce",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_reduce_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "index_select",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "is_coalesced",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "is_complex",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "is_contiguous",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "is_non_overlapping_and_dense",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "is_pinned",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "is_same_size",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "is_strides_like_format",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "isfinite",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "isin",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "isinf",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "isnan",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "isneginf",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "isposinf",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "istft",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "item",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "kthvalue",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "lcm",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "lcm_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "ldexp",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "ldexp_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "le",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "le_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "leaky_relu",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "leaky_relu_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "leaky_relu_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "lerp",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "lerp_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "less",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "less_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "less_equal",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "less_equal_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "lgamma",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "lgamma_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "lift",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "lift_fresh",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "lift_fresh_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_cholesky_ex",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_cross",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_eig",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_eigvals",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_householder_product",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_inv_ex",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_ldl_factor_ex",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_ldl_solve",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_lu",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_lu_factor_ex",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_lu_solve",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_matrix_exp",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_qr",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_solve_triangular",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "linalg_vector_norm",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "linear",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "linear_backward",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "linspace",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "log",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "log10",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "log10_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "log1p",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "log1p_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "log2",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "log2_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "log_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "log_normal",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "log_normal_",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "log_sigmoid_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "log_sigmoid_forward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "logaddexp",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logaddexp2",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logcumsumexp",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "logical_and",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logical_and_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logical_not",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logical_not_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logical_or",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logical_or_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logical_xor",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logical_xor_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logit",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logit_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logit_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "logspace",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "logsumexp",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "lstm",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "lt",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "lt_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "lu_unpack",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "margin_ranking_loss",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "masked_fill",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "masked_fill_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "masked_scatter",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "masked_scatter_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "masked_scatter_backward",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "masked_select",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "matmul",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "max",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "max_pool2d_with_indices",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "max_pool2d_with_indices_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "max_pool3d_with_indices",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "max_pool3d_with_indices_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "max_unpool2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "max_unpool3d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "maximum",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "mean",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "median",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "meshgrid",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "min",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "minimum",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "miopen_batch_norm",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "miopen_batch_norm_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "miopen_rnn",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "mish",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "mish_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "mish_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "mkldnn_rnn_layer",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "mkldnn_rnn_layer_backward",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "mm",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "mode",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "mse_loss",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "mse_loss_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "mul",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "mul_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "multi_margin_loss",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "multilabel_margin_loss_forward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "multinomial",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "multiply",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "multiply_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "mv",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "mvlgamma",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "mvlgamma_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "name",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "nan_to_num",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "nan_to_num_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "nanmedian",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "nansum",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "narrow",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "narrow_copy",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "native_batch_norm",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "native_batch_norm_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "native_dropout",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "native_dropout_backward",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "native_group_norm",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "native_group_norm_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "native_layer_norm",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "native_layer_norm_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "ne",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "ne_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "neg",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "neg_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "negative",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "negative_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "new_empty",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "new_empty_strided",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "new_full",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "new_ones",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "new_zeros",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "nextafter",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "nextafter_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "nll_loss",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "nll_loss2d_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "nll_loss2d_forward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "nll_loss_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "nll_loss_forward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "nonzero",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "nonzero_numpy",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "nonzero_static",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "norm",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "normal",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "normal_",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "not_equal",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "not_equal_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "numel",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "ones",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "ones_like",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "ormqr",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "pad_sequence",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "pairwise_distance",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "pdist",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "permute",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "permute_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "pin_memory",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "pixel_shuffle",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "pixel_unshuffle",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "poisson",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "polar",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "polygamma",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "positive",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "pow",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "pow_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "prelu",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "prod",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "quantized_gru",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "quantized_lstm",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "rad2deg",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "rad2deg_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "rand",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "rand_like",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "randint",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "randint_like",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "randn",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "randn_like",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "randperm",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "real",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "reciprocal",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "reciprocal_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "reflection_pad1d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "reflection_pad1d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "reflection_pad2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "reflection_pad2d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "reflection_pad3d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "reflection_pad3d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "relu",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "relu6",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "relu_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "remainder",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "remainder_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "renorm",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "renorm_",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "repeat",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "repeat_interleave",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "replication_pad1d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "replication_pad1d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "replication_pad2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "replication_pad2d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "replication_pad3d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "replication_pad3d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "reshape",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "resize",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "resize_as",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "resize_as_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "rnn_relu",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "rnn_tanh",
+      "group": "rnn",
+      "status": "pending"
+    },
+    {
+      "name": "roll",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "rot90",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "round",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "round_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "rrelu_with_noise",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "rrelu_with_noise_",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "rrelu_with_noise_backward",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "rrelu_with_noise_functional",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "rsqrt",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "rsqrt_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "rsub",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "scalar_tensor",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "scatter",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "scatter_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "scatter_add",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "scatter_add_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "scatter_reduce",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "scatter_reduce_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "searchsorted",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "segment_reduce",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "select",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "select_backward",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "select_scatter",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "selu",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "selu_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "set_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "sgn",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "sgn_",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "sigmoid",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sigmoid_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sigmoid_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sign",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sign_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "signbit",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "silu",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "silu_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "silu_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sin",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sin_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sinc",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sinc_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sinh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sinh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "size",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "slice",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "slice_backward",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "slice_scatter",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "smooth_l1_loss",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "smooth_l1_loss_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "soft_margin_loss",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "soft_margin_loss_backward",
+      "group": "nn",
+      "status": "pending"
+    },
+    {
+      "name": "softplus",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "softplus_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "softshrink",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sort",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "sparse_dim",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "special_airy_ai",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_bessel_j0",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_bessel_j1",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_bessel_y0",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_bessel_y1",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_chebyshev_polynomial_t",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_chebyshev_polynomial_u",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_chebyshev_polynomial_v",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_chebyshev_polynomial_w",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_entr",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_erfcx",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_hermite_polynomial_h",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_hermite_polynomial_he",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_i0e",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_i1",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_i1e",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_laguerre_polynomial_l",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_legendre_polynomial_p",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_log_ndtr",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_modified_bessel_i0",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_modified_bessel_i1",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_modified_bessel_k0",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_modified_bessel_k1",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_ndtr",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_ndtri",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_scaled_modified_bessel_k0",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_scaled_modified_bessel_k1",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_shifted_chebyshev_polynomial_t",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_shifted_chebyshev_polynomial_u",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_shifted_chebyshev_polynomial_v",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_shifted_chebyshev_polynomial_w",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_spherical_bessel_j0",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_xlog1py",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "special_zeta",
+      "group": "special",
+      "status": "pending"
+    },
+    {
+      "name": "split",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "split_with_sizes",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "split_with_sizes_copy",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "sqrt",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sqrt_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "square",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "square_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "squeeze",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "squeeze_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "stack",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "std",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "std_mean",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "stft",
+      "group": "fft",
+      "status": "pending"
+    },
+    {
+      "name": "storage_offset",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "stride",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "sub",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sub_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "subtract",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "subtract_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "sum",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "svd",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "sym_constrain_range",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "sym_constrain_range_for_size",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "sym_numel",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "sym_size",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "sym_storage_offset",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "sym_stride",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "t",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "t_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "t_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "take",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "tan",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "tan_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "tanh",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "tanh_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "tanh_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "tensor_split",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "threshold",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "threshold_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "threshold_backward",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "to",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "topk",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "trace",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "transpose",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "transpose_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "transpose_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "triangular_solve",
+      "group": "linalg",
+      "status": "pending"
+    },
+    {
+      "name": "tril",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "tril_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "tril_indices",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "triu",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "triu_",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "triu_indices",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "true_divide",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "true_divide_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "trunc",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "trunc_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "unbind",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "unbind_copy",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "unfold",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "unfold_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "unfold_copy",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "uniform",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "uniform_",
+      "group": "random",
+      "status": "pending"
+    },
+    {
+      "name": "unique_consecutive",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "unique_dim",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "unsafe_chunk",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "unsafe_split",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "unsafe_split_with_sizes",
+      "group": "indexing",
+      "status": "pending"
+    },
+    {
+      "name": "unsqueeze",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "unsqueeze_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "unsqueeze_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "upsample_bicubic2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "upsample_bilinear2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "upsample_linear1d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "upsample_nearest1d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "upsample_nearest2d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "upsample_nearest2d_backward",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "upsample_nearest3d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "upsample_trilinear3d",
+      "group": "spatial",
+      "status": "pending"
+    },
+    {
+      "name": "var",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "var_mean",
+      "group": "reduction",
+      "status": "pending"
+    },
+    {
+      "name": "vdot",
+      "group": "matmul",
+      "status": "pending"
+    },
+    {
+      "name": "view",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "view_as_complex",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "view_as_real",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "view_copy",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "where",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "xlogy",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "xlogy_",
+      "group": "elementwise",
+      "status": "pending"
+    },
+    {
+      "name": "zero",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "zero_",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "zeros",
+      "group": "meta",
+      "status": "pending"
+    },
+    {
+      "name": "zeros_like",
+      "group": "meta",
+      "status": "pending"
+    }
+  ]
+}

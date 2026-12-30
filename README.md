@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_zh.md)
 
-> Branch **`ops-v001`** — first operator release of `tilelang-ops`.
+> Repository: <https://github.com/Zmang-Tech/tilelang-ops> · Branch **`ops-v001`** — first operator release of `tilelang-ops`.
 > Implements **all 705 ATen base operators** listed in [`docs/OPS.md`](docs/OPS.md) with TileLang kernels that target both **NVIDIA CUDA** and **Huawei Ascend CANN**.
 
 ## What is in this release
@@ -186,6 +186,13 @@ See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the generated per-operato
 - **Random outputs** are statistically verified rather than compared bit-for-bit to PyTorch's RNG stream.
 - **Performance**: the v001 kernels prioritise correctness, dual-backend coverage and maintainability; tiled performance tuning is left for later versions.
 - No build artifacts (`build/`, `logs/`, `outputs/`) are committed.
+
+## References
+
+- TileLang programming paradigm and operator layout: [`docs/TileLang算子编写范式.md`](docs/TileLang算子编写范式.md), `source_codes/tilelang` (`examples/`, `tilelang/language/`).
+- Ascend C pipeline paradigm and CANN engineering conventions: [`docs/AscendC算子编写范式.md`](docs/AscendC算子编写范式.md), `source_codes/tilelang-ascend` (`examples/`, `docs/`, `tilelang/language/`).
+- Spec-driven operator/test reference: `source_codes/TileOPs` (`src/tileops/_ops/`, `tests/`).
+- Operator list and schemas: [`docs/OPS.md`](docs/OPS.md), [`docs/ops_schemas.json`](docs/ops_schemas.json).
 
 ## License
 

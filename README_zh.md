@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-> 分支 **`ops-v001`** —— `tilelang-ops` 的第一个算子版本。
+> 仓库地址：<https://github.com/Zmang-Tech/tilelang-ops> · 分支 **`ops-v001`** —— `tilelang-ops` 的第一个算子版本。
 > 使用 TileLang 实现 [`docs/OPS.md`](docs/OPS.md) 中列出的 **全部 705 个 ATen 基础算子**，并同时适配 **NVIDIA CUDA** 与 **华为昇腾 CANN** 两个平台。
 
 ## 版本内容
@@ -186,6 +186,13 @@ ops_manifest.json       # 705 个算子与算子族映射
 - **随机算子**采用统计性质验证，不与 PyTorch RNG 逐 bit 比较。
 - **性能**：v001 以正确性、双后端覆盖与可维护性为优先；分块性能调优留待后续版本。
 - 不提交任何构建产物（`build/`、`logs/`、`outputs/` 已忽略）。
+
+## 参考资料
+
+- TileLang 编程范式与算子目录结构：[`docs/TileLang算子编写范式.md`](docs/TileLang算子编写范式.md)、`source_codes/tilelang`（`examples/`、`tilelang/language/`）。
+- Ascend C 三级流水范式与 CANN 工程约定：[`docs/AscendC算子编写范式.md`](docs/AscendC算子编写范式.md)、`source_codes/tilelang-ascend`（`examples/`、`docs/`、`tilelang/language/`）。
+- 规格驱动的算子与测试参考：`source_codes/TileOPs`（`src/tileops/_ops/`、`tests/`）。
+- 算子清单与 schema：[`docs/OPS.md`](docs/OPS.md)、[`docs/ops_schemas.json`](docs/ops_schemas.json)。
 
 ## 许可证
 

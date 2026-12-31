@@ -12,7 +12,7 @@
 - **CANN 后端**：所有设备端 kernel 由同一份 TileLang 计算宏生成，并通过 TileLang Ascend 流水线 lower 为 **AscendC** 源码。在具备 CANN `bisheng` 与 `torch_npu` 的昇腾机器上，可用 `./test_ops.sh --backend cann --cann-mode run` 在 NPU 上执行同一套测试。
 - **单算子入口**：`src/<op>/<op>.py`（`build_kernel(config=None, backend=...)`）与 `src/<op>/test_<op>.py`，兼容原始 `TileLangOperators` 工程脚手架。
 - **验证与编译脚本**：`test_ops.sh`（全量数值 + lower 验证）与 `build.sh`（编译验证，生成 CUDA `.so` 与 AscendC 源码）。
-- **性能图集**：常用算子的基准脚本与 matplotlib 图表（TFLOPS、带宽、BS 扩展、精度），位于 [`performance/`](performance/README.md)。
+- **调优 kernel 与性能图集**：按算子族做了 CUDA 优化（分块 GEMM、隐式 GEMM 卷积、128-bit 向量化逐元素、warp 级归约 / 融合 layer norm、radix FFT），并配套 54 点调优基准与 705 算子规范配置全量回归；图表、方法与原始数据见 [`performance/`](performance/README.md)。
 - **文档**：中英文 README 与 [`performance/`](performance/README.md) 图集说明；开发指南、算子目录、验证报告与算子清单（`DEV_GUIDE.md`、`OPERATOR_CATALOG.md`、`VERIFICATION.md`、`OPS.md`、`ops_schemas.json`）保留在本地 `docs/` 工作区目录，不纳入 Git 仓库。
 
 ### 验证快照（`ops-v001`）
@@ -20,7 +20,7 @@
 | 检查项 | 结果 |
 | :--- | :--- |
 | `./test_ops.sh --jobs 8` — 覆盖算子 | **705 / 705**（656 个 TileLang 设备 kernel 算子 + 49 个主机/元数据算子） |
-| CUDA 数值验证（RTX A5000，sm_86，对照 PyTorch 2.11 ATen 参考） | **705 / 705 PASS**，0 失败（8 分片约 12 秒） |
+| CUDA 数值验证（RTX A5000，sm_86，对照 PyTorch 2.11 ATen 参考） | **705 / 705 PASS**，0 失败（8 分片 12–35 秒，热/冷启动） |
 | CANN 源码 lower 验证（`target=ascend`，全部设备 kernel） | **705 / 705 PASS**，0 失败 |
 | `./build.sh --jobs 8` — 编译验证 | 双后端 **705 / 705 PASS**：CUDA 生成 `.so` 与主机/设备源码，CANN 生成 `.cu` 源码（约 13 秒） |
 
@@ -28,25 +28,45 @@
 
 ### 性能图集（RTX A5000，严格 FP32）
 
-采用 CUDA Graph 捕获 + 回放计时（仅 GPU kernel 时间，不含 host 开销），双端关闭 TF32。`v001` kernel 以正确性优先、采用标量实现；以下图表记录其相对 PyTorch cuBLAS/cuDNN/cuFFT 的基线表现。
+本版本在 705 算子库的基础上加入了按算子族的 CUDA 优化：共享内存分块 + 寄存器累加的 GEMM、带共享 halo 的隐式 GEMM 卷积、128-bit 向量化逐元素 kernel、warp 级归约与单 kernel 融合 layer norm、radix-2/4/8 FFT、单 kernel `cat`，以及宿主端 PrimFunc 缓存。基准采用 CUDA Graph 回放计时（仅 GPU kernel 时间，不含 host 开销）、交替轮次的配对中位数比值，双端关闭 TF32。
+
+- **`mm`**：128³–1024³ 相对 cuBLAS 为 1.00–1.20×；1024³ 达到 **14.10 TFLOPS**（cuBLAS 13.32）。
+- **`bmm` / `conv2d`（BS=1…16）**：`bmm` 全 BS 段快 1.18–4.15×；`conv2d` 在 BS≤4 快 1.18–1.44×，BS=8/16 约 0.89×（cuDNN 仍更强）。
+- **逐元素（`add`/`gelu`/`exp`，1M–64M）**：在 HBM 带宽（~630–690 GB/s）下与 PyTorch 持平（±1–2%；唯一 0.93× 点为时钟噪声），1M 元素时较旧标量 kernel 快约 1.2–1.3×。
+- **`native_layer_norm` / `sum` / `fft_fft`**：layer norm 1.66–2.35×、sum 1.01–1.50×、FFT 18 个点中 17 个更快（1.01–1.59×；仅 BS=128, N=1024 为 0.95×，已触及 DRAM 拷贝带宽下限）。
+- **705 算子规范配置全量回归**：578 个可比算子中 **424 个更快（73.4%）**，几何平均 **1.27×**、中位数 **1.14×**；556 个采用 CUDA Graph 计时、22 个采用 wall-clock 计时，127 个因 host/meta、CPU 参考或输入形状可变而排除。
 
 ![GEMM（mm）吞吐与延迟随矩阵规模变化](performance/mm_tflops_scaling.png)
 
-*GEMM（`mm`）：128³ 时 0.75 TFLOPS（cuBLAS 0.79），512³ 时 1.14 TFLOPS（cuBLAS 9.73）——v001 为逐元素标量点积，尚未做共享内存分块。*
+*GEMM（`mm`）：共享内存分块 + TM×TN 寄存器累加 + `T.Pipelined` 拷贝；1024³ 时 14.10 对 13.32 TFLOPS。*
 
 ![bmm 与 conv2d 的 Batch Size 扩展](performance/batch_size_scaling.png)
 
-*BS 扩展：`bmm` 在 BS=16 达到 1.42 TFLOPS，`conv2d` 达到 1.63 TFLOPS；小 batch 下 TileLang 标量 kernel 可凭借更低的启动开销领先（如 `bmm` BS=2：1.14 对 0.44 TFLOPS）。*
+*BS 扩展：调优后的 `bmm`（1.18–4.15×）与共享 halo 隐式 GEMM `conv2d`（BS≤4 为 1.18–1.44×；BS=8/16 约 0.89×）。*
 
 ![逐元素算子带宽与延迟](performance/elementwise_bandwidth.png)
 
-*逐元素 `add`/`gelu`/`exp` 在 N=64M 时达到约 645 GB/s，与 PyTorch 逐元素带宽持平；N=1M 时 PyTorch 向量化 kernel 快约 25%。*
+*逐元素：128-bit 向量化读写 + grid-stride 尾部处理；64M 元素时达到约 630–690 GB/s，与 PyTorch 持平。*
 
 ![相对 PyTorch/ATen 参考的数值精度](performance/precision_summary.png)
 
-*数值精度：全部算子均在 FP32 舍入误差范围内（直接 DFT 的 `fft_fft` 相对 L2 误差最大，为 9.52e-06）；`add`、`exp`、`bmm` 在所测用例上与参考逐 bit 一致。*
+*数值精度（严格 FP32）：所测调优负载上 max_abs ≤ 1e-4、rel_l2 ≤ 4.5e-7；radix FFT 精度较旧的直接 DFT 提升 1–2 个数量级。*
 
-完整图集（含 `native_layer_norm` / `sum` / `fft_fft` 扩展图、测量方法、结果表与复现命令）见 [`performance/README.md`](performance/README.md)。
+![native_layer_norm 与 sum 扩展](performance/norm_reduce_scaling.png)
+
+*每行一个 warp + 向量化读 + warp shuffle 归约：融合 `native_layer_norm`（1.66–2.35×）与 `sum`（1.01–1.50×）。*
+
+![FFT 延迟随长度与 batch 变化](performance/fft_scaling.png)
+
+*N≤128 采用 warp-shuffle radix-2，N=256–1024 采用共享内存 Stockham radix-4/8；18 个点中 17 个快于 cuFFT。*
+
+![全算子规范配置回归按族汇总](performance/all_ops_regression.png)
+
+*全算子规范配置回归：578 个可比算子的按族几何平均加速比与分布（24 个恰为 1.00×，154 个未更快）。*
+
+**并非所有算子都更快**：2-D/3-D 与实数 FFT 仍走直接 DFT 回退（0.30–0.74×），反向 padding、grid-sampler 与 split/unbind 类算子在极小规范形状上较慢，22 个无法 graph 捕获的算子采用含 host 开销的 wall-clock 计时。完整清单与限制见 [`performance/README.md`](performance/README.md)。
+
+完整图集（测量方法、按族优化说明、全部 7 张图的结果表、705 算子回归明细、限制与复现命令）见 [`performance/README.md`](performance/README.md)。
 
 ### 算子族划分
 
@@ -129,11 +149,12 @@ python src/add/test_add.py --backend cuda
 ### 基准测试与性能图集
 
 ```bash
-python performance/benchmark_ops.py   # 基准测试 9 个常用算子 -> performance/results.json
-python performance/plot_metrics.py    # 重新生成 performance/ 下的 5 张 matplotlib 图表
+python performance/benchmark_ops.py              # 54 点调优基准 -> performance/results.json
+python performance/run_all_ops_regression.py     # 705 算子规范配置全量回归 -> performance/all_ops_results.json
+python performance/plot_metrics.py               # 重新生成 performance/ 下的 7 张图
 ```
 
-硬件/软件环境、计时口径、结果表与全部图表见 [`performance/README.md`](performance/README.md)。
+全算子回归在 RTX A5000 上约需 15–20 分钟（无法 graph 捕获的算子会在新进程中用 wall-clock 复测）；`benchmark_ops.py --quick` 提供缩小版冒烟测试。硬件/软件环境、计时口径、结果表与全部图表见 [`performance/README.md`](performance/README.md)。
 
 ### 作为库调用
 
@@ -193,7 +214,7 @@ tilelang_ops/
 src/<op>/<op>.py        # 生成的单算子入口（build_kernel）
 src/<op>/test_<op>.py   # 生成的单算子测试入口
 scripts/                # 清单/覆盖率/src 生成、编译驱动、报告工具
-performance/            # 基准脚本、results.json、matplotlib 图集与说明
+performance/            # 基准脚本、results.json、all_ops_results.json、7 张图与说明
 build.sh                # 编译验证脚本
 test_ops.sh             # 全量验证脚本
 ops_manifest.json       # 705 个算子与算子族映射
@@ -219,7 +240,7 @@ ops_manifest.json       # 705 个算子与算子族映射
 - **本机 CANN 运行**：当前开发机为纯 CUDA 环境，未安装 CANN 工具链与 `torch_npu`。因此 CANN 适配在源码 lower 层完成验证（每个 kernel 均生成 AscendC 源码）；建议在昇腾环境使用 `./test_ops.sh --backend cann --cann-mode run` 复跑 NPU 运行时测试。
 - **厂商/遗留入口**（`cudnn_batch_norm*`、`miopen_*`、`mkldnn_rnn_layer*`、`quantized_gru/lstm`）在规范测试用例上实现了与原生等价算子相同的数学语义，不调用厂商私有库。
 - **随机算子**采用统计性质验证，不与 PyTorch RNG 逐 bit 比较。
-- **性能**：v001 以正确性、双后端覆盖与可维护性为优先，分块调优留待后续版本；`performance/` 图集量化了这一基线（见 [`performance/README.md`](performance/README.md)）。
+- **性能**：计算密集型代表算子（`mm`/`bmm`/`addmm`、`conv2d`、连续同构逐元素、18 个归约、前向 layer norm、2 的幂 1-D 复 FFT、`cat`）已加入 CUDA 快速路径；CANN 保留通用 kernel，未做性能基准。705 算子规范回归中 578 个可比算子有 424 个更快（几何平均 1.27×）；已知落后项包括 BS=8/16 的 `conv2d`、2-D/实数 FFT、反向 padding、split/unbind 以及仅能 wall-clock 计时的动态形状算子。详见 [`performance/README.md`](performance/README.md)。
 - **文档**：`docs/` 为本地工作区文档，不纳入 Git 跟踪；仓库仅提交中英文 README 与 `performance/` 图集。
 - 不提交任何构建产物（`build/`、`logs/`、`outputs/` 已忽略）。
 

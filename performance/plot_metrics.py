@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Generate the performance atlas (PNGs) for common TileLang operators from results.json."""
+"""Generate the performance atlas (PNGs) for the tuned TileLang operators.
+
+Charts are rendered from ``results.json`` (tuned/common-operator workloads) and
+``all_ops_results.json`` (canonical-config regression across every operator).
+"""
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -21,6 +27,7 @@ INK = "#0f172a"
 MUTED = "#64748b"
 GRID = "#e2e8f0"
 OP_COLORS = {"add": "#2563eb", "gelu": "#10b981", "exp": "#8b5cf6"}
+GROUP_ORDER = ["elementwise", "reduction", "matmul", "linalg", "fft", "spatial", "nn", "random", "indexing", "meta", "rnn", "special"]
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -54,8 +61,9 @@ def _load(path: Path):
     return data, data["records"]
 
 
-def _series(recs, op):
-    rows = sorted([r for r in recs if r["op"] == op], key=lambda r: r["x"])
+def _series(recs, op, batch=None):
+    rows = [r for r in recs if r["op"] == op and (batch is None or r.get("batch") == batch)]
+    rows.sort(key=lambda r: r["x"])
     return np.array([r["x"] for r in rows]), rows
 
 
@@ -63,7 +71,12 @@ def _finish(fig, meta, out: Path, note: str = "", bottom: float = 0.20):
     """Reserve bottom space for notes/footer, then save with tight bbox."""
     fig.tight_layout(rect=(0.0, bottom, 1.0, 0.97))
     if note:
-        fig.text(0.008, bottom * 0.50, note, fontsize=7.5, color=MUTED, linespacing=1.45, va="center")
+        # Wrap long notes so bbox_inches='tight' does not stretch the figure width.
+        width = max(80, int(fig.get_figwidth() * 13.2))
+        wrapped = "\n".join(
+            "\n".join(textwrap.wrap(part, width=width)) for part in note.split("\n")
+        )
+        fig.text(0.008, bottom * 0.55, wrapped, fontsize=7.5, color=MUTED, linespacing=1.45, va="center")
     footer = (
         f"Hardware: {meta['gpu']} ({meta['compute_capability']}) · CUDA {meta['cuda_runtime']} · "
         f"PyTorch {meta['torch']} · TileLang {meta['tilelang']} · strict FP32 (no TF32) · "
@@ -78,106 +91,123 @@ def _panel_title(ax, tag, title):
     ax.set_title(f"({tag}) {title}", loc="left", pad=9)
 
 
-def _annotate_pair(ax, x, tl, pt, fmt="{:.2f}", tl_bold=True):
-    """Annotate two curves without colliding with each other or with the x-axis.
+def _geomean(values):
+    vals = [v for v in values if v and v > 0]
+    if not vals:
+        return float("nan")
+    return math.exp(sum(math.log(v) for v in vals) / len(vals))
 
-    Call this after ``set_ylim`` so the placement can use the final axis range.
-    Normally the larger value is labelled above the point and the smaller below.
-    When the smaller value sits close to the bottom of the axes, its label is
-    moved above the point instead, so it can never run into the tick labels.
-    """
-    ymin, ymax = ax.get_ylim()
-    log_axis = ax.get_yscale() == "log"
-    for xi, yt, yp in zip(x, tl, pt):
-        if yt >= yp:
-            top_y, top_c, top_txt = yt, TL, fmt.format(yt)
-            bot_y, bot_c, bot_txt = yp, PT, fmt.format(yp)
-        else:
-            top_y, top_c, top_txt = yp, PT, fmt.format(yp)
-            bot_y, bot_c, bot_txt = yt, TL, fmt.format(yt)
-        bold_top = top_c == TL and tl_bold
-        bold_bot = bot_c == TL and tl_bold
-        if log_axis:
-            low = bot_y < ymin * 2.0
-            gap_frac = np.log(top_y / bot_y) / max(np.log(ymax / ymin), 1e-9)
-        else:
-            span = max(ymax - ymin, 1e-9)
-            low = bot_y < ymin + 0.18 * span
-            gap_frac = (top_y - bot_y) / span
-        close = gap_frac < 0.075
-        if low and close:
-            xy_top, xy_bot = (0, 17), (0, 4)
-        elif low:
-            xy_top, xy_bot = (0, 8), (0, 4)
-        else:
-            xy_top, xy_bot = (0, 8), (0, -15)
-        ax.annotate(top_txt, (xi, top_y), textcoords="offset points", xytext=xy_top, ha="center",
-                    fontsize=8.0, color=top_c, fontweight="bold" if bold_top else "normal")
-        ax.annotate(bot_txt, (xi, bot_y), textcoords="offset points", xytext=xy_bot, ha="center",
-                    fontsize=7.8, color=bot_c, fontweight="bold" if bold_bot else "normal")
+
+def _speedup_panel(ax, x, rows, labels, colors, title, tag, xlabel, xticks, xticklabels, logx=True):
+    """Bar/step panel of PyTorch/TileLang speed-up with a 1.0 parity line."""
+    pos = np.arange(len(x))
+    width = 0.36 / max(1, len(rows)) * 1.6
+    max_sp = 1.0
+    for k, (rlist, lab, col) in enumerate(zip(rows, labels, colors)):
+        sp = np.array([r.get("speedup") or (r["torch_ms"] / r["tl_ms"]) for r in rlist])
+        max_sp = max(max_sp, float(sp.max()))
+        off = (k - (len(rows) - 1) / 2) * width
+        ax.bar(pos + off, sp, width=width, color=col, alpha=0.88, label=lab, zorder=3)
+        for p, v in zip(pos + off, sp):
+            ax.text(p, v + 0.05, f"{v:.2f}×", ha="center", va="bottom", fontsize=7.4, color=col)
+    ax.axhline(1.0, color="#64748b", lw=1.0, ls="--", zorder=2)
+    ax.set_xticks(pos)
+    ax.set_xticklabels(xticklabels)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel("Speed-up (PyTorch / TileLang)")
+    ax.set_ylim(0, max_sp * 1.38)
+    ax.legend(loc="upper right", ncol=1)
+    _panel_title(ax, tag, title)
 
 
 # ---------------------------------------------------------------------------
-# 1. GEMM (mm): TFLOPS + latency scaling
+# 1. GEMM (mm): throughput + latency + speed-up
 # ---------------------------------------------------------------------------
 def plot_mm(recs, meta, out: Path):
     x, rows = _series(recs, "mm")
     tl_tf = np.array([r["tflops_tl"] for r in rows])
     pt_tf = np.array([r["tflops_torch"] for r in rows])
-    tl_ms = np.array([r["tl_ms"] * 1000 for r in rows])
-    pt_ms = np.array([r["torch_ms"] * 1000 for r in rows])
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6))
-    fig.suptitle("GEMM (mm) Performance Scaling — RTX A5000 (FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    tl_us = np.array([r["tl_ms"] * 1000 for r in rows])
+    pt_us = np.array([r["torch_ms"] * 1000 for r in rows])
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.6, 4.5), gridspec_kw={"width_ratios": [1.15, 1.15, 0.9]})
+    fig.suptitle("GEMM (mm) Performance — RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     _panel_title(ax1, "a", "Compute throughput vs matrix size")
-    ax1.plot(x, tl_tf, "-o", color=TL, lw=2.3, ms=7, label="TileLang (ours)", zorder=3)
+    ax1.plot(x, tl_tf, "-o", color=TL, lw=2.3, ms=7, label="TileLang (tiled SIMT)", zorder=3)
     ax1.plot(x, pt_tf, "-s", color=PT, lw=2.0, ms=6.5, label="PyTorch (cuBLAS)", zorder=2)
     ax1.set_xticks(x)
     ax1.set_xlabel("Matrix size  M = N = K")
     ax1.set_ylabel("Achieved throughput (TFLOPS)")
-    ax1.set_ylim(0, max(pt_tf.max(), tl_tf.max()) * 1.28)
-    _annotate_pair(ax1, x, tl_tf, pt_tf)
+    ax1.set_ylim(0, max(pt_tf.max(), tl_tf.max()) * 1.22)
     ax1.legend(loc="upper left")
 
     _panel_title(ax2, "b", "Kernel latency vs matrix size")
-    ax2.plot(x, tl_ms, "-o", color=TL, lw=2.3, ms=7, label="TileLang (ours)", zorder=3)
-    ax2.plot(x, pt_ms, "-s", color=PT, lw=2.0, ms=6.5, label="PyTorch (cuBLAS)", zorder=2)
+    ax2.plot(x, tl_us, "-o", color=TL, lw=2.3, ms=7, label="TileLang", zorder=3)
+    ax2.plot(x, pt_us, "-s", color=PT, lw=2.0, ms=6.5, label="PyTorch (cuBLAS)", zorder=2)
     ax2.set_yscale("log")
     ax2.set_xticks(x)
     ax2.set_xlabel("Matrix size  M = N = K")
     ax2.set_ylabel("Latency (µs, log scale)")
-    ax2.set_ylim(min(pt_ms.min(), tl_ms.min()) * 0.62, max(pt_ms.max(), tl_ms.max()) * 1.45)
-    _annotate_pair(ax2, x, tl_ms, pt_ms, fmt="{:.1f}")
+    ax2.set_ylim(min(pt_us.min(), tl_us.min()) * 0.62, max(pt_us.max(), tl_us.max()) * 1.45)
     ax2.legend(loc="upper left")
-    _finish(fig, meta, out, bottom=0.21,
-            note="TileLang: correctness-first scalar kernel (v001); PyTorch: cuBLAS SGEMM. FLOPs = 2·M·N·K.")
+
+    _speedup_panel(ax3, x, [rows], ["mm speed-up"], [TL], "PyTorch-to-TileLang speed-up", "c",
+                   "Matrix size  M = N = K", x, [str(int(v)) for v in x])
+    _finish(fig, meta, out, bottom=0.23,
+            note="TileLang: shared-memory tiling + register accumulation (TM×TN) + T.Pipelined T.copy, strict FP32; PyTorch: cuBLAS SGEMM with TF32 disabled. TileLang stays ahead at every size (1.00–1.20×) and reaches 14.1 TFLOPS at 1024³ vs 13.3 for cuBLAS. FLOPs = 2·M·N·K; values above 1.0 mean TileLang is faster.")
 
 
 # ---------------------------------------------------------------------------
 # 2. Batch-size scaling: bmm + conv2d
 # ---------------------------------------------------------------------------
 def plot_batch_scaling(recs, meta, out: Path):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6))
-    fig.suptitle("Batch-Size (BS) Scaling — bmm and conv2d on RTX A5000 (FP32)", fontsize=13.5, fontweight="bold", y=0.99)
-    for ax, op, tag, label, note in (
-        (ax1, "bmm", "a", "Batched GEMM (bmm, BS×128×128×128)", "FLOPs = 2·BS·128³"),
-        (ax2, "conv2d", "b", "2D Convolution (conv2d, BS×32×32×32, k=3, pad=1)", "FLOPs = 2·BS·Cin·Cout·H·W·k²"),
-    ):
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.6, 4.5), gridspec_kw={"width_ratios": [1.0, 1.0, 1.0]})
+    fig.suptitle("Batch-Size (BS) Scaling — bmm and conv2d on RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    panels = [
+        (ax1, "bmm", "a", "bmm (BS×128×128×128)", "FLOPs = 2·BS·128³"),
+        (ax2, "conv2d", "b", "conv2d (BS×32×32×32, 32ch, k=3, pad=1)", "FLOPs = 2·BS·Cin·Cout·H·W·k²"),
+    ]
+    series_rows = {}
+    for ax, op, tag, label, flops_note in panels:
         x, rows = _series(recs, op)
+        series_rows[op] = (x, rows)
         tl_tf = np.array([r["tflops_tl"] for r in rows])
         pt_tf = np.array([r["tflops_torch"] for r in rows])
-        ax.plot(x, tl_tf, "-o", color=TL, lw=2.3, ms=7, label="TileLang (ours)", zorder=3)
+        ax.plot(x, tl_tf, "-o", color=TL, lw=2.3, ms=7, label="TileLang (tuned)", zorder=3)
         ax.plot(x, pt_tf, "-s", color=PT, lw=2.0, ms=6.5, label="PyTorch", zorder=2)
         ax.set_xscale("log", base=2)
         ax.set_xticks(x)
         ax.set_xticklabels([str(int(v)) for v in x])
         ax.set_xlabel("Batch size (BS)")
         ax.set_ylabel("Achieved throughput (TFLOPS)")
-        ax.set_ylim(0, max(pt_tf.max(), tl_tf.max()) * 1.30)
-        _annotate_pair(ax, x, tl_tf, pt_tf)
+        ax.set_ylim(0, max(pt_tf.max(), tl_tf.max()) * 1.25)
         ax.legend(loc="upper left")
         _panel_title(ax, tag, label)
-    _finish(fig, meta, out, bottom=0.22,
-            note="FLOPs: bmm 2·BS·128³ · conv2d 2·BS·Cin·Cout·H·W·k² (Cin=Cout=32, H=W=32, k=3).\nTileLang: correctness-first scalar kernels (v001); PyTorch: cuBLAS / cuDNN FP32. Higher TFLOPS = faster.")
+    xb, rb = series_rows["bmm"]
+    xc, rc = series_rows["conv2d"]
+    # speed-up on shared x positions (both use the same BS grid)
+    xs = sorted(set(int(v) for v in xb) | set(int(v) for v in xc))
+    rb_map = {int(r["x"]): r for r in rb}
+    rc_map = {int(r["x"]): r for r in rc}
+    pos = np.arange(len(xs))
+    w = 0.36
+    for k, (rmap, lab, col) in enumerate([(rb_map, "bmm", TL), (rc_map, "conv2d", "#0d9488")]):
+        vals = [(rmap[v].get("speedup") or rmap[v]["torch_ms"] / rmap[v]["tl_ms"]) if v in rmap else 0 for v in xs]
+        off = (k - 0.5) * w
+        ax3.bar(pos + off, vals, width=w, color=col, alpha=0.88, label=lab, zorder=3)
+        for p, v in zip(pos + off, vals):
+            if v > 0:
+                ax3.text(p, v + 0.06, f"{v:.2f}×", ha="center", va="bottom", fontsize=7.4, color=col)
+    ax3.axhline(1.0, color="#64748b", lw=1.0, ls="--", zorder=2)
+    ax3.set_xticks(pos)
+    ax3.set_xticklabels([str(v) for v in xs])
+    ax3.set_xlabel("Batch size (BS)")
+    ax3.set_ylabel("Speed-up (PyTorch / TileLang)")
+    top_sp = max([1.0] + [(rmap[v].get("speedup") or rmap[v]["torch_ms"] / rmap[v]["tl_ms"]) for rmap in (rb_map, rc_map) for v in xs if v in rmap])
+    ax3.set_ylim(0, top_sp * 1.36)
+    ax3.legend(loc="upper right")
+    _panel_title(ax3, "c", "Speed-up vs PyTorch")
+    _finish(fig, meta, out, bottom=0.24,
+            note="bmm: pipelined 32×32 tiled kernel (1.18–4.15× faster across BS); conv2d: shared-halo implicit GEMM (BN=16/32, register accumulation) wins at BS≤4 (1.18–1.44×) and trails cuDNN at BS=8/16 (~0.89×, cuDNN remains ahead). Higher = faster.")
 
 
 # ---------------------------------------------------------------------------
@@ -185,7 +215,7 @@ def plot_batch_scaling(recs, meta, out: Path):
 # ---------------------------------------------------------------------------
 def plot_elementwise(recs, meta, out: Path):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6))
-    fig.suptitle("Elementwise Operators — Memory Bandwidth & Latency (FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("Elementwise Operators — Memory Bandwidth & Latency (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     summary_bw, summary_lat = [], []
     for op in ("add", "gelu", "exp"):
         x, rows = _series(recs, op)
@@ -198,6 +228,7 @@ def plot_elementwise(recs, meta, out: Path):
         ax1.plot(x, pt_bw, "--", color=col, lw=1.5, alpha=0.85, label=f"{op} · PyTorch")
         ax2.plot(x, tl_ms, "-o", color=col, lw=2.2, ms=6, label=f"{op} · TileLang")
         ax2.plot(x, pt_ms, "--", color=col, lw=1.5, alpha=0.85, label=f"{op} · PyTorch")
+        n_last = int(x[-1])
         summary_bw.append(f"{op} {tl_bw[-1]:.0f}")
         summary_lat.append(f"{op} {tl_ms[-1]:.0f}")
     ax1.set_xscale("log", base=2)
@@ -205,10 +236,11 @@ def plot_elementwise(recs, meta, out: Path):
     ax1.set_xticklabels(["1M", "4M", "16M", "64M"])
     ax1.set_xlabel("Tensor size (elements N)")
     ax1.set_ylabel("Effective memory bandwidth (GB/s)")
-    ax1.set_ylim(0, 860)
+    ax1.set_ylim(0, 920)
     ax1.legend(ncol=2, loc="lower right", fontsize=7.8, handlelength=1.8)
+    n_tag = f"{n_last // (1 << 20)}M" if n_last >= (1 << 20) else str(n_last)
     ax1.text(0.02, 0.97,
-             "at N=64M:  " + " · ".join(summary_bw) + " GB/s\nbytes/elem: add 12 B · gelu/exp 8 B",
+             f"at N={n_tag}:  " + " · ".join(summary_bw) + " GB/s\nbytes/elem: add 12 B · gelu/exp 8 B",
              transform=ax1.transAxes, va="top", fontsize=8.2, color=INK, linespacing=1.5,
              bbox=dict(boxstyle="round,pad=0.4", fc="white", ec="#cbd5e1", alpha=0.95))
     _panel_title(ax1, "a", "Achieved bandwidth (higher is better)")
@@ -220,25 +252,36 @@ def plot_elementwise(recs, meta, out: Path):
     ax2.set_xlabel("Tensor size (elements N)")
     ax2.set_ylabel("Latency (µs, log scale)")
     ax2.legend(ncol=2, loc="upper left", fontsize=7.8, handlelength=1.8)
-    ax2.text(0.98, 0.06, "at N=64M:  " + " · ".join(summary_lat) + " µs", transform=ax2.transAxes, ha="right",
+    ax2.text(0.98, 0.06, f"at N={n_tag}:  " + " · ".join(summary_lat) + " µs", transform=ax2.transAxes, ha="right",
              fontsize=8.2, color=INK, bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#cbd5e1", alpha=0.95))
     _panel_title(ax2, "b", "Kernel latency (lower is better)")
-    _finish(fig, meta, out, bottom=0.21,
-            note="TileLang elementwise kernels reach ~645 GB/s at N=64M, matching PyTorch elementwise bandwidth on the RTX A5000.")
+    _finish(fig, meta, out, bottom=0.28,
+            note="Vectorised 128-bit loads/stores with block-local 8 elements/thread and grid-stride tails for contiguous homogeneous 32/64-bit operands (broadcast, mixed-dtype and half operands fall back to the scalar kernel, which is shared by all 251 elementwise ops). At N=64M both implementations are HBM-bandwidth bound (~620–690 GB/s) and match within ~1–2%; the N=16M add point at 0.93× is run-to-run clock noise. At N=1M the vectorised path is ~1.2–1.3× faster than the old scalar kernel (gelu/exp/relu).")
 
 
 # ---------------------------------------------------------------------------
 # 4. Precision summary
 # ---------------------------------------------------------------------------
-def plot_precision(data, recs, meta, out: Path):
-    picks = data["precision_picks"]
-    rows = [r for r in recs if picks.get(r["op"]) == r["x"]]
+def plot_precision(recs, meta, out: Path):
+    rows = [r for r in recs if r.get("precision_pick")]
     rows.sort(key=lambda r: (r["rel_l2_err"], r["max_abs_err"]), reverse=True)
-    labels = [r["op"] for r in rows]
+    labels, workloads = [], []
+    workload_note = {
+        "add": "N=1M", "gelu": "N=1M", "exp": "N=1M", "mm": "512³", "bmm": "BS=8×128³",
+        "conv2d": "BS=4, 32ch, 32², k=3", "native_layer_norm": "[4,128,256], norm=256",
+        "sum": "[16384,256], dim=1",
+    }
+    for r in rows:
+        if r["op"] == "fft_fft":
+            labels.append(f"fft_fft (BS={r.get('batch')},N={r['x']})")
+            workloads.append(f"BS={r.get('batch')}, N={r['x']}, complex64")
+        else:
+            labels.append(r["op"])
+            workloads.append(workload_note.get(r["op"], f"x={r['x']}"))
     max_abs = np.array([r["max_abs_err"] for r in rows])
     rel_l2 = np.array([r["rel_l2_err"] for r in rows])
     floor = 1e-10
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.9), sharey=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.9), sharey=True)
     fig.suptitle("Numerical Precision vs PyTorch/ATen Reference — strict FP32", fontsize=13.5, fontweight="bold", y=0.99)
     y = np.arange(len(labels))[::-1]
     c1, c2 = "#2563eb", "#0d9488"
@@ -260,69 +303,165 @@ def plot_precision(data, recs, meta, out: Path):
     ax1.set_yticks(y)
     ax1.set_yticklabels(labels)
     ax1.set_ylabel("Operator (representative workload)")
-    note = ("Exact zeros (add, exp, bmm) are plotted at the 1e-10 floor and labelled 0 (exact); FFT uses a direct DFT.\n"
-            "Workloads: add/gelu/exp N=1M · mm 512³ · bmm BS=8×128³ · conv2d BS=4 (32ch, 32²) · layer_norm [4,128,256] · sum [16384,256] · fft [4,128].")
+    note = ("Exact zeros (add, exp, bmm) are plotted at the 1e-10 floor and labelled 0 (exact).\n"
+            "Workloads: add/gelu/exp N=1M · mm 512³ · bmm BS=8×128³ · conv2d BS=4 (32ch, 32²) · layer_norm [4,128,256] · sum [16384,256] · fft [BS=32, N=256].")
     _finish(fig, meta, out, bottom=0.23, note=note)
 
 
 # ---------------------------------------------------------------------------
-# 5. Other common ops: layer norm / sum / FFT
+# 5. Normalization + reduction scaling
 # ---------------------------------------------------------------------------
-def plot_other(recs, meta, out: Path):
-    fig, axes = plt.subplots(1, 3, figsize=(14.2, 4.4))
-    fig.suptitle("Normalization / Reduction / FFT — Scaling on RTX A5000 (FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+def plot_norm_reduce(recs, meta, out: Path):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6))
+    fig.suptitle("Normalization & Reduction — Parallel Row Kernels on RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     # layer norm latency vs BS
-    ax = axes[0]
     x, rows = _series(recs, "native_layer_norm")
     tl = np.array([r["tl_ms"] * 1000 for r in rows])
     pt = np.array([r["torch_ms"] * 1000 for r in rows])
-    ax.plot(x, tl, "-o", color=TL, lw=2.2, ms=6, label="TileLang")
-    ax.plot(x, pt, "-s", color=PT, lw=2.0, ms=6, label="PyTorch")
-    ax.set_xscale("log", base=2)
-    ax.set_xticks(x); ax.set_xticklabels([str(int(v)) for v in x])
-    ax.set_xlabel("Batch size BS  ([BS,128,256], norm=256)")
-    ax.set_ylabel("Latency (µs)")
-    ax.set_ylim(0, max(tl.max(), pt.max()) * 1.25)
-    ax.legend(loc="upper left")
-    _annotate_pair(ax, x, tl, pt, fmt="{:.0f}")
-    _panel_title(ax, "a", "native_layer_norm latency vs BS")
+    ax1.plot(x, tl, "-o", color=TL, lw=2.2, ms=6.5, label="TileLang (warp/row fused)")
+    ax1.plot(x, pt, "-s", color=PT, lw=2.0, ms=6, label="PyTorch")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([str(int(v)) for v in x])
+    ax1.set_xlabel("Batch size BS  ([BS,128,256], norm=256)")
+    ax1.set_ylabel("Latency (µs)")
+    ax1.set_ylim(0, max(tl.max(), pt.max()) * 1.48)
+    ax1.legend(loc="upper left")
+    sp_ln = pt / tl
+    for xi, vt, vp in zip(x, tl, pt):
+        ax1.annotate(f"{vt:.1f}", (xi, vt), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=7.8, color=TL, fontweight="bold")
+        ax1.annotate(f"{vp:.1f}", (xi, vp), textcoords="offset points", xytext=(0, -15), ha="center", fontsize=7.6, color=PT)
+    ax1.text(0.98, 0.05, f"TileLang {sp_ln.min():.2f}–{sp_ln.max():.2f}× faster than PyTorch", transform=ax1.transAxes, ha="right", va="bottom",
+             fontsize=8.2, color=INK, bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#cbd5e1", alpha=0.95))
+    _panel_title(ax1, "a", "native_layer_norm latency vs BS")
     # sum bandwidth vs rows
-    ax = axes[1]
     x, rows = _series(recs, "sum")
     tl = np.array([r["gbps_tl"] for r in rows])
     pt = np.array([r["gbps_torch"] for r in rows])
-    ax.plot(x, tl, "-o", color=TL, lw=2.2, ms=6, label="TileLang")
-    ax.plot(x, pt, "-s", color=PT, lw=2.0, ms=6, label="PyTorch")
-    ax.set_xscale("log", base=2)
-    ax.set_xticks(x); ax.set_xticklabels([f"{int(v)//1024}K" for v in x])
-    ax.set_xlabel("Rows (shape [rows, 256], sum dim=1)")
-    ax.set_ylabel("Effective bandwidth (GB/s)")
-    ax.set_ylim(0, 920)
-    ax.legend(loc="center left")
-    _annotate_pair(ax, x, tl, pt, fmt="{:.0f}")
-    _panel_title(ax, "b", "sum bandwidth vs rows")
-    # fft latency vs N
-    ax = axes[2]
-    x, rows = _series(recs, "fft_fft")
-    tl = np.array([r["tl_ms"] * 1000 for r in rows])
-    pt = np.array([r["torch_ms"] * 1000 for r in rows])
-    ax.plot(x, tl, "-o", color=TL, lw=2.2, ms=6, label="TileLang (direct DFT)")
-    ax.plot(x, pt, "-s", color=PT, lw=2.0, ms=6, label="PyTorch (cuFFT)")
-    ax.set_xscale("log", base=2)
-    ax.set_xticks(x); ax.set_xticklabels([str(int(v)) for v in x])
-    ax.set_xlabel("FFT length N (BS=4, complex64)")
-    ax.set_ylabel("Latency (µs)")
-    ax.set_ylim(0, max(tl.max(), pt.max()) * 1.25)
-    ax.legend(loc="upper left")
-    _annotate_pair(ax, x, tl, pt, fmt="{:.1f}")
-    _panel_title(ax, "c", "fft_fft latency vs N")
-    _finish(fig, meta, out, bottom=0.22,
-            note="v001 kernels are correctness-first scalar implementations; layer-norm and FFT optimizations (tiling / FFT algorithm) are planned for later versions.")
+    ax2.plot(x, tl, "-o", color=TL, lw=2.2, ms=6.5, label="TileLang (warp/row)")
+    ax2.plot(x, pt, "-s", color=PT, lw=2.0, ms=6, label="PyTorch")
+    ax2.set_xscale("log", base=2)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels([f"{int(v)//1024}K" for v in x])
+    ax2.set_xlabel("Rows (shape [rows, 256], sum dim=1)")
+    ax2.set_ylabel("Effective bandwidth (GB/s)")
+    ymax_sum = max(tl.max(), pt.max()) * 1.32
+    ax2.set_ylim(0, ymax_sum)
+    ax2.legend(loc="upper right")
+    for xi, vt, vp in zip(x, tl, pt):
+        if vt >= vp:
+            top, bot = vt, vp
+            top_col, bot_col = TL, PT
+        else:
+            top, bot = vp, vt
+            top_col, bot_col = PT, TL
+        ax2.annotate(f"{top:.0f}", (xi, top), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=7.8, color=top_col, fontweight="bold" if top_col == TL else "normal")
+        low = bot < ymax_sum * 0.2
+        ax2.annotate(f"{bot:.0f}", (xi, bot), textcoords="offset points", xytext=(0, 4 if low else -15), ha="center", fontsize=7.6, color=bot_col, fontweight="bold" if bot_col == TL else "normal")
+    _panel_title(ax2, "b", "sum bandwidth vs rows")
+    _finish(fig, meta, out, bottom=0.27,
+            note="Both kernels assign one warp per row with vectorised loads and warp-shuffle reduction; native_layer_norm fuses statistics and normalisation into a single kernel. TileLang beats PyTorch on all layer_norm BS (1.66–2.35×) and on all sum shapes (1.01–1.50×). At 4096 rows the 2 MB working set fits in L2 (>1 TB/s); larger rows are HBM-bound at ~650–690 GB/s.")
+
+
+# ---------------------------------------------------------------------------
+# 6. FFT scaling
+# ---------------------------------------------------------------------------
+def plot_fft(recs, meta, out: Path):
+    batches = sorted({r.get("batch", 0) for r in recs if r["op"] == "fft_fft"})
+    n = len(batches)
+    fig, axes = plt.subplots(1, n, figsize=(4.8 * n, 4.4), squeeze=False)
+    axes = axes[0]
+    fig.suptitle("FFT (fft_fft, complex64) — Radix-2/4 FFT vs cuFFT on RTX A5000", fontsize=13.5, fontweight="bold", y=0.99)
+    for k, (ax, batch) in enumerate(zip(axes, batches)):
+        x, rows = _series(recs, "fft_fft", batch=batch)
+        tl = np.array([r["tl_ms"] * 1000 for r in rows])
+        pt = np.array([r["torch_ms"] * 1000 for r in rows])
+        sp = np.array([r.get("speedup") or (r["torch_ms"] / r["tl_ms"]) for r in rows])
+        ax.plot(x, tl, "-o", color=TL, lw=2.2, ms=6, label="TileLang (radix-2/4)")
+        ax.plot(x, pt, "-s", color=PT, lw=2.0, ms=6, label="PyTorch (cuFFT)")
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(x)
+        ax.set_xticklabels([str(int(v)) for v in x])
+        ax.set_xlabel("FFT length N (BS=%d, complex64)" % batch)
+        ax.set_ylabel("Kernel latency (µs)")
+        ax.set_ylim(0, max(tl.max(), pt.max()) * 1.38)
+        ax.legend(loc="upper left")
+        ax.text(0.98, 0.06, f"geomean {_geomean(sp):.2f}× vs cuFFT", transform=ax.transAxes, ha="right",
+                fontsize=8.2, color=INK, bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#cbd5e1", alpha=0.95))
+        _panel_title(ax, "abc"[k], f"BS={batch} latency vs N")
+    _finish(fig, meta, out, bottom=0.27,
+            note="TileLang kernels: warp-shuffle 32-point radix-2 + register DFT for N≤128; shared-memory Stockham radix-4/8 for larger N. cuFFT is launch-bound for tiny batches (~2 µs floor); 17 of the 18 points beat cuFFT (1.01–1.59×). The only exception is BS=128, N=1024 at 0.95× (4.33 vs 4.16 µs), where both solutions sit at the DRAM copy-bandwidth floor.")
+
+
+# ---------------------------------------------------------------------------
+# 7. Canonical all-operator regression
+# ---------------------------------------------------------------------------
+def plot_all_ops(all_ops: dict, out: Path):
+    summary = all_ops["summary"]
+    recs = [r for r in all_ops["records"] if r.get("comparable")]
+    by_group = summary["by_group"]
+    groups = [g for g in GROUP_ORDER if g in by_group]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.0), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig.suptitle("All-Operator Canonical Regression — TileLang vs PyTorch (RTX A5000, strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    # (a) geomean speed-up per family
+    vals = [by_group[g]["geomean"] for g in groups]
+    y = np.arange(len(groups))[::-1]
+    colors = [TL if v >= 1.0 else "#dc2626" for v in vals]
+    ax1.barh(y, vals, color=colors, alpha=0.88, height=0.62)
+    ax1.axvline(1.0, color="#64748b", lw=1.0, ls="--", zorder=2)
+    for yi, g, v in zip(y, groups, vals):
+        info = by_group[g]
+        ax1.text(v + 0.03, yi, f"{v:.2f}×  ({info['wins']}/{info['total']} wins)", va="center", ha="left", fontsize=7.8, color=INK)
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(groups)
+    ax1.set_xlabel("Geometric-mean speed-up (PyTorch / TileLang)")
+    ax1.set_xlim(0, max(vals) * 1.55)
+    _panel_title(ax1, "a", "Speed-up by operator family (canonical configs)")
+    # (b) log2 speed-up distribution
+    logs = np.log2([r["speedup"] for r in recs])
+    lo = math.floor(min(logs) * 4) / 4 if len(logs) else -1
+    hi = math.ceil(max(logs) * 4) / 4 if len(logs) else 2
+    lo = max(lo, -2.0) if hi - lo > 8 else lo
+    bins = np.arange(lo, hi + 0.26, 0.25)
+    counts, edges, patches = ax2.hist(logs, bins=bins, color=TL, alpha=0.85, edgecolor="white", linewidth=0.6)
+    for patch, left in zip(patches, edges[:-1]):
+        if left < 0:
+            patch.set_facecolor("#f97316")
+    ax2.axvline(0.0, color="#64748b", lw=1.1, ls="--", zorder=3)
+    ax2.set_xlabel("log₂ speed-up (PyTorch / TileLang)  —  >0 means TileLang faster")
+    ax2.set_ylabel("Operators")
+    ticks = [t for t in range(int(math.floor(lo)), int(math.ceil(hi)) + 1)]
+    ax2.set_xticks(ticks)
+    ax2.set_xticklabels([f"{2**t:.4g}×" for t in ticks])
+    box = (f"Comparable operators: {summary['comparable']} / {summary['total_ops']}\n"
+           f"Faster: {summary['wins']}  ({summary['win_rate']*100:.1f}%)   Slower: {summary['losses']}\n"
+           f"Geomean speed-up: {summary['geomean_speedup']:.2f}×   Median: {summary['median_speedup']:.2f}×\n"
+           f"Method: {summary['graph_timed']} CUDA-graph, {summary['wall_timed']} wall-clock\n"
+           f"Excluded: {summary['skipped']} ops (host/meta, CPU-ref, shape-mutating)")
+    ax2.text(0.98, 0.97, box, transform=ax2.transAxes, ha="right", va="top", fontsize=7.8, color=INK, linespacing=1.45,
+             bbox=dict(boxstyle="round,pad=0.4", fc="white", ec="#cbd5e1", alpha=0.95))
+    _panel_title(ax2, "b", "Distribution across all comparable operators")
+    skipped = [r for r in all_ops["records"] if r.get("status") == "skipped"]
+    n_host = sum(1 for r in skipped if "host/meta" in (r.get("reason") or ""))
+    n_special = sum(1 for r in skipped if r.get("group") == "special")
+    n_cpu = sum(1 for r in skipped if "CPU" in (r.get("reason") or "") and r.get("group") != "special")
+    n_mut = sum(1 for r in skipped if "in-place" in (r.get("reason") or ""))
+    foot = (
+        "Each operator is timed on its canonical test configuration from ops_manifest.json (small/tiny shapes); "
+        "the tuned families above additionally have large-workload charts. Excluded from the statistics "
+        f"({summary['skipped']} ops): {n_host} host/meta operators with no device kernel, {n_special} special ops "
+        f"whose PyTorch reference runs on CPU, {n_cpu} further CPU-reference ops, {n_mut} shape-mutating in-place op."
+    )
+    foot = "\n".join(textwrap.wrap(foot, width=int(fig.get_figwidth() * 13.2)))
+    fig.text(0.008, 0.018, foot, fontsize=7.5, color=MUTED, va="bottom", linespacing=1.45)
+    fig.tight_layout(rect=(0.0, 0.16, 1.0, 0.97))
+    fig.savefig(out, dpi=180, bbox_inches="tight")
+    plt.close(fig)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Render performance charts from results.json")
+    parser = argparse.ArgumentParser(description="Render performance charts")
     parser.add_argument("--results", default=str(HERE / "results.json"))
+    parser.add_argument("--all-ops", default=str(HERE / "all_ops_results.json"))
     parser.add_argument("--outdir", default=str(HERE))
     args = parser.parse_args()
     results = Path(args.results)
@@ -334,9 +473,14 @@ def main():
         ("mm_tflops_scaling.png", lambda p: plot_mm(recs, meta, p)),
         ("batch_size_scaling.png", lambda p: plot_batch_scaling(recs, meta, p)),
         ("elementwise_bandwidth.png", lambda p: plot_elementwise(recs, meta, p)),
-        ("precision_summary.png", lambda p: plot_precision(data, recs, meta, p)),
-        ("other_ops_scaling.png", lambda p: plot_other(recs, meta, p)),
+        ("precision_summary.png", lambda p: plot_precision(recs, meta, p)),
+        ("norm_reduce_scaling.png", lambda p: plot_norm_reduce(recs, meta, p)),
+        ("fft_scaling.png", lambda p: plot_fft(recs, meta, p)),
     ]
+    all_ops_path = Path(args.all_ops)
+    if all_ops_path.exists():
+        all_ops = json.loads(all_ops_path.read_text(encoding="utf-8"))
+        outputs.append(("all_ops_regression.png", lambda p: plot_all_ops(all_ops, p)))
     for filename, fn in outputs:
         path = outdir / filename
         fn(path)

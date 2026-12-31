@@ -12,7 +12,7 @@
 - **CANN backend**: every device kernel is generated from a shared TileLang macro and lowered to **AscendC** source through TileLang's Ascend pipeline. On an Ascend host with CANN `bisheng` and `torch_npu`, the same tests execute on NPU (`./test_ops.sh --backend cann --cann-mode run`).
 - **Per-op entrypoints**: `src/<op>/<op>.py` (`build_kernel(config=None, backend=...)`) and `src/<op>/test_<op>.py`, compatible with the original `TileLangOperators` scaffold.
 - **Verification & build scripts**: `test_ops.sh` (full numeric + lowering verification) and `build.sh` (compile verification producing CUDA `.so` libraries and AscendC sources).
-- **Performance atlas**: a benchmark harness plus matplotlib charts (TFLOPS, bandwidth, batch-size scaling, precision) for common operators in [`performance/`](performance/README.md).
+- **Tuned kernels + performance atlas**: family-level CUDA optimizations (tiled GEMM, implicit-GEMM convolution, vectorized elementwise, warp-level reductions / fused layer norm, radix FFT) measured by a 54-point benchmark suite and a 705-operator canonical regression; charts, methodology and raw data are in [`performance/`](performance/README.md).
 - **Documentation**: bilingual README and the [`performance/`](performance/README.md) atlas README. The developer guide, operator catalog, verification report and operator list (`DEV_GUIDE.md`, `OPERATOR_CATALOG.md`, `VERIFICATION.md`, `OPS.md`, `ops_schemas.json`) live in the local `docs/` workspace directory and are intentionally not committed to Git.
 
 ### Verification snapshot (`ops-v001`)
@@ -20,7 +20,7 @@
 | Check | Result |
 | :--- | :--- |
 | `./test_ops.sh --jobs 8` — operators covered | **705 / 705** (656 TileLang device-kernel ops + 49 host/meta ops) |
-| CUDA numeric verification (RTX A5000, sm_86, PyTorch 2.11 ATen references) | **705 / 705 PASS**, 0 failures (~12 s with 8 shards) |
+| CUDA numeric verification (RTX A5000, sm_86, PyTorch 2.11 ATen references) | **705 / 705 PASS**, 0 failures (12–35 s with 8 shards, warm/cold) |
 | CANN source-lowering verification (`target=ascend`, all device kernels) | **705 / 705 PASS**, 0 failures |
 | `./build.sh --jobs 8` — compile verification | **705 / 705 PASS** on both backends: CUDA `.so` + host/device source, AscendC `.cu` sources (~13 s) |
 
@@ -28,25 +28,45 @@ The per-operator verification report (`VERIFICATION.md`) and canonical test case
 
 ### Performance atlas (RTX A5000, strict FP32)
 
-Measured with CUDA-graph replay (GPU kernel time, host overhead excluded) and TF32 disabled on both sides. The `v001` kernels are correctness-first scalar implementations; the charts document this baseline against PyTorch's cuBLAS/cuDNN/cuFFT paths.
+This release adds family-level CUDA optimizations on top of the 705-operator library: shared-memory tiled GEMM with register accumulation, implicit-GEMM convolution with a shared halo, vectorized 128-bit elementwise kernels, warp-level reductions with a fused layer norm, radix-2/4/8 FFT, single-kernel `cat`, and host-side PrimFunc caching. Measurements use CUDA-graph replay (GPU kernel time, host overhead excluded), interleaved paired medians, and TF32 disabled on both sides.
+
+- **`mm`**: 1.00–1.20× vs cuBLAS from 128³ to 1024³; **14.10 TFLOPS** at 1024³ (cuBLAS 13.32).
+- **`bmm` / `conv2d` (BS=1…16)**: `bmm` is 1.18–4.15× faster at every batch size; `conv2d` is 1.18–1.44× faster for BS≤4 and ~0.89× at BS=8/16 (cuDNN remains ahead).
+- **Elementwise (`add`/`gelu`/`exp`, 1M–64M)**: matches PyTorch within ~1–2% at HBM bandwidth (~630–690 GB/s; the single 0.93× point is clock noise), and is ~1.2–1.3× faster than the previous scalar kernel at 1M elements.
+- **`native_layer_norm` / `sum` / `fft_fft`**: layer norm 1.66–2.35×, sum 1.01–1.50×, and FFT faster at 17 of 18 points (1.01–1.59×; only BS=128, N=1024 is 0.95× at the DRAM copy floor).
+- **All-operator canonical regression (705 ops)**: 578 comparable, **424 faster (73.4%)**, geomean **1.27×**, median **1.14×**; 556 operators are CUDA-graph timed and 22 wall-clock timed, with 127 excluded as host/meta, CPU-reference or shape-mutating.
 
 ![GEMM (mm) throughput and latency scaling](performance/mm_tflops_scaling.png)
 
-*GEMM (`mm`): 0.75 TFLOPS at 128³ (vs 0.79 cuBLAS) and 1.14 TFLOPS at 512³ (vs 9.73 cuBLAS) — correctness-first scalar dot products, no shared-memory tiling yet.*
+*GEMM (`mm`): shared-memory tiling + TM×TN register accumulation + `T.Pipelined` copies; 14.10 vs 13.32 TFLOPS at 1024³.*
 
 ![Batch-size scaling for bmm and conv2d](performance/batch_size_scaling.png)
 
-*Batch-size scaling: `bmm` reaches 1.42 TFLOPS at BS=16 and `conv2d` 1.63 TFLOPS; at small batches the scalar kernels can beat cuBLAS/cuDNN on launch overhead (e.g. `bmm` BS=2: 1.14 vs 0.44 TFLOPS).*
+*Batch-size scaling: tuned `bmm` (1.18–4.15×) and shared-halo implicit-GEMM `conv2d` (1.18–1.44× for BS≤4; ~0.89× at BS=8/16).*
 
 ![Elementwise memory bandwidth and latency](performance/elementwise_bandwidth.png)
 
-*Elementwise `add`/`gelu`/`exp` reach ~645 GB/s at N=64M, matching PyTorch elementwise bandwidth; at 1M elements PyTorch's vectorized kernels are ~25% faster.*
+*Elementwise: 128-bit vectorized loads/stores with grid-stride tails, matching PyTorch at HBM bandwidth (~630–690 GB/s at 64M elements).*
 
 ![Numerical precision vs PyTorch/ATen reference](performance/precision_summary.png)
 
-*Numerical precision: all operators stay within FP32 rounding (largest relative L2 error 9.52e-06 for the direct-DFT `fft_fft`); `add`, `exp` and `bmm` match the reference bit-for-bit on the measured workloads.*
+*Numerical precision (strict FP32): max_abs ≤ 1e-4 and rel_l2 ≤ 4.5e-7 on the tuned workloads; the radix FFT is 1–2 orders of magnitude more accurate than the old direct DFT.*
 
-The full atlas — including `native_layer_norm` / `sum` / `fft_fft` scaling, methodology, result tables and reproduce commands — is in [`performance/README.md`](performance/README.md).
+![native_layer_norm and sum scaling](performance/norm_reduce_scaling.png)
+
+*One warp per row with vectorized loads and warp-shuffle reductions: fused `native_layer_norm` (1.66–2.35×) and `sum` (1.01–1.50×).*
+
+![FFT latency vs length and batch size](performance/fft_scaling.png)
+
+*Warp-shuffle radix-2 FFT for N≤128 and shared-memory Stockham radix-4/8 for N=256–1024; 17 of 18 points faster than cuFFT.*
+
+![All-operator canonical regression by family](performance/all_ops_regression.png)
+
+*All-operator canonical regression: per-family geomean speed-up and distribution over 578 comparable operators (24 exact ties; 154 not faster).*
+
+**Not every operator is faster**: 2-D/3-D and real FFT transforms still use the direct-DFT fallback (0.30–0.74×), backward padding / grid-sampler kernels and split/unbind style ops are slower on tiny canonical shapes, and 22 graph-incompatible operators are wall-clock timed (host overhead included). See the limitations section of [`performance/README.md`](performance/README.md) for the full list.
+
+The full atlas — methodology, optimization notes by family, result tables for all seven charts, the complete 705-operator breakdown, limitations and reproduce commands — is in [`performance/README.md`](performance/README.md).
 
 ### Operator families
 
@@ -129,11 +149,12 @@ python src/add/test_add.py --backend cuda
 ### Benchmark & performance atlas
 
 ```bash
-python performance/benchmark_ops.py   # benchmark 9 common operators -> performance/results.json
-python performance/plot_metrics.py    # regenerate the 5 matplotlib charts in performance/
+python performance/benchmark_ops.py              # 54 tuned measurements -> performance/results.json
+python performance/run_all_ops_regression.py     # 705-operator canonical regression -> performance/all_ops_results.json
+python performance/plot_metrics.py               # regenerate the 7 charts in performance/
 ```
 
-See [`performance/README.md`](performance/README.md) for the hardware/software snapshot, measurement methodology, result tables and all charts.
+The all-operator regression takes ~15–20 min on the RTX A5000 because graph-incompatible operators are re-measured in fresh processes; `benchmark_ops.py --quick` runs a reduced smoke-test workload. See [`performance/README.md`](performance/README.md) for the hardware/software snapshot, measurement methodology, result tables and all charts.
 
 ### Library usage
 
@@ -193,7 +214,7 @@ tilelang_ops/
 src/<op>/<op>.py        # generated per-op entrypoint (build_kernel)
 src/<op>/test_<op>.py   # generated per-op test entrypoint
 scripts/                # manifest/coverage/src generation, build driver, report tools
-performance/            # benchmark harness, results.json, matplotlib atlas + README
+performance/            # benchmark harnesses, results.json, all_ops_results.json, 7 charts + README
 build.sh                # compile verification script
 test_ops.sh             # full verification script
 ops_manifest.json       # 705 operators -> family mapping
@@ -219,7 +240,7 @@ The generated per-operator report and platform notes are kept in the local `docs
 - **CANN runtime on this host**: the development machine is a CUDA-only host without the CANN toolkit or `torch_npu`. CANN adaptation is therefore verified at the source-lowering level (every kernel produces AscendC code); NPU runtime execution should be re-run with `./test_ops.sh --backend cann --cann-mode run` on an Ascend host.
 - **Vendor/legacy entrypoints** (`cudnn_batch_norm*`, `miopen_*`, `mkldnn_rnn_layer*`, `quantized_gru/lstm`) implement the same mathematical contract as the native equivalent on the canonical test cases documented in the family modules; they do not dispatch to vendor libraries.
 - **Random outputs** are statistically verified rather than compared bit-for-bit to PyTorch's RNG stream.
-- **Performance**: the v001 kernels prioritise correctness, dual-backend coverage and maintainability; tiled performance tuning is left for later versions. The `performance/` atlas quantifies this baseline (see [`performance/README.md`](performance/README.md)).
+- **Performance**: family-level CUDA fast paths cover the compute-heavy workloads (`mm`/`bmm`/`addmm`, `conv2d`, contiguous elementwise, 18 reductions, forward layer norm, power-of-two 1-D complex FFT, `cat`); CANN keeps the generic kernels and is not benchmarked. On the 705-operator canonical regression, 424 of 578 comparable operators are faster (geomean 1.27×); known gaps include `conv2d` at BS=8/16, 2-D/real FFT, backward padding and split/unbind kernels, and wall-clock-only dynamic ops. See [`performance/README.md`](performance/README.md) for the honest breakdown.
 - **Docs**: `docs/` is workspace-local documentation and is not tracked in Git; only the READMEs and the `performance/` atlas are committed.
 - No build artifacts (`build/`, `logs/`, `outputs/`) are committed.
 

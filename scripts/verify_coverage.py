@@ -10,8 +10,8 @@ sys.path.insert(0, str(ROOT))
 
 def main():
     manifest = json.loads((ROOT / "ops_manifest.json").read_text(encoding="utf-8"))
-    from tilelang_ops.registry import CASES
-    import tilelang_ops.ops  # noqa: F401
+    from tachyon_ops.registry import CASES
+    import tachyon_ops.ops  # noqa: F401
 
     expected = {op["name"]: op for op in manifest["ops"]}
     registered = set(CASES)

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# TileLangOperators 双后端算子验证脚本 / dual-backend operator verification script
+# TachyonOps（超光算子库）双后端算子验证脚本 / dual-backend operator verification script
 #
-# 默认验证 ops_manifest.json 中全部 705 个算子：
+# 默认验证 ops_manifest.json 中全部 705 个 TachyonOps 算子（规范名 tachyon_<op>）：
 #   * CUDA: 编译并在本地 NVIDIA GPU 上运行，与 PyTorch/ATen 参考结果对比
 #   * CANN: 将全部 AscendC kernel lower 为源码（有 NPU/torch_npu 时可直接运行）
 #
 # 用法: ./test_ops.sh [选项]
 #   -b, --backend <both|cuda|cann>   验证后端（默认 both）
 #   -j, --jobs <N>                   并行分片数（默认 8）
-#       --ops a,b,c                  只验证指定算子
+#       --ops tachyon_add,tachyon_abs  只验证指定算子（规范名 tachyon_<op>；裸 ATen 名作为别名也可用）
 #       --group g1,g2                只验证指定算子组
-#       --exclude a,b                排除指定算子
+#       --exclude tachyon_add,tachyon_mm  排除指定算子
 #       --cann-mode <auto|lower|run> CANN 模式（默认 auto：有 NPU 则运行，否则 lower 验证）
 #       --timeout <秒>               单算子超时（默认 300）
 #       --report-dir <dir>           报告/日志目录（默认 logs/verify）
@@ -99,7 +99,7 @@ mkdir -p "$REPORT_DIR"
 rm -f "$REPORT_DIR"/shard_*.json "$REPORT_DIR"/shard_*.log "$REPORT_DIR"/report.json
 
 # 计算选中算子数量，用于决定分片数。
-TOTAL_OPS="$("$PYTHON_BIN" -m tilelang_ops.runner "${FILTER_ARGS[@]}" --list | wc -l | tr -d ' ')"
+TOTAL_OPS="$("$PYTHON_BIN" -m tachyon_ops.runner "${FILTER_ARGS[@]}" --list | wc -l | tr -d ' ')"
 if [[ "$TOTAL_OPS" -eq 0 ]]; then
     echo "[test_ops] 错误: 没有匹配的算子" >&2; exit 2
 fi
@@ -113,11 +113,11 @@ echo "[test_ops] backend=$BACKEND  ops=$TOTAL_OPS  jobs=$JOBS  report_dir=$REPOR
 START_TS="$(date +%s)"
 PIDS=()
 if [[ "$JOBS" -le 1 ]]; then
-    "$PYTHON_BIN" -m tilelang_ops.runner "${FILTER_ARGS[@]}" --backend "$BACKEND" "${RUNNER_ARGS[@]}" --json "$REPORT_DIR/shard_0.json"
+    "$PYTHON_BIN" -m tachyon_ops.runner "${FILTER_ARGS[@]}" --backend "$BACKEND" "${RUNNER_ARGS[@]}" --json "$REPORT_DIR/shard_0.json"
     RC=$?
 else
     for ((k=0; k<JOBS; k++)); do
-        "$PYTHON_BIN" -m tilelang_ops.runner "${FILTER_ARGS[@]}" --backend "$BACKEND" "${RUNNER_ARGS[@]}" \
+        "$PYTHON_BIN" -m tachyon_ops.runner "${FILTER_ARGS[@]}" --backend "$BACKEND" "${RUNNER_ARGS[@]}" \
             --shard "$k/$JOBS" --json "$REPORT_DIR/shard_$k.json" --quiet > "$REPORT_DIR/shard_$k.log" 2>&1 &
         PIDS+=($!)
     done

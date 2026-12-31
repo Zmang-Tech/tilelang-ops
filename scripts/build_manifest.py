@@ -50,14 +50,22 @@ def classify(names):
                 raise SystemExit(f"unknown {n}")
     return groups
 
+PREFIX = "tachyon_"
+
+
 def main():
     names = read_names()
     groups = classify(names)
     out = []
     for name in names:
         g = next(g for g, items in groups.items() if name in items)
-        out.append({"name": name, "group": g, "status": "pending"})
+        out.append({"name": f"{PREFIX}{name}", "group": g, "status": "pending"})
     manifest = {
+        "project": "TachyonOps",
+        "project_zh": "超光算子库",
+        "package": "tachyon_ops",
+        "version": "0.2.0",
+        "operator_prefix": PREFIX,
         "source": "docs/OPS.md",
         "total": len(out),
         "groups": {g: len(items) for g, items in sorted(groups.items())},

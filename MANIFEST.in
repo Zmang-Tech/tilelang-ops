@@ -1,0 +1,7 @@
+include README.md README_zh.md CHANGELOG.md LICENSE pyproject.toml
+include ops_manifest.json
+recursive-include performance *.py *.md *.json *.png
+recursive-include scripts *.py *.sh
+recursive-exclude build *
+recursive-exclude logs *
+recursive-exclude docs *

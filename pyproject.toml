@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tachyon_ops"
+dynamic = ["version"]
+description = "TachyonOps (超光算子库) — 705 ATen operators implemented in TileLang for NVIDIA CUDA and Huawei Ascend CANN, with PyTorch performance baselines"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Zmang-Tech", email = "201831771214@users.noreply.github.com" },
+]
+keywords = ["tilelang", "tachyonops", "tachyon", "pytorch", "aten", "cuda", "cann", "ascend", "operators", "gpu"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Runtime dependencies installed automatically by pip when installing the wheel.
+dependencies = [
+    "torch>=2.0",
+    "tilelang>=0.1.16",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# Plotting/benchmark extras for performance/benchmark_ops.py and performance/plot_metrics.py.
+bench = [
+    "matplotlib>=3.7",
+    "pillow>=9",
+]
+dev = [
+    "matplotlib>=3.7",
+    "pillow>=9",
+]
+
+[project.scripts]
+tachyon-ops = "tachyon_ops.runner:main"
+
+[project.urls]
+Homepage = "https://github.com/Zmang-Tech/tilelang-tachyon-ops"
+Repository = "https://github.com/Zmang-Tech/tilelang-tachyon-ops"
+Issues = "https://github.com/Zmang-Tech/tilelang-tachyon-ops/issues"
+Changelog = "https://github.com/Zmang-Tech/tilelang-tachyon-ops/blob/ops-v001/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "tachyon_ops._version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["tachyon_ops*"]
+exclude = ["tachyon_ops*.tests"]
+
+[tool.setuptools.package-data]
+tachyon_ops = ["py.typed"]

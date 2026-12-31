@@ -11,8 +11,8 @@ sys.path.insert(0, str(ROOT))
 def main() -> int:
     manifest_path = ROOT / "ops_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    import tilelang_ops.ops  # noqa: F401
-    from tilelang_ops.registry import CASES
+    import tachyon_ops.ops  # noqa: F401
+    from tachyon_ops.registry import CASES
 
     missing = []
     host = []

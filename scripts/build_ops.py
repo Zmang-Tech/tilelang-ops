@@ -67,7 +67,7 @@ def _bisheng_path():
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description="Compile verification for tilelang-ops")
+    p = argparse.ArgumentParser(description="Compile verification for TachyonOps (tilelang-tachyon-ops)")
     p.add_argument("--ops", action="append")
     p.add_argument("--group", action="append")
     p.add_argument("--exclude", action="append")
@@ -96,9 +96,9 @@ def main(argv=None) -> int:
     except Exception:
         pass
 
-    import tilelang_ops.ops  # noqa: F401
-    from tilelang_ops.common import compile_prim_func, lower_prim_func, normalize_backend
-    from tilelang_ops.registry import get_case, merge_config
+    import tachyon_ops.ops  # noqa: F401
+    from tachyon_ops.common import compile_prim_func, lower_prim_func, normalize_backend
+    from tachyon_ops.registry import get_case, merge_config
 
     build_dir = ROOT / "build"
     if args.clean:

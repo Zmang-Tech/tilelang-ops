@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# TileLangOperators 编译验证脚本 / compile verification script (CUDA + CANN)
+# TachyonOps（超光算子库）编译验证脚本 / compile verification script (CUDA + CANN)
 #
-# 编译 ops_manifest.json 中的全部算子：
-#   * CUDA: 编译每个 kernel 为 build/<op>/cuda/<op>.so，并保存设备端/主机端源码
-#   * CANN: 有 bisheng 时编译，否则 lower 为 build/<op>/cann/<op>.cu (AscendC 源码)
+# 编译 ops_manifest.json 中的全部 705 个 TachyonOps 算子（规范名 tachyon_<op>）：
+#   * CUDA: 编译每个 kernel 为 build/tachyon_<op>/cuda/tachyon_<op>.so，并保存设备端/主机端源码
+#   * CANN: 有 bisheng 时编译，否则 lower 为 build/tachyon_<op>/cann/tachyon_<op>.cu (AscendC 源码)
 #
 # 用法: ./build.sh [选项]
 #   -b, --backend <both|cuda|cann>   编译后端（默认 both）
 #   -j, --jobs <N>                   并行分片数（默认 8）
-#       --ops a,b,c                  只编译指定算子
+#       --ops tachyon_add,tachyon_abs  只编译指定算子（规范名 tachyon_<op>；裸 ATen 名作为别名也可用）
 #       --group g1,g2                只编译指定算子组
-#       --exclude a,b                排除指定算子
+#       --exclude tachyon_add,tachyon_mm  排除指定算子
 #       --no-coverage-check          跳过 705 算子覆盖率检查
 #       --skip-src-check             跳过 src/ 生成文件一致性检查
 #   -c, --clean                      清理 build/ 后重新编译
@@ -88,7 +88,7 @@ REPORT_DIR="logs/build"
 mkdir -p "$REPORT_DIR" build
 rm -f "$REPORT_DIR"/shard_*.json "$REPORT_DIR"/shard_*.log "$REPORT_DIR"/report.json
 
-TOTAL_OPS="$("$PYTHON_BIN" -m tilelang_ops.runner "${FILTER_ARGS[@]}" --list | wc -l | tr -d ' ')"
+TOTAL_OPS="$("$PYTHON_BIN" -m tachyon_ops.runner "${FILTER_ARGS[@]}" --list | wc -l | tr -d ' ')"
 if [[ "$TOTAL_OPS" -eq 0 ]]; then echo "[build] 没有匹配的算子" >&2; exit 2; fi
 if [[ -z "$JOBS" ]]; then
     JOBS="$(nproc 2>/dev/null || echo 4)"
@@ -121,5 +121,5 @@ if [[ "$RC" -ne 0 || "$MERGE_RC" -ne 0 ]]; then
     echo "[build] 编译验证未通过" >&2
     exit 1
 fi
-echo "[build] 全部编译完成: build/<op>/<backend>/{<op>.cu,<op>.so,kernel_meta.json}"
+echo "[build] 全部编译完成: build/tachyon_<op>/<backend>/{tachyon_<op>.cu,tachyon_<op>.so,kernel_meta.json}"
 exit 0

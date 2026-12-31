@@ -15,13 +15,14 @@ def main() -> int:
     p.add_argument("--out", default=str(ROOT / "docs" / "OPERATOR_CATALOG.md"))
     args = p.parse_args()
     manifest = json.loads((ROOT / "ops_manifest.json").read_text(encoding="utf-8"))
-    import tilelang_ops.ops  # noqa: F401
-    from tilelang_ops.registry import CASES
+    import tachyon_ops.ops  # noqa: F401
+    from tachyon_ops.registry import CASES
 
     lines = []
-    lines.append("# Operator Catalog — tilelang-ops `ops-v001`")
+    version = manifest.get("version", "0.2.0")
+    lines.append(f"# TachyonOps Operator Catalog — 超光算子库 v{version} (`ops-v001`)")
 
-    lines.append("This catalog lists every ATen operator in `docs/OPS.md`, its family, whether it is implemented with a TileLang device kernel or host/meta semantics, and the canonical test case exercised by `test_ops.sh` (see each module's `notes`/docstrings for details).")
+    lines.append("This catalog lists every ATen base operator in `docs/OPS.md` under its canonical TachyonOps name (`tachyon_<op>`), its family, whether it is implemented with a TileLang device kernel or host/meta semantics, and the canonical test case exercised by `test_ops.sh` (see each module's `notes`/docstrings for details).")
 
     total = len(manifest["ops"])
     host = [o["name"] for o in manifest["ops"] if o["name"] in CASES and CASES[o["name"]].build_kernels is None]

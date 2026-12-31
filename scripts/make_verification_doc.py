@@ -27,7 +27,7 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("report")
     p.add_argument("--out", default=str(ROOT / "docs" / "VERIFICATION.md"))
-    p.add_argument("--title", default="Verification Report — tilelang-ops `ops-v001`")
+    p.add_argument("--title", default="Verification Report — TachyonOps (超光算子库) v0.2.0 (`ops-v001`)")
     p.add_argument("--build-report", default=None, help="optional logs/build/report.json")
     args = p.parse_args()
 
@@ -71,9 +71,9 @@ def main() -> int:
         for b in bdata.get("backends", []):
             counts = bsum.get(b, {})
             if b == "cuda":
-                what = "Each kernel compiled through `tvm_ffi`; `<op>.cu`, `<op>_host.c`, `<op>.so`, `kernel_meta.json` exported under `build/<op>/cuda/`"
+                what = "Each kernel compiled through `tvm_ffi`; `tachyon_<op>.cu`, `tachyon_<op>_host.c`, `tachyon_<op>.so`, `kernel_meta.json` exported under `build/tachyon_<op>/cuda/`"
             else:
-                what = "Each kernel lowered to AscendC source under `build/<op>/cann/` (compiled to `.so` when `bisheng` is available)"
+                what = "Each kernel lowered to AscendC source under `build/tachyon_<op>/cann/` (compiled to `.so` when `bisheng` is available)"
             L.append(f"| `{b}` | {what} | {counts.get('PASS', 0)} | {bsum.get('total', total)} |")
         L.append("")
 
@@ -104,7 +104,7 @@ def main() -> int:
     L.append("- Stochastic operators are verified with deterministic seeds and distributional/property checks; eigen/SVD outputs use invariant-based comparisons where vectors are not unique up to phase/sign.")
     L.append("- Some mathematical references execute on CPU copies of the inputs because PyTorch's CUDA jiterator kernels need `libnvrtc-builtins.so.13.0`, which is absent on this host (special functions, gcd/lcm, legacy mkldnn RNN). The runner compares the CPU expected values against the CUDA actual values on CPU.")
     L.append("- Vendor/legacy entrypoints (`cudnn_batch_norm*`, `miopen_*`, `mkldnn_rnn_layer*`, `quantized_gru/lstm`) implement the equivalent mathematical contract and use an equivalent ATen/PyTorch reference for verification; see per-op notes.")
-    L.append("- Canonical input shapes, dtypes and overloads for every operator are recorded in `docs/OPERATOR_CATALOG.md` and in the `notes`/docstrings of `tilelang_ops/ops/*`.")
+    L.append("- Canonical input shapes, dtypes and overloads for every operator are recorded in `docs/OPERATOR_CATALOG.md` and in the `notes`/docstrings of `tachyon_ops/ops/*`.")
     L.append("")
 
     L.append("## Per-operator status")

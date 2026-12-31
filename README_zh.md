@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-> **TachyonOps（超光算子库）** · 仓库地址：<https://github.com/Zmang-Tech/tilelang-tachyon-ops> · 分支 **`ops-v001`** · 版本 **0.2.0**（标签 **`v0.2.0`**）。
+> **TachyonOps（超光算子库）** · 仓库地址：<https://github.com/Zmang-Tech/tilelang-tachyon-ops> · PyPI：<https://pypi.org/project/tachyon-ops/> · 分支 **`ops-v001`** · 版本 **0.2.0**（标签 **`v0.2.0`**）。
 > 使用 TileLang 以规范名称 **`tachyon_<op>`** 实现 **全部 705 个 ATen 基础算子**，同时适配 **NVIDIA CUDA** 与 **华为昇腾 CANN** 两个平台。
 
 ## 版本内容
@@ -11,7 +11,7 @@
 - **CUDA 后端**：全部算子在本地 **NVIDIA RTX A5000 (sm_86)** 上完成编译与运行，并与 PyTorch 2.11 ATen 参考结果进行数值比对（形状、dtype、数值）。
 - **CANN 后端**：所有设备端 kernel 由同一份 TileLang 计算宏生成，并通过 TileLang Ascend 流水线 lower 为 **AscendC** 源码。在具备 CANN `bisheng` 与 `torch_npu` 的昇腾机器上，可用 `./test_ops.sh --backend cann --cann-mode run` 在 NPU 上执行同一套测试。
 - **单算子入口**：`src/tachyon_<op>/tachyon_<op>.py`（`build_kernel(config=None, backend=...)`）与 `src/tachyon_<op>/test_tachyon_<op>.py`；编译产物为 `build/tachyon_<op>/<backend>/tachyon_<op>.{cu,so}` 以及启动脚本 `build/tachyon_<op>/test_tachyon_<op>`。
-- **打包与安装**：`pyproject.toml`（setuptools）用于构建 wheel `dist/tachyon_ops-0.2.0-py3-none-any.whl`。运行依赖（`torch`、`tilelang`、`numpy`）声明在 wheel 元数据中，pip 会自动安装；同时提供 `tachyon-ops` 命令行入口。详见[安装](#安装)。
+- **打包与安装**：已发布到 PyPI：[`tachyon-ops` 0.2.0](https://pypi.org/project/tachyon-ops/)（`pip install tachyon_ops`）。`pyproject.toml`（setuptools）用于构建 wheel `dist/tachyon_ops-0.2.0-py3-none-any.whl`。运行依赖（`torch`、`tilelang`、`numpy`）声明在 wheel 元数据中，pip 会自动安装；同时提供 `tachyon-ops` 命令行入口。详见[安装](#安装)。
 - **验证与编译脚本**：`test_ops.sh`（全量数值 + lower 验证）与 `build.sh`（编译验证，生成 CUDA `.so` 与 AscendC 源码）。
 - **调优 kernel 与性能图集**：按算子族做了 CUDA 优化（分块 GEMM、隐式 GEMM 卷积、128-bit 向量化逐元素、warp 级归约 / 融合 layer norm、radix FFT），并配套 54 点调优基准与 705 算子规范配置全量回归；图表、方法与原始数据见 [`performance/`](performance/README.md)。
 - **文档**：中英文 README、[CHANGELOG.md](CHANGELOG.md)、[`performance/`](performance/README.md) 图集说明，以及已提交到 [`docs/`](docs/) 的项目文档：[开发指南](docs/DEV_GUIDE.md)、[算子目录](docs/OPERATOR_CATALOG.md)、[验证报告](docs/VERIFICATION.md)、[算子清单](docs/OPS.md) 与算子 schema（[ops_schemas.json](docs/ops_schemas.json)）。
@@ -103,8 +103,11 @@
 ### 安装
 
 ```bash
-# 在仓库根目录执行：安装已构建的 wheel；pip 会根据 wheel 元数据
-# 自动安装运行依赖（torch、tilelang、numpy）。
+# 从 PyPI 安装（已发布 0.2.0；PyPI 展示名为 tachyon-ops）：
+# pip 会根据 wheel 元数据自动安装运行依赖（torch、tilelang、numpy）。
+pip install tachyon_ops
+
+# 或在仓库根目录安装已构建的 wheel（同一产物）：
 pip install dist/tachyon_ops-0.2.0-py3-none-any.whl
 
 # 从源码目录进行可编辑 / 开发安装：

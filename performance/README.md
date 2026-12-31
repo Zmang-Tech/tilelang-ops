@@ -25,7 +25,10 @@ The numbers in this atlas were produced with `tachyon_ops` **0.2.0**; both JSON 
 `package`, `version` and a UTC+8 timestamp in their `meta` block.
 
 ```bash
-# From the repository root: install the wheel; pip installs torch, tilelang and numpy automatically.
+# From PyPI (published 0.2.0; PyPI displays the project as tachyon-ops):
+pip install tachyon_ops
+
+# Or from the repository root: install the wheel; pip installs torch, tilelang and numpy automatically.
 pip install dist/tachyon_ops-0.2.0-py3-none-any.whl
 
 # Editable install with the plotting extras (matplotlib, Pillow) for benchmark_ops.py / plot_metrics.py:
@@ -363,8 +366,8 @@ python performance/plot_metrics.py --results /tmp/results.json --all-ops /tmp/al
 ```
 
 Requirements: Python 3.10+, PyTorch 2.11 with CUDA, TileLang 0.1.16, an NVIDIA GPU; `matplotlib`, `numpy` and
-`Pillow` for plotting. Install the package and plotting extras with `pip install dist/tachyon_ops-0.2.0-py3-none-any.whl`
-and `pip install -e ".[bench]"` (or `pip install matplotlib Pillow`); verify with
+`Pillow` for plotting. Install the package (`pip install tachyon_ops` from PyPI, or `pip install dist/tachyon_ops-0.2.0-py3-none-any.whl` from the checkout) and plotting extras with
+`pip install -e ".[bench]"` (or `pip install matplotlib Pillow`); verify with
 `python -c "import tachyon_ops; print(tachyon_ops.__version__)"` → `0.2.0`.
 
 ## Files

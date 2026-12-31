@@ -6,6 +6,7 @@ All notable changes to **TachyonOps (超光算子库)** are documented in this f
 
 ## [Unreleased]
 
+- **Published to PyPI**: `tachyon_ops` **0.2.0** is now available on PyPI at <https://pypi.org/project/tachyon-ops/> (`pip install tachyon_ops`); the uploaded wheel is byte-identical to `dist/tachyon_ops-0.2.0-py3-none-any.whl` (sha256 `e9c7d960…cedb138f`). README/README_zh and the performance atlas README now show the PyPI install command alongside the local wheel/editable installs.
 - **Committed project documentation**: the developer guide (`docs/DEV_GUIDE.md`), operator catalog (`docs/OPERATOR_CATALOG.md`), verification report (`docs/VERIFICATION.md`), operator list (`docs/OPS.md`) and operator schemas (`docs/ops_schemas.json`) are now tracked in Git (previously local-only and ignored). `README.md`/`README_zh.md` link to them; `.gitignore` whitelists those five files while keeping the two local paradigm reference notes ignored. Package code, version `0.2.0` and the wheel are unchanged.
 
 ## [0.2.0] — 2026-12-31

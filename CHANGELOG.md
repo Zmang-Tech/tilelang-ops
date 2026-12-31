@@ -4,6 +4,10 @@ All notable changes to **TachyonOps (超光算子库)** are documented in this f
 `MAJOR.MINOR.PATCH` version scheme; operator package versions are tracked in `tachyon_ops/_version.py` and
 `ops_manifest.json`.
 
+## [Unreleased]
+
+- **Committed project documentation**: the developer guide (`docs/DEV_GUIDE.md`), operator catalog (`docs/OPERATOR_CATALOG.md`), verification report (`docs/VERIFICATION.md`), operator list (`docs/OPS.md`) and operator schemas (`docs/ops_schemas.json`) are now tracked in Git (previously local-only and ignored). `README.md`/`README_zh.md` link to them; `.gitignore` whitelists those five files while keeping the two local paradigm reference notes ignored. Package code, version `0.2.0` and the wheel are unchanged.
+
 ## [0.2.0] — 2026-12-31
 
 The first TachyonOps-branded release (`tilelang-tachyon-ops`, branch `ops-v001`, tag `v0.2.0`). It rebrands the
@@ -40,7 +44,7 @@ and verification snapshot.
 - **Documentation** updates: rebranded `README.md` and `README_zh.md`; refreshed `docs/DEV_GUIDE.md`; TachyonOps
   0.2.0 notes and `tachyon_*` examples in `docs/TileLang算子编写范式.md` and `docs/AscendC算子编写范式.md`; local
   generated docs (`VERIFICATION.md`, `OPERATOR_CATALOG.md`, `OPS.md`) updated with TachyonOps headers and the
-  ATen → `tachyon_<op>` mapping.
+  ATen → `tachyon_<op>` mapping; these project docs are now committed under `docs/` (see Unreleased).
 
 ### Changed
 

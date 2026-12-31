@@ -14,7 +14,7 @@
 - **打包与安装**：`pyproject.toml`（setuptools）用于构建 wheel `dist/tachyon_ops-0.2.0-py3-none-any.whl`。运行依赖（`torch`、`tilelang`、`numpy`）声明在 wheel 元数据中，pip 会自动安装；同时提供 `tachyon-ops` 命令行入口。详见[安装](#安装)。
 - **验证与编译脚本**：`test_ops.sh`（全量数值 + lower 验证）与 `build.sh`（编译验证，生成 CUDA `.so` 与 AscendC 源码）。
 - **调优 kernel 与性能图集**：按算子族做了 CUDA 优化（分块 GEMM、隐式 GEMM 卷积、128-bit 向量化逐元素、warp 级归约 / 融合 layer norm、radix FFT），并配套 54 点调优基准与 705 算子规范配置全量回归；图表、方法与原始数据见 [`performance/`](performance/README.md)。
-- **文档**：中英文 README、[CHANGELOG.md](CHANGELOG.md) 与 [`performance/`](performance/README.md) 图集说明；开发指南、算子目录、验证报告与算子清单（`DEV_GUIDE.md`、`OPERATOR_CATALOG.md`、`VERIFICATION.md`、`OPS.md`、`ops_schemas.json`）保留在本地 `docs/` 工作区目录，不纳入 Git 仓库。
+- **文档**：中英文 README、[CHANGELOG.md](CHANGELOG.md)、[`performance/`](performance/README.md) 图集说明，以及已提交到 [`docs/`](docs/) 的项目文档：[开发指南](docs/DEV_GUIDE.md)、[算子目录](docs/OPERATOR_CATALOG.md)、[验证报告](docs/VERIFICATION.md)、[算子清单](docs/OPS.md) 与算子 schema（[ops_schemas.json](docs/ops_schemas.json)）。
 
 ### 验证快照（v0.2.0）
 
@@ -25,7 +25,7 @@
 | CANN 源码 lower 验证（`target=ascend`，全部设备 kernel） | **705 / 705 PASS**，0 失败 |
 | `./build.sh --jobs 8` — 编译验证 | 双后端 **705 / 705 PASS**：CUDA 生成 `.so` 与主机/设备源码，CANN 生成 `.cu` 源码 |
 
-逐算子验证报告（`VERIFICATION.md`）与规范测试用例（`OPERATOR_CATALOG.md`）在本地由上述报告生成，不纳入 Git 仓库。
+逐算子验证报告（[`docs/VERIFICATION.md`](docs/VERIFICATION.md)）与规范测试用例（[`docs/OPERATOR_CATALOG.md`](docs/OPERATOR_CATALOG.md)）由上述报告生成并提交到 Git；重跑验证/编译脚本后可重新生成。
 
 ### 性能图集（RTX A5000，严格 FP32）
 
@@ -141,7 +141,7 @@ python -m tachyon_ops.runner --backend both --json logs/verify/report.json
 ./test_ops.sh --cann-mode run                   # 在昇腾 NPU 上运行（需 torch_npu）
 ```
 
-`test_ops.sh` 会先校验 705 个清单算子全部注册、`src/` 生成文件无过期，然后并行分片运行并输出 `logs/verify/report.json`。本地验证报告（`docs/VERIFICATION.md`，不提交）由以下命令生成：
+`test_ops.sh` 会先校验 705 个清单算子全部注册、`src/` 生成文件无过期，然后并行分片运行并输出 `logs/verify/report.json`。已提交的验证报告（[`docs/VERIFICATION.md`](docs/VERIFICATION.md)）由以下命令生成：
 
 ```bash
 python scripts/make_verification_doc.py logs/verify/report.json --build-report logs/build/report.json
@@ -207,7 +207,7 @@ y = run_op("tachyon_abs", "cuda", inputs={"self": x})
 case = get_case("tachyon_add")       # get_case("add") 解析到同一个 case
 ```
 
-首次调用 `list_names()`、`get_case()`、`all_cases()` 或 `run_op()` 时会惰性加载全部算子 case（显式 `import tachyon_ops.ops` 同样有效）。每个 `OpCase` 还暴露 `make_inputs`、`reference`、`impl`、`build_kernels` 接口，详见本地开发指南 `docs/DEV_GUIDE.md`（不提交）。命名常量与辅助函数（`BRAND_NAME`、`PACKAGE_NAME`、`prefix_op_name`、`strip_op_prefix` 等）位于 `tachyon_ops/naming.py`。
+首次调用 `list_names()`、`get_case()`、`all_cases()` 或 `run_op()` 时会惰性加载全部算子 case（显式 `import tachyon_ops.ops` 同样有效）。每个 `OpCase` 还暴露 `make_inputs`、`reference`、`impl`、`build_kernels` 接口，详见[开发指南](docs/DEV_GUIDE.md)。命名常量与辅助函数（`BRAND_NAME`、`PACKAGE_NAME`、`prefix_op_name`、`strip_op_prefix` 等）位于 `tachyon_ops/naming.py`。
 
 ## 设计说明
 
@@ -261,8 +261,9 @@ test_ops.sh             # 全量验证脚本
 pyproject.toml          # tachyon_ops 0.2.0 的 setuptools 打包配置
 CHANGELOG.md            # 版本变更记录
 ops_manifest.json       # 705 个规范 tachyon_<op> 算子与算子族映射
+docs/                   # 已提交的项目文档：DEV_GUIDE.md、OPERATOR_CATALOG.md、VERIFICATION.md、OPS.md、ops_schemas.json
 # 仅保留在本地（不提交，已写入 .gitignore）：
-# docs/                 # OPS.md、schema、开发指南、算子目录、验证报告、编写范式
+# docs/TileLang算子编写范式.md, docs/AscendC算子编写范式.md  # 本地编写范式参考资料
 # build/ logs/ outputs/ # 构建产物与报告（wheel 构建到 dist/）
 ```
 
@@ -276,7 +277,7 @@ ops_manifest.json       # 705 个规范 tachyon_<op> 算子与算子族映射
 | 随机算子 | 固定种子 + 性质检查（取值范围、dtype/形状、矩统计、mask 比例、排列合法性、公式不变量）。 |
 | 非唯一输出 | 特征值/SVD 采用不变量比较（排序后的谱、重构 `A V = V diag(lambda)` / 奇异值）；对顺序/并列敏感算子使用确定性输入。 |
 
-逐算子验证报告与平台说明保留在本地 `docs/VERIFICATION.md`（不提交）。
+逐算子验证报告与平台说明保存在 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
 
 ## 说明与限制
 
@@ -285,7 +286,7 @@ ops_manifest.json       # 705 个规范 tachyon_<op> 算子与算子族映射
 - **随机算子**采用统计性质验证，不与 PyTorch RNG 逐 bit 比较。
 - **性能（最新严格 FP32 运行）**：计算密集型代表算子（`tachyon_mm`/`tachyon_bmm`/`tachyon_addmm`、`tachyon_conv2d`、连续同构逐元素、18 个归约、前向 layer norm、2 的幂 1-D 复 FFT、`tachyon_cat`）已加入 CUDA 快速路径；CANN 保留通用 kernel，未做性能基准。705 算子规范回归中 578 个可比算子有 422 个更快（几何平均 1.26×，中位数 1.14×）；已知落后项包括 BS=8/16 的 `tachyon_conv2d`（0.87 / 0.84×）、2-D/N-D 与实数 FFT（0.30–0.87×）、反向 padding/grid-sampler（最低 0.08×）、split/unbind/chunk（0.22–0.31×）以及仅分配类元数据算子（约 0.48–0.50×）；另有一个孤立离群点 `tachyon_acos_`（0.16×）。22 个无法 graph 捕获的算子采用含 host 开销的 wall-clock 计时（9 胜 / 13 负，中位数 0.77×）；127 个算子被排除在统计之外（49 个 host/meta、63 个 special 的 CPU 参考、14 个其他 CPU 参考、1 个形状可变算子）。详见 [`performance/README.md`](performance/README.md)。
 - **精度**：调优基准为严格 FP32（双端关闭 TF32）。全部 54 个测量点中 rel_l2 最大为 5.47e-7；最大逐元素偏差为 `tachyon_mm` 在 1024³ 的 max_abs 1.98e-4（512³ 时为 9.92e-5），属于正常的 FP32 累加顺序差异；`tachyon_fft_fft` 的 max_abs 范围为 2.4e-6–3.83e-5。大累加场景建议以 rel_l2 而非逐元素 max_abs 衡量精度。
-- **文档**：`docs/` 为本地工作区文档，不纳入 Git 跟踪；仓库提交中英文 README、CHANGELOG 与 `performance/` 图集。
+- **文档**：开发指南、算子目录、验证报告、算子清单与算子 schema 已提交到 [`docs/`](docs/)；两篇编写范式参考资料（`TileLang算子编写范式.md`、`AscendC算子编写范式.md`）保留在本地并被 Git 忽略。
 - 不提交 `build/`、`logs/`、`outputs/` 下的构建产物（`build/`、`logs/`、`outputs/` 已忽略；wheel 构建到 `dist/`）。
 
 ## 参考资料
@@ -293,7 +294,7 @@ ops_manifest.json       # 705 个规范 tachyon_<op> 算子与算子族映射
 - TileLang 编程范式与算子目录结构：本地 `docs/TileLang算子编写范式.md`（不提交）、`source_codes/tilelang`（`examples/`、`tilelang/language/`）。
 - Ascend C 三级流水范式与 CANN 工程约定：本地 `docs/AscendC算子编写范式.md`（不提交）、`source_codes/tilelang-ascend`（`examples/`、`docs/`、`tilelang/language/`）。
 - 规格驱动的算子与测试参考：`source_codes/TileOPs`（`src/tileops/_ops/`、`tests/`）。
-- 算子清单与 schema（本地工作区）：`docs/OPS.md`、`docs/ops_schemas.json`。
+- 算子清单与 schema：[`docs/OPS.md`](docs/OPS.md)、[`docs/ops_schemas.json`](docs/ops_schemas.json)。
 
 ## 许可证
 

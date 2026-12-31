@@ -14,7 +14,7 @@
 - **Packaging & install**: `pyproject.toml` (setuptools) builds the wheel `dist/tachyon_ops-0.2.0-py3-none-any.whl`. Runtime dependencies (`torch`, `tilelang`, `numpy`) are declared in the wheel metadata and installed automatically by pip; a `tachyon-ops` console script is included. See [Installation](#installation).
 - **Verification & build scripts**: `test_ops.sh` (full numeric + lowering verification) and `build.sh` (compile verification producing CUDA `.so` libraries and AscendC sources).
 - **Tuned kernels + performance atlas**: family-level CUDA optimizations (tiled GEMM, implicit-GEMM convolution, vectorized elementwise, warp-level reductions / fused layer norm, radix FFT) measured by a 54-point benchmark suite and a 705-operator canonical regression; charts, methodology and raw data are in [`performance/`](performance/README.md).
-- **Documentation**: bilingual README, [CHANGELOG.md](CHANGELOG.md) and the [`performance/`](performance/README.md) atlas README. The developer guide, operator catalog, verification report and operator list (`DEV_GUIDE.md`, `OPERATOR_CATALOG.md`, `VERIFICATION.md`, `OPS.md`, `ops_schemas.json`) live in the local `docs/` workspace directory and are intentionally not committed to Git.
+- **Documentation**: bilingual README, [CHANGELOG.md](CHANGELOG.md), the [`performance/`](performance/README.md) atlas README, and the project docs committed under [`docs/`](docs/): the [developer guide](docs/DEV_GUIDE.md), [operator catalog](docs/OPERATOR_CATALOG.md), [verification report](docs/VERIFICATION.md), [operator list](docs/OPS.md) and operator schemas ([ops_schemas.json](docs/ops_schemas.json)).
 
 ### Verification snapshot (v0.2.0)
 
@@ -25,7 +25,7 @@
 | CANN source-lowering verification (`target=ascend`, all device kernels) | **705 / 705 PASS**, 0 failures |
 | `./build.sh --jobs 8` — compile verification | **705 / 705 PASS** on both backends: CUDA `.so` + host/device source, AscendC `.cu` sources |
 
-The per-operator verification report (`VERIFICATION.md`) and canonical test cases (`OPERATOR_CATALOG.md`) are generated locally from these reports; they are not committed to Git.
+The per-operator verification report ([`docs/VERIFICATION.md`](docs/VERIFICATION.md)) and canonical test cases ([`docs/OPERATOR_CATALOG.md`](docs/OPERATOR_CATALOG.md)) are generated from these reports and committed to Git; regenerate them after re-running the verification/build scripts.
 
 ### Performance atlas (RTX A5000, strict FP32)
 
@@ -141,7 +141,7 @@ python -m tachyon_ops.runner --backend both --json logs/verify/report.json
 ./test_ops.sh --cann-mode run                   # run on Ascend NPU (needs torch_npu)
 ```
 
-`test_ops.sh` first checks that all 705 manifest operators are registered and that generated `src/` entrypoints are up to date, then launches parallel shards and writes `logs/verify/report.json`. The local verification report (`docs/VERIFICATION.md`, not committed) is generated from that JSON with:
+`test_ops.sh` first checks that all 705 manifest operators are registered and that generated `src/` entrypoints are up to date, then launches parallel shards and writes `logs/verify/report.json`. The committed verification report ([`docs/VERIFICATION.md`](docs/VERIFICATION.md)) is generated from that JSON with:
 
 ```bash
 python scripts/make_verification_doc.py logs/verify/report.json --build-report logs/build/report.json
@@ -207,7 +207,7 @@ y = run_op("tachyon_abs", "cuda", inputs={"self": x})
 case = get_case("tachyon_add")       # get_case("add") resolves to the same case
 ```
 
-Operator cases are loaded lazily on the first `list_names()`, `get_case()`, `all_cases()` or `run_op()` call (an explicit `import tachyon_ops.ops` also works). Each `OpCase` exposes `make_inputs`, `reference`, `impl` and `build_kernels`; see the workspace developer guide `docs/DEV_GUIDE.md` (not committed). Naming constants and helpers (`BRAND_NAME`, `PACKAGE_NAME`, `prefix_op_name`, `strip_op_prefix`, ...) live in `tachyon_ops/naming.py`.
+Operator cases are loaded lazily on the first `list_names()`, `get_case()`, `all_cases()` or `run_op()` call (an explicit `import tachyon_ops.ops` also works). Each `OpCase` exposes `make_inputs`, `reference`, `impl` and `build_kernels`; see the [developer guide](docs/DEV_GUIDE.md). Naming constants and helpers (`BRAND_NAME`, `PACKAGE_NAME`, `prefix_op_name`, `strip_op_prefix`, ...) live in `tachyon_ops/naming.py`.
 
 ## Design
 
@@ -261,8 +261,9 @@ test_ops.sh             # full verification script
 pyproject.toml          # setuptools packaging for tachyon_ops 0.2.0
 CHANGELOG.md            # release history
 ops_manifest.json       # 705 canonical tachyon_<op> operators -> family mapping
+docs/                   # committed project docs: DEV_GUIDE.md, OPERATOR_CATALOG.md, VERIFICATION.md, OPS.md, ops_schemas.json
 # local-only (not committed, listed in .gitignore):
-# docs/                 # OPS.md, schemas, developer guide, catalog, verification report, paradigm notes
+# docs/TileLang算子编写范式.md, docs/AscendC算子编写范式.md  # local paradigm reference notes
 # build/ logs/ outputs/ # build artifacts and reports (the wheel is built into dist/)
 ```
 
@@ -276,7 +277,7 @@ ops_manifest.json       # 705 canonical tachyon_<op> operators -> family mapping
 | Stochastic ops | Deterministic seeds + property checks (range, dtype/shape, moments, mask statistics, permutation validity, formula invariants). |
 | Ambiguous outputs | Eigen/SVD use invariant-based comparisons (sorted spectra, reconstruction `A V = V diag(lambda)` / singular values); tie/order-sensitive ops use deterministic inputs. |
 
-The generated per-operator report and platform notes are kept in the local `docs/VERIFICATION.md` (not committed).
+The generated per-operator report and platform notes are kept in [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 
 ## Notes and limitations
 
@@ -285,7 +286,7 @@ The generated per-operator report and platform notes are kept in the local `docs
 - **Random outputs** are statistically verified rather than compared bit-for-bit to PyTorch's RNG stream.
 - **Performance (latest strict-FP32 run)**: family-level CUDA fast paths cover the compute-heavy workloads (`tachyon_mm`/`tachyon_bmm`/`tachyon_addmm`, `tachyon_conv2d`, contiguous elementwise, 18 reductions, forward layer norm, power-of-two 1-D complex FFT, `tachyon_cat`); CANN keeps the generic kernels and is not benchmarked. On the 705-operator canonical regression, 422 of 578 comparable operators are faster (geomean 1.26×, median 1.14×); known gaps include `tachyon_conv2d` at BS=8/16 (0.87 / 0.84×), 2-D/N-D and real FFT (0.30–0.87×), backward padding / grid-sampler kernels (down to 0.08×), split/unbind/chunk ops (0.22–0.31×), and allocation-only meta ops (~0.48–0.50×). There is also an isolated canonical outlier `tachyon_acos_` (0.16×). 22 graph-incompatible operators use wall-clock timing with host overhead included (9 wins / 13 losses, median 0.77×); 127 operators are excluded from the statistics (49 host/meta, 63 special with CPU references, 14 other CPU-reference ops, 1 shape-mutating op). See [`performance/README.md`](performance/README.md) for the honest breakdown.
 - **Precision**: the tuned run is strict FP32 (TF32 disabled on both sides). Across all 54 tuned measurements, rel_l2 is at most 5.47e-7; the largest element-wise deviation is `tachyon_mm` at 1024³ with max_abs 1.98e-4 (9.92e-5 at 512³), which is normal FP32 accumulation-order difference; `tachyon_fft_fft` spans max_abs 2.4e-6–3.83e-5. Compare large accumulations with rel_l2 rather than element-wise max_abs.
-- **Docs**: `docs/` is workspace-local documentation and is not tracked in Git; the READMEs, CHANGELOG and the `performance/` atlas are committed.
+- **Docs**: the developer guide, operator catalog, verification report, operator list and operator schemas are committed under [`docs/`](docs/); the two paradigm reference notes (`TileLang算子编写范式.md`, `AscendC算子编写范式.md`) remain workspace-local and are ignored by Git.
 - No build artifacts from `build/`, `logs/` or `outputs/` are committed.
 
 ## References
@@ -293,7 +294,7 @@ The generated per-operator report and platform notes are kept in the local `docs
 - TileLang programming paradigm and operator layout: local `docs/TileLang算子编写范式.md` (not committed), `source_codes/tilelang` (`examples/`, `tilelang/language/`).
 - Ascend C pipeline paradigm and CANN engineering conventions: local `docs/AscendC算子编写范式.md` (not committed), `source_codes/tilelang-ascend` (`examples/`, `docs/`, `tilelang/language/`).
 - Spec-driven operator/test reference: `source_codes/TileOPs` (`src/tileops/_ops/`, `tests/`).
-- Operator list and schemas (local workspace): `docs/OPS.md`, `docs/ops_schemas.json`.
+- Operator list and schemas: [`docs/OPS.md`](docs/OPS.md), [`docs/ops_schemas.json`](docs/ops_schemas.json).
 
 ## License
 

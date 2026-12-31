@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-> **TachyonOps（超光算子库）** · 仓库地址：<https://github.com/Zmang-Tech/tilelang-tachyon-ops> · PyPI：<https://pypi.org/project/tachyon-ops/> · 分支 **`ops-v001`** · 版本 **0.2.0**（标签 **`v0.2.0`**）。
+> **TachyonOps（超光算子库）** · 仓库地址：<https://github.com/Zmang-Tech/tilelang-tachyon-ops> · PyPI：<https://pypi.org/project/tachyon-ops/> · 分支 **`ops-v001`** · 版本 **0.2.1**（标签 **`v0.2.1`**）。
 > 使用 TileLang 以规范名称 **`tachyon_<op>`** 实现 **全部 705 个 ATen 基础算子**，同时适配 **NVIDIA CUDA** 与 **华为昇腾 CANN** 两个平台。
 
 ## 版本内容
@@ -11,12 +11,12 @@
 - **CUDA 后端**：全部算子在本地 **NVIDIA RTX A5000 (sm_86)** 上完成编译与运行，并与 PyTorch 2.11 ATen 参考结果进行数值比对（形状、dtype、数值）。
 - **CANN 后端**：所有设备端 kernel 由同一份 TileLang 计算宏生成，并通过 TileLang Ascend 流水线 lower 为 **AscendC** 源码。在具备 CANN `bisheng` 与 `torch_npu` 的昇腾机器上，可用 `./test_ops.sh --backend cann --cann-mode run` 在 NPU 上执行同一套测试。
 - **单算子入口**：`src/tachyon_<op>/tachyon_<op>.py`（`build_kernel(config=None, backend=...)`）与 `src/tachyon_<op>/test_tachyon_<op>.py`；编译产物为 `build/tachyon_<op>/<backend>/tachyon_<op>.{cu,so}` 以及启动脚本 `build/tachyon_<op>/test_tachyon_<op>`。
-- **打包与安装**：已发布到 PyPI：[`tachyon-ops` 0.2.0](https://pypi.org/project/tachyon-ops/)（`pip install tachyon_ops`）。`pyproject.toml`（setuptools）用于构建 wheel `dist/tachyon_ops-0.2.0-py3-none-any.whl`。运行依赖（`torch`、`tilelang`、`numpy`）声明在 wheel 元数据中，pip 会自动安装；同时提供 `tachyon-ops` 命令行入口。详见[安装](#安装)。
+- **打包与安装**：已发布到 PyPI：[`tachyon-ops` 0.2.1](https://pypi.org/project/tachyon-ops/)（`pip install tachyon_ops`）。`pyproject.toml`（setuptools）用于构建 wheel `dist/tachyon_ops-0.2.1-py3-none-any.whl`。运行依赖（`torch`、`tilelang`、`numpy`）声明在 wheel 元数据中，pip 会自动安装；同时提供 `tachyon-ops` 命令行入口。详见[安装](#安装)。
 - **验证与编译脚本**：`test_ops.sh`（全量数值 + lower 验证）与 `build.sh`（编译验证，生成 CUDA `.so` 与 AscendC 源码）。
 - **调优 kernel 与性能图集**：按算子族做了 CUDA 优化（分块 GEMM、隐式 GEMM 卷积、128-bit 向量化逐元素、warp 级归约 / 融合 layer norm、radix FFT），并配套 54 点调优基准与 705 算子规范配置全量回归；图表、方法与原始数据见 [`performance/`](performance/README.md)。
 - **文档**：中英文 README、[CHANGELOG.md](CHANGELOG.md)、[`performance/`](performance/README.md) 图集说明，以及已提交到 [`docs/`](docs/) 的项目文档：[开发指南](docs/DEV_GUIDE.md)、[算子目录](docs/OPERATOR_CATALOG.md)、[验证报告](docs/VERIFICATION.md)、[算子清单](docs/OPS.md) 与算子 schema（[ops_schemas.json](docs/ops_schemas.json)）。
 
-### 验证快照（v0.2.0）
+### 验证快照（v0.2.1）
 
 | 检查项 | 结果 |
 | :--- | :--- |
@@ -103,12 +103,12 @@
 ### 安装
 
 ```bash
-# 从 PyPI 安装（已发布 0.2.0；PyPI 展示名为 tachyon-ops）：
+# 从 PyPI 安装（已发布 0.2.1；PyPI 展示名为 tachyon-ops）：
 # pip 会根据 wheel 元数据自动安装运行依赖（torch、tilelang、numpy）。
 pip install tachyon_ops
 
 # 或在仓库根目录安装已构建的 wheel（同一产物）：
-pip install dist/tachyon_ops-0.2.0-py3-none-any.whl
+pip install dist/tachyon_ops-0.2.1-py3-none-any.whl
 
 # 从源码目录进行可编辑 / 开发安装：
 pip install -e .
@@ -120,11 +120,11 @@ pip install -e ".[bench]"     # 或：pip install matplotlib Pillow
 验证安装与命令行入口：
 
 ```bash
-python -c "import tachyon_ops; print(tachyon_ops.__version__)"   # 0.2.0
+python -c "import tachyon_ops; print(tachyon_ops.__version__)"   # 0.2.1
 tachyon-ops --list                                               # 705 个规范 tachyon_<op> 名称
 ```
 
-`tachyon-ops` 是 `python -m tachyon_ops.runner` 的命令行入口。也可以不安装、直接在源码目录中使用仓库：辅助脚本与生成的入口会自动定位 Python 环境，并将仓库根目录加入 `sys.path`。修改打包元数据后可用 `./scripts/build_wheel.sh` 重新构建 wheel（输出：`dist/tachyon_ops-0.2.0-py3-none-any.whl`）。
+`tachyon-ops` 是 `python -m tachyon_ops.runner` 的命令行入口。也可以不安装、直接在源码目录中使用仓库：辅助脚本与生成的入口会自动定位 Python 环境，并将仓库根目录加入 `sys.path`。修改打包元数据后可用 `./scripts/build_wheel.sh` 重新构建 wheel（输出：`dist/tachyon_ops-0.2.1-py3-none-any.whl`）。
 
 ### 验证全部 705 个算子
 
@@ -196,7 +196,7 @@ import torch
 import tachyon_ops
 from tachyon_ops.registry import get_case, run_op
 
-print(tachyon_ops.__version__)      # "0.2.0"
+print(tachyon_ops.__version__)      # "0.2.1"
 print(len(tachyon_ops.list_names()))  # 705 个规范名称，例如 "tachyon_abs"
 
 # 使用算子的默认测试配置运行：
@@ -235,7 +235,7 @@ case = get_case("tachyon_add")       # get_case("add") 解析到同一个 case
 ```
 tachyon_ops/
   __init__.py           # 品牌/版本元数据与注册表导出
-  _version.py           # __version__ = "0.2.0"
+  _version.py           # __version__ = "0.2.1"
   naming.py             # TachyonOps 命名常量与 tachyon_* 辅助函数
   common.py             # 后端目标、lower/编译缓存、dtype 与张量辅助
   flat.py               # 固定 8 输入/4 输出的扁平 kernel 包装（CUDA + CANN）
@@ -261,7 +261,7 @@ scripts/                # 清单/覆盖率/src 生成、编译驱动、wheel、�
 performance/            # 基准脚本、results.json、all_ops_results.json、7 张图与说明
 build.sh                # 编译验证脚本
 test_ops.sh             # 全量验证脚本
-pyproject.toml          # tachyon_ops 0.2.0 的 setuptools 打包配置
+pyproject.toml          # tachyon_ops 0.2.1 的 setuptools 打包配置
 CHANGELOG.md            # 版本变更记录
 ops_manifest.json       # 705 个规范 tachyon_<op> 算子与算子族映射
 docs/                   # 已提交的项目文档：DEV_GUIDE.md、OPERATOR_CATALOG.md、VERIFICATION.md、OPS.md、ops_schemas.json

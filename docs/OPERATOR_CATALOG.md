@@ -1,4 +1,4 @@
-# TachyonOps Operator Catalog — 超光算子库 v0.2.0 (`ops-v001`)
+# TachyonOps Operator Catalog — 超光算子库 v0.2.1 (`ops-v001`)
 This catalog lists every ATen base operator in `docs/OPS.md` under its canonical TachyonOps name (`tachyon_<op>`), its family, whether it is implemented with a TileLang device kernel or host/meta semantics, and the canonical test case exercised by `test_ops.sh` (see each module's `notes`/docstrings for details).
 - Total operators: **705**
 - TileLang device-kernel operators: **656**

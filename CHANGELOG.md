@@ -4,10 +4,29 @@ All notable changes to **TachyonOps (超光算子库)** are documented in this f
 `MAJOR.MINOR.PATCH` version scheme; operator package versions are tracked in `tachyon_ops/_version.py` and
 `ops_manifest.json`.
 
-## [Unreleased]
+## [0.2.1] — 2026-12-31
 
-- **Published to PyPI**: `tachyon_ops` **0.2.0** is now available on PyPI at <https://pypi.org/project/tachyon-ops/> (`pip install tachyon_ops`); the uploaded wheel is byte-identical to `dist/tachyon_ops-0.2.0-py3-none-any.whl` (sha256 `e9c7d960…cedb138f`). README/README_zh and the performance atlas README now show the PyPI install command alongside the local wheel/editable installs.
-- **Committed project documentation**: the developer guide (`docs/DEV_GUIDE.md`), operator catalog (`docs/OPERATOR_CATALOG.md`), verification report (`docs/VERIFICATION.md`), operator list (`docs/OPS.md`) and operator schemas (`docs/ops_schemas.json`) are now tracked in Git (previously local-only and ignored). `README.md`/`README_zh.md` link to them; `.gitignore` whitelists those five files while keeping the two local paradigm reference notes ignored. Package code, version `0.2.0` and the wheel are unchanged.
+Patch release publishing the refreshed metadata/documentation as a new PyPI version. **No operator, kernel or
+performance behaviour changed**; benchmark JSON snapshots remain those recorded with 0.2.0 (identical kernels).
+
+### Added
+
+- **Committed project documentation**: the developer guide (`docs/DEV_GUIDE.md`), operator catalog
+  (`docs/OPERATOR_CATALOG.md`), verification report (`docs/VERIFICATION.md`), operator list (`docs/OPS.md`) and
+  operator schemas (`docs/ops_schemas.json`) are tracked in Git. `README.md`/`README_zh.md` link to them;
+  `.gitignore` whitelists those five files while keeping the two local paradigm reference notes ignored.
+- **PyPI releases**: `tachyon_ops` 0.2.0 (wheel sha256 `e9c7d960…cedb138f`) and 0.2.1 are published at
+  <https://pypi.org/project/tachyon-ops/> (`pip install tachyon_ops`); README/README_zh and the performance atlas
+  README show the PyPI install command alongside the local wheel/editable installs.
+
+### Changed
+
+- **Version**: `0.2.1` in `tachyon_ops/_version.py`, `ops_manifest.json` and generated docs; tag `v0.2.1`, GitHub
+  Release `v0.2.1` with attached `dist/tachyon_ops-0.2.1-py3-none-any.whl`.
+- **Package metadata**: author contact `xiaoteng@zmang-tech.com.cn`; wheel long description refreshed from the latest
+  README (committed docs links and PyPI install instructions).
+- **Docs**: README/README_zh, performance atlas README, developer guide, operator list and paradigm docs updated to
+  0.2.1; verification re-run: 705/705 CUDA + 705/705 CANN PASS, build 705/705 on both backends.
 
 ## [0.2.0] — 2026-12-31
 

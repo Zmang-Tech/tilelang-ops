@@ -1,9 +1,9 @@
-# Developer Guide — TachyonOps (超光算子库) v0.2.0 (CUDA + CANN)
+# Developer Guide — TachyonOps (超光算子库) v0.2.1 (CUDA + CANN)
 
 ## 1. Mission
 
-This repository is **TachyonOps (超光算子库)**, package `tachyon_ops`, version **0.2.0** (repository
-`tilelang-tachyon-ops`, branch `ops-v001`, tag `v0.2.0`). It implements **all 705 ATen base operators listed in
+This repository is **TachyonOps (超光算子库)**, package `tachyon_ops`, version **0.2.1** (repository
+`tilelang-tachyon-ops`, branch `ops-v001`, tag `v0.2.1`). It implements **all 705 ATen base operators listed in
 `docs/OPS.md`** with TileLang kernels that target both **NVIDIA CUDA** and **Huawei Ascend CANN**.
 
 Every operator is registered under its canonical **`tachyon_<op>`** name (for example `tachyon_add`, `tachyon_mm`,
@@ -11,9 +11,9 @@ Every operator is registered under its canonical **`tachyon_<op>`** name (for ex
 name without the prefix (`add`, `mm`, ...) is the reference/base name and is accepted only as a convenience alias by
 `get_case`, `run_op` and `--ops`; canonical code, docs and tests use `tachyon_<op>`. Naming constants and helpers
 (`BRAND_NAME`, `BRAND_NAME_ZH`, `PACKAGE_NAME`, `REPO_NAME`, `OP_PREFIX`, `prefix_op_name`, `strip_op_prefix`,
-`is_prefixed_op_name`) live in `tachyon_ops/naming.py`, and `tachyon_ops.__version__ == "0.2.0"`.
+`is_prefixed_op_name`) live in `tachyon_ops/naming.py`, and `tachyon_ops.__version__ == "0.2.1"`.
 
-Operators are grouped in `ops_manifest.json` (12 families, 705 entries, canonical names, manifest `version: 0.2.0`,
+Operators are grouped in `ops_manifest.json` (12 families, 705 entries, canonical names, manifest `version: 0.2.1`,
 `project: TachyonOps`, `package: tachyon_ops`). `docs/ops_schemas.json` contains the canonical ATen schema of every
 operator (the primary overload is the one listed first in `docs/OPS.md`).
 
@@ -22,7 +22,7 @@ operator (the primary overload is the one listed first in `docs/OPS.md`).
 ```
 tachyon_ops/
   __init__.py           # brand/version metadata and registry exports
-  _version.py           # __version__ = "0.2.0"
+  _version.py           # __version__ = "0.2.1"
   naming.py             # TachyonOps naming constants and tachyon_* helpers
   common.py             # backend targets, lowering, dtype and tensor helpers  [CORE]
   flat.py               # fixed 8-input + 4-output slot flat kernel wrapper  [CORE]
@@ -34,7 +34,7 @@ tachyon_ops/
 src/tachyon_<op>/tachyon_<op>.py       # generated per-op entrypoints (`build_kernel`)
 src/tachyon_<op>/test_tachyon_<op>.py  # generated per-op test entrypoints
 performance/            # benchmark harnesses, results JSON, charts and atlas README
-pyproject.toml          # setuptools packaging for tachyon_ops 0.2.0 (wheel + tachyon-ops script)
+pyproject.toml          # setuptools packaging for tachyon_ops 0.2.1 (wheel + tachyon-ops script)
 scripts/                # manifest/coverage/src generation, build driver, wheel, report tools
 test_ops.sh             # full verification script
 build.sh                # compile verification script
@@ -225,10 +225,11 @@ Useful helpers:
 ## 6. Running verification
 
 ```bash
-# Install once (from the repository root):
-pip install -e .                    # editable install of tachyon_ops 0.2.0
-# or: pip install dist/tachyon_ops-0.2.0-py3-none-any.whl
-python -c "import tachyon_ops; print(tachyon_ops.__version__)"   # 0.2.0
+# Install once (from PyPI, or editable/local wheel):
+pip install tachyon_ops             # PyPI release 0.2.1
+pip install -e .                    # editable install of tachyon_ops 0.2.1
+# or: pip install dist/tachyon_ops-0.2.1-py3-none-any.whl
+python -c "import tachyon_ops; print(tachyon_ops.__version__)"   # 0.2.1
 
 PY=/usr/local/anaconda3/envs/trainbase/bin/python
 cd /path/to/tilelang-tachyon-ops          # repository root (adjust to your checkout)

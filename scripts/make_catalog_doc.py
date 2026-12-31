@@ -19,7 +19,7 @@ def main() -> int:
     from tachyon_ops.registry import CASES
 
     lines = []
-    version = manifest.get("version", "0.2.0")
+    version = manifest.get("version", "0.2.1")
     lines.append(f"# TachyonOps Operator Catalog — 超光算子库 v{version} (`ops-v001`)")
 
     lines.append("This catalog lists every ATen base operator in `docs/OPS.md` under its canonical TachyonOps name (`tachyon_<op>`), its family, whether it is implemented with a TileLang device kernel or host/meta semantics, and the canonical test case exercised by `test_ops.sh` (see each module's `notes`/docstrings for details).")

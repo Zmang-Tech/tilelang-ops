@@ -27,7 +27,9 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("report")
     p.add_argument("--out", default=str(ROOT / "docs" / "VERIFICATION.md"))
-    p.add_argument("--title", default="Verification Report — TachyonOps (超光算子库) v0.2.0 (`ops-v001`)")
+    manifest_path = ROOT / "ops_manifest.json"
+    version = json.loads(manifest_path.read_text(encoding="utf-8")).get("version", "0.2.1") if manifest_path.exists() else "0.2.1"
+    p.add_argument("--title", default=f"Verification Report — TachyonOps (超光算子库) v{version} (`ops-v001`)")
     p.add_argument("--build-report", default=None, help="optional logs/build/report.json")
     args = p.parse_args()
 

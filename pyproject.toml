@@ -10,7 +10,7 @@ readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-    { name = "Zmang-Tech", email = "201831771214@users.noreply.github.com" },
+    { name = "Zmang-Tech", email = "xiaoteng@zmang-tech.com.cn" },
 ]
 keywords = ["tilelang", "tachyonops", "tachyon", "pytorch", "aten", "cuda", "cann", "ascend", "operators", "gpu"]
 classifiers = [

@@ -64,7 +64,7 @@ def main():
         "project": "TachyonOps",
         "project_zh": "超光算子库",
         "package": "tachyon_ops",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "operator_prefix": PREFIX,
         "source": "docs/OPS.md",
         "total": len(out),

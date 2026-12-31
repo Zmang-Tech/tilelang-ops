@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_zh.md)
 
-> **TachyonOps (超光算子库)** · Repository: <https://github.com/Zmang-Tech/tilelang-tachyon-ops> · PyPI: <https://pypi.org/project/tachyon-ops/> · Branch **`ops-v001`** · Version **0.2.0** (tag **`v0.2.0`**).
+> **TachyonOps (超光算子库)** · Repository: <https://github.com/Zmang-Tech/tilelang-tachyon-ops> · PyPI: <https://pypi.org/project/tachyon-ops/> · Branch **`ops-v001`** · Version **0.2.1** (tag **`v0.2.1`**).
 > Implements **all 705 ATen base operators** under canonical `tachyon_<op>` names with TileLang kernels that target both **NVIDIA CUDA** and **Huawei Ascend CANN**.
 
 ## What is in this release
@@ -11,12 +11,12 @@
 - **CUDA backend**: every operator was compiled and executed on a local **NVIDIA RTX A5000 (sm_86)** and numerically verified against PyTorch 2.11 ATen references (shape, dtype, values).
 - **CANN backend**: every device kernel is generated from a shared TileLang macro and lowered to **AscendC** source through TileLang's Ascend pipeline. On an Ascend host with CANN `bisheng` and `torch_npu`, the same tests execute on NPU (`./test_ops.sh --backend cann --cann-mode run`).
 - **Per-operator entrypoints**: `src/tachyon_<op>/tachyon_<op>.py` (`build_kernel(config=None, backend=...)`) and `src/tachyon_<op>/test_tachyon_<op>.py`; build artifacts are `build/tachyon_<op>/<backend>/tachyon_<op>.{cu,so}` plus the `build/tachyon_<op>/test_tachyon_<op>` launcher.
-- **Packaging & install**: published on PyPI as [`tachyon-ops` 0.2.0](https://pypi.org/project/tachyon-ops/) (`pip install tachyon_ops`). `pyproject.toml` (setuptools) builds the wheel `dist/tachyon_ops-0.2.0-py3-none-any.whl`. Runtime dependencies (`torch`, `tilelang`, `numpy`) are declared in the wheel metadata and installed automatically by pip; a `tachyon-ops` console script is included. See [Installation](#installation).
+- **Packaging & install**: published on PyPI as [`tachyon-ops` 0.2.1](https://pypi.org/project/tachyon-ops/) (`pip install tachyon_ops`). `pyproject.toml` (setuptools) builds the wheel `dist/tachyon_ops-0.2.1-py3-none-any.whl`. Runtime dependencies (`torch`, `tilelang`, `numpy`) are declared in the wheel metadata and installed automatically by pip; a `tachyon-ops` console script is included. See [Installation](#installation).
 - **Verification & build scripts**: `test_ops.sh` (full numeric + lowering verification) and `build.sh` (compile verification producing CUDA `.so` libraries and AscendC sources).
 - **Tuned kernels + performance atlas**: family-level CUDA optimizations (tiled GEMM, implicit-GEMM convolution, vectorized elementwise, warp-level reductions / fused layer norm, radix FFT) measured by a 54-point benchmark suite and a 705-operator canonical regression; charts, methodology and raw data are in [`performance/`](performance/README.md).
 - **Documentation**: bilingual README, [CHANGELOG.md](CHANGELOG.md), the [`performance/`](performance/README.md) atlas README, and the project docs committed under [`docs/`](docs/): the [developer guide](docs/DEV_GUIDE.md), [operator catalog](docs/OPERATOR_CATALOG.md), [verification report](docs/VERIFICATION.md), [operator list](docs/OPS.md) and operator schemas ([ops_schemas.json](docs/ops_schemas.json)).
 
-### Verification snapshot (v0.2.0)
+### Verification snapshot (v0.2.1)
 
 | Check | Result |
 | :--- | :--- |
@@ -103,12 +103,12 @@ Operator names below use the canonical `tachyon_<op>` form; the bare name (e.g. 
 ### Installation
 
 ```bash
-# From PyPI (published 0.2.0; PyPI displays the project as tachyon-ops):
+# From PyPI (published 0.2.1; PyPI displays the project as tachyon-ops):
 # pip resolves and installs the runtime dependencies declared in the wheel metadata.
 pip install tachyon_ops
 
 # Or from the repository root: install the built wheel (same artifact):
-pip install dist/tachyon_ops-0.2.0-py3-none-any.whl
+pip install dist/tachyon_ops-0.2.1-py3-none-any.whl
 
 # Editable / development install from the checkout:
 pip install -e .
@@ -120,11 +120,11 @@ pip install -e ".[bench]"     # or: pip install matplotlib Pillow
 Verify the installation and the console script:
 
 ```bash
-python -c "import tachyon_ops; print(tachyon_ops.__version__)"   # 0.2.0
+python -c "import tachyon_ops; print(tachyon_ops.__version__)"   # 0.2.1
 tachyon-ops --list                                               # 705 canonical tachyon_<op> names
 ```
 
-`tachyon-ops` is the console entry point for `python -m tachyon_ops.runner`. The repository can also be used directly from its checkout without installation: the helper scripts and generated entrypoints locate the Python environment and add the repository root to `sys.path` themselves. Rebuild the wheel after changing packaging metadata with `./scripts/build_wheel.sh` (output: `dist/tachyon_ops-0.2.0-py3-none-any.whl`).
+`tachyon-ops` is the console entry point for `python -m tachyon_ops.runner`. The repository can also be used directly from its checkout without installation: the helper scripts and generated entrypoints locate the Python environment and add the repository root to `sys.path` themselves. Rebuild the wheel after changing packaging metadata with `./scripts/build_wheel.sh` (output: `dist/tachyon_ops-0.2.1-py3-none-any.whl`).
 
 ### Verify all 705 operators
 
@@ -196,7 +196,7 @@ import torch
 import tachyon_ops
 from tachyon_ops.registry import get_case, run_op
 
-print(tachyon_ops.__version__)      # "0.2.0"
+print(tachyon_ops.__version__)      # "0.2.1"
 print(len(tachyon_ops.list_names()))  # 705 canonical names, e.g. "tachyon_abs"
 
 # Run with the operator's canonical test configuration:
@@ -235,7 +235,7 @@ The compute body uses the fixed **8-input + 4-output flat slot** model (`tachyon
 ```
 tachyon_ops/
   __init__.py           # brand/version metadata and registry exports
-  _version.py           # __version__ = "0.2.0"
+  _version.py           # __version__ = "0.2.1"
   naming.py             # TachyonOps naming constants and tachyon_* helpers
   common.py             # backend targets, lowering/compilation cache, dtype & tensor helpers
   flat.py               # fixed 8-in/4-out flat kernel wrapper for CUDA + CANN
@@ -261,7 +261,7 @@ scripts/                # manifest/coverage/src generation, build driver, wheel,
 performance/            # benchmark harnesses, results.json, all_ops_results.json, 7 charts + README
 build.sh                # compile verification script
 test_ops.sh             # full verification script
-pyproject.toml          # setuptools packaging for tachyon_ops 0.2.0
+pyproject.toml          # setuptools packaging for tachyon_ops 0.2.1
 CHANGELOG.md            # release history
 ops_manifest.json       # 705 canonical tachyon_<op> operators -> family mapping
 docs/                   # committed project docs: DEV_GUIDE.md, OPERATOR_CATALOG.md, VERIFICATION.md, OPS.md, ops_schemas.json

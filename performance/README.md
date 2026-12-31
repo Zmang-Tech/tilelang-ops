@@ -1,8 +1,8 @@
-# Performance Atlas — TachyonOps (`tachyon_ops` 0.2.0) on NVIDIA RTX A5000 (strict FP32)
+# Performance Atlas — TachyonOps (`tachyon_ops` 0.2.1) on NVIDIA RTX A5000 (strict FP32)
 
 This folder contains the benchmark harnesses, raw measurements and the matplotlib-generated performance atlas for the
-**TachyonOps (超光算子库) 0.2.0** release (`tachyon_ops`, repository
-[`tilelang-tachyon-ops`](https://github.com/Zmang-Tech/tilelang-tachyon-ops), branch `ops-v001`, tag `v0.2.0`).
+**TachyonOps (超光算子库) 0.2.1** release (`tachyon_ops`, repository
+[`tilelang-tachyon-ops`](https://github.com/Zmang-Tech/tilelang-tachyon-ops), branch `ops-v001`, tag `v0.2.1`).
 The release adds family-level CUDA optimizations (tiled GEMM, implicit-GEMM convolution, vectorized elementwise kernels,
 warp-level reductions / fused layer norm, radix-2/4/8 FFT, single-kernel `cat`, and host-side PrimFunc caching) on top
 of the 705-operator dual-backend library, and measures them against PyTorch 2.11 on the same GPU. Operator names in the
@@ -10,7 +10,7 @@ data and charts are the canonical `tachyon_<op>` names; bare ATen names (e.g. `a
 
 | Item | Value |
 | :--- | :--- |
-| Package / version | `tachyon_ops` 0.2.0 — TachyonOps (超光算子库); 705 canonical `tachyon_<op>` operators |
+| Package / version | `tachyon_ops` 0.2.1 — TachyonOps (超光算子库); 705 canonical `tachyon_<op>` operators |
 | GPU | NVIDIA RTX A5000 (24 GB, `sm_86`, 25.3 GiB reported; 64 SMs) |
 | CUDA runtime | 13.0 (`torch 2.11.0+cu130`) |
 | TileLang | 0.1.16 |
@@ -21,15 +21,16 @@ data and charts are the canonical `tachyon_<op>` names; bare ATen names (e.g. `a
 
 ## Installation and version
 
-The numbers in this atlas were produced with `tachyon_ops` **0.2.0**; both JSON files record `brand`, `brand_zh`,
-`package`, `version` and a UTC+8 timestamp in their `meta` block.
+The numbers in this atlas were recorded with `tachyon_ops` **0.2.0**; the 0.2.1 release is a metadata/docs patch
+with no operator or kernel changes. Both JSON files record `brand`, `brand_zh`, `package`, `version` (`0.2.0`)
+and a UTC+8 timestamp in their `meta` block.
 
 ```bash
-# From PyPI (published 0.2.0; PyPI displays the project as tachyon-ops):
+# From PyPI (published 0.2.1; PyPI displays the project as tachyon-ops):
 pip install tachyon_ops
 
 # Or from the repository root: install the wheel; pip installs torch, tilelang and numpy automatically.
-pip install dist/tachyon_ops-0.2.0-py3-none-any.whl
+pip install dist/tachyon_ops-0.2.1-py3-none-any.whl
 
 # Editable install with the plotting extras (matplotlib, Pillow) for benchmark_ops.py / plot_metrics.py:
 pip install -e ".[bench]"
@@ -37,7 +38,7 @@ pip install -e ".[bench]"
 # Equivalent manual extras install:
 # pip install matplotlib Pillow
 
-python -c "import tachyon_ops; print(tachyon_ops.__version__)"   # 0.2.0
+python -c "import tachyon_ops; print(tachyon_ops.__version__)"   # 0.2.1
 tachyon-ops --list                                               # 705 canonical tachyon_<op> names
 ```
 
@@ -366,9 +367,9 @@ python performance/plot_metrics.py --results /tmp/results.json --all-ops /tmp/al
 ```
 
 Requirements: Python 3.10+, PyTorch 2.11 with CUDA, TileLang 0.1.16, an NVIDIA GPU; `matplotlib`, `numpy` and
-`Pillow` for plotting. Install the package (`pip install tachyon_ops` from PyPI, or `pip install dist/tachyon_ops-0.2.0-py3-none-any.whl` from the checkout) and plotting extras with
+`Pillow` for plotting. Install the package (`pip install tachyon_ops` from PyPI, or `pip install dist/tachyon_ops-0.2.1-py3-none-any.whl` from the checkout) and plotting extras with
 `pip install -e ".[bench]"` (or `pip install matplotlib Pillow`); verify with
-`python -c "import tachyon_ops; print(tachyon_ops.__version__)"` → `0.2.0`.
+`python -c "import tachyon_ops; print(tachyon_ops.__version__)"` → `0.2.1`.
 
 ## Files
 
@@ -399,4 +400,5 @@ Requirements: Python 3.10+, PyTorch 2.11 with CUDA, TileLang 0.1.16, an NVIDIA G
 - **Raw data**: every chart is generated from `results.json` / `all_ops_results.json`; the per-operator loss list can be
   reproduced by filtering `records` with `comparable == true` and `speedup <= 1.0`.
 - **Brand metadata**: both JSON files record `brand: "TachyonOps"`, `brand_zh: "超光算子库"`, `package: "tachyon_ops"`
-  and `version: "0.2.0"`; see the main [README](../README.md) and [CHANGELOG](../CHANGELOG.md) for the release overview.
+  and `version: "0.2.0"` (the benchmark snapshot was recorded before the 0.2.1 metadata-only release); see the main
+  [README](../README.md) and [CHANGELOG](../CHANGELOG.md) for the release overview.

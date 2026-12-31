@@ -1,6 +1,6 @@
 # PyTorch ATen 算子清单（TachyonOps 基础算子参考）
 
-> **TachyonOps（超光算子库）v0.2.0**：下面列出 PyTorch ATen 的基础算子原始名称；TachyonOps 以规范名 `tachyon_<op>` 注册并对外暴露每个算子（例如 `abs` → `tachyon_abs`、`mm` → `tachyon_mm`、`fft_fft` → `tachyon_fft_fft`）。`ops_manifest.json`、`src/tachyon_<op>/`、构建产物与验证报告均使用带 `tachyon_` 前缀的名称，裸 ATen 名称仅作为参考实现和兼容别名。
+> **TachyonOps（超光算子库）v0.2.1**：下面列出 PyTorch ATen 的基础算子原始名称；TachyonOps 以规范名 `tachyon_<op>` 注册并对外暴露每个算子（例如 `abs` → `tachyon_abs`、`mm` → `tachyon_mm`、`fft_fft` → `tachyon_fft_fft`）。`ops_manifest.json`、`src/tachyon_<op>/`、构建产物与验证报告均使用带 `tachyon_` 前缀的名称，裸 ATen 名称仅作为参考实现和兼容别名。
 >
 > 基于当前环境动态生成 · PyTorch `2.11.0+cu130` · 共 **705** 个算子（**705** 个基础算子）
 

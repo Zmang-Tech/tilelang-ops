@@ -471,6 +471,13 @@ def _stack_ref(inputs, cfg):
     return aten("stack", None, list(inputs["tensors"]), int(cfg["dim"]))
 
 
+def _stack_select(ins, which, pos, n):
+    expr = ins[0][pos]
+    for i in range(1, n):
+        expr = T.if_then_else(which == i, ins[i][pos], expr)
+    return expr
+
+
 def _stack_build(cfg):
     shapes = [tuple(int(d) for d in s) for s in cfg["tensor_shapes"]]
     dim = int(cfg["dim"])
@@ -481,6 +488,40 @@ def _stack_build(cfg):
     dim = dim % (ndim + 1)
     out_shape = shape[:dim] + (N,) + shape[dim:]
     inner = prod(shape[dim:])
+    outer = prod(shape[:dim])
+    total = prod(out_shape)
+    thr = int(cfg.get("threads", THREADS))
+    if N <= 8 and all(s == shape for s in shapes):
+        in_slots = [_merge_slots(shape, dtype)[0] for _ in range(N)]
+        slots = make_slots(in_slots, [Slot(total, tl_dtype(dtype))])
+
+        @T.macro
+        def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+            j = bx * thr + tid
+            if j < total:
+                outer_i = j // (N * inner)
+                rem = j % (N * inner)
+                which = rem // inner
+                pos = outer_i * inner + rem % inner
+                O0[j] = _stack_select((I0, I1, I2, I3, I4, I5, I6, I7), which, pos, N)
+
+        desc = KernelDesc("stack", slots, lambda: body, max(1, (total + thr - 1) // thr), thr)
+
+        def run(inputs, cfg_, backend, descs_):
+            from tachyon_ops.common import flatten_tensor
+
+            tensors = inputs["tensors"]
+            device = tensors[0].device
+            out_flat = torch.empty(total, dtype=torch_of(dtype), device=device)
+            buffers = alloc_buffers(descs_[0], device)
+            for idx, t in enumerate(tensors):
+                buffers[idx] = flatten_tensor(t)
+            buffers[8] = out_flat
+            exec_desc("stack", cfg_, backend, descs_[0], buffers)
+            return out_flat.reshape(out_shape)
+
+        return [desc], run
+
     descs = []
     for i, shp in enumerate(shapes):
         n_i = prod(shp)
@@ -500,7 +541,7 @@ def _stack_build(cfg):
             n_i,
             make_idx_fn(),
             lambda j, I0, *rest: I0[j],
-            int(cfg.get("threads", THREADS)),
+            thr,
         )
         descs.append(desc)
 
@@ -509,7 +550,7 @@ def _stack_build(cfg):
 
         tensors = inputs["tensors"]
         device = tensors[0].device
-        out_flat = torch.empty(prod(out_shape), dtype=torch_of(dtype), device=device)
+        out_flat = torch.empty(total, dtype=torch_of(dtype), device=device)
         for desc, t in zip(descs_, tensors):
             buffers = alloc_buffers(desc, device)
             buffers[0] = flatten_tensor(t)

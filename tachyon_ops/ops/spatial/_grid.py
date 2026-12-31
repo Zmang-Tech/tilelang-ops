@@ -381,7 +381,7 @@ def register_grid_sampler_2d_backward():
     n_gi = prod(in_shape)
     n_gg = prod(grid_shape)
     work = max(n_gi, n_gg)
-    threads = 128
+    threads = 32
 
     def make_inputs(device, c):
         return {
@@ -410,9 +410,13 @@ def register_grid_sampler_2d_backward():
                             gb = ((n * OH + oh) * OW + ow) * 2
                             ix = _grid_coord(I2[gb], W, padding, align)
                             iy = _grid_coord(I2[gb + 1], H, padding, align)
+                            ix0 = T.alloc_var("int32")
                             ix0 = T.cast(T.floor(ix), "int32")
+                            iy0 = T.alloc_var("int32")
                             iy0 = T.cast(T.floor(iy), "int32")
+                            fx = T.alloc_var("float32")
                             fx = ix - T.cast(ix0, "float32")
+                            fy = T.alloc_var("float32")
                             fy = iy - T.cast(iy0, "float32")
                             go = I0[((n * C + c0) * OH + oh) * OW + ow]
                             if (iy0 == h) and (ix0 == w):
@@ -429,9 +433,13 @@ def register_grid_sampler_2d_backward():
                     gb = ((n * OH + oh) * OW + ow) * 2
                     ix, gx_grad = _grid_coord_and_grad(I2[gb], W, padding, align)
                     iy, gy_grad = _grid_coord_and_grad(I2[gb + 1], H, padding, align)
+                    ix0 = T.alloc_var("int32")
                     ix0 = T.cast(T.floor(ix), "int32")
+                    iy0 = T.alloc_var("int32")
                     iy0 = T.cast(T.floor(iy), "int32")
+                    fx = T.alloc_var("float32")
                     fx = ix - T.cast(ix0, "float32")
+                    fy = T.alloc_var("float32")
                     fy = iy - T.cast(iy0, "float32")
                     gix = T.alloc_var("float32")
                     giy = T.alloc_var("float32")
@@ -572,7 +580,7 @@ def register_grid_sampler_3d_backward():
     n_gi = prod(in_shape)
     n_gg = prod(grid_shape)
     work = max(n_gi, n_gg)
-    threads = 128
+    threads = 32
 
     def make_inputs(device, c):
         return {
@@ -603,11 +611,17 @@ def register_grid_sampler_3d_backward():
                                 ix = _grid_coord(I2[gb], W, padding, align)
                                 iy = _grid_coord(I2[gb + 1], H, padding, align)
                                 iz = _grid_coord(I2[gb + 2], D, padding, align)
+                                ix0 = T.alloc_var("int32")
                                 ix0 = T.cast(T.floor(ix), "int32")
+                                iy0 = T.alloc_var("int32")
                                 iy0 = T.cast(T.floor(iy), "int32")
+                                iz0 = T.alloc_var("int32")
                                 iz0 = T.cast(T.floor(iz), "int32")
+                                fx = T.alloc_var("float32")
                                 fx = ix - T.cast(ix0, "float32")
+                                fy = T.alloc_var("float32")
                                 fy = iy - T.cast(iy0, "float32")
+                                fz = T.alloc_var("float32")
                                 fz = iz - T.cast(iz0, "float32")
                                 go = I0[(((n * C + c0) * OD + od) * OH + oh) * OW + ow]
                                 acc = acc + go * _match3_weight_expr(ix0, iy0, iz0, d, h, w, fx, fy, fz)
@@ -618,11 +632,17 @@ def register_grid_sampler_3d_backward():
                     ix, gx_grad = _grid_coord_and_grad(I2[gb], W, padding, align)
                     iy, gy_grad = _grid_coord_and_grad(I2[gb + 1], H, padding, align)
                     iz, gz_grad = _grid_coord_and_grad(I2[gb + 2], D, padding, align)
+                    ix0 = T.alloc_var("int32")
                     ix0 = T.cast(T.floor(ix), "int32")
+                    iy0 = T.alloc_var("int32")
                     iy0 = T.cast(T.floor(iy), "int32")
+                    iz0 = T.alloc_var("int32")
                     iz0 = T.cast(T.floor(iz), "int32")
+                    fx = T.alloc_var("float32")
                     fx = ix - T.cast(ix0, "float32")
+                    fy = T.alloc_var("float32")
                     fy = iy - T.cast(iy0, "float32")
+                    fz = T.alloc_var("float32")
                     fz = iz - T.cast(iz0, "float32")
                     gix = T.alloc_var("float32")
                     giy = T.alloc_var("float32")

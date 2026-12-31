@@ -2,10 +2,12 @@
 
 This folder contains the benchmark harnesses, raw measurements and the matplotlib-generated performance atlas for the
 **TachyonOps (超光算子库) 0.2.1** release (`tachyon_ops`, repository
-[`tilelang-tachyon-ops`](https://github.com/Zmang-Tech/tilelang-tachyon-ops), branch `ops-v001`, tag `v0.2.1`).
-The release adds family-level CUDA optimizations (tiled GEMM, implicit-GEMM convolution, vectorized elementwise kernels,
-warp-level reductions / fused layer norm, radix-2/4/8 FFT, single-kernel `cat`, and host-side PrimFunc caching) on top
-of the 705-operator dual-backend library, and measures them against PyTorch 2.11 on the same GPU. Operator names in the
+[`tilelang-tachyon-ops`](https://github.com/Zmang-Tech/tilelang-tachyon-ops), branch `ops-v001`, tag `v0.2.1`) plus the
+post-0.2.1 performance iteration on the same working tree. The release adds family-level CUDA optimizations (tiled GEMM,
+implicit-GEMM convolution, vectorized elementwise kernels, warp-level reductions / fused layer norm, radix-2/4/8 FFT,
+single-kernel `cat`, and host-side PrimFunc caching); the iteration adds backward-padding gathers, cached index-fill
+launches, windowed adaptive pooling, materialised grid-sampler coordinates, fused NLL reduction, fused `stack`, and
+nearest-upsample preimage ranges. Operators are measured against PyTorch 2.11 on the same GPU. Operator names in the
 data and charts are the canonical `tachyon_<op>` names; bare ATen names (e.g. `add`, `mm`) are only convenience aliases.
 
 | Item | Value |
@@ -17,13 +19,13 @@ data and charts are the canonical `tachyon_<op>` names; bare ATen names (e.g. `a
 | Python | 3.10.12 |
 | Precision mode | strict FP32 — TF32 disabled (`cudnn.allow_tf32 = False`, `cuda.matmul.allow_tf32 = False`), `cudnn.benchmark = True` for the PyTorch baseline |
 | Tuned benchmark snapshot | 54 measurements, 2026-12-31 11:02:27 (+0800), `results.json` |
-| All-operator regression snapshot | 705 operators, 2026-12-31 11:04:20 (+0800), `all_ops_results.json` |
+| All-operator regression snapshot | 705 operators, 2026-12-31 14:54:52 (+0800), `all_ops_results.json` |
 
 ## Installation and version
 
-The numbers in this atlas were recorded with `tachyon_ops` **0.2.0**; the 0.2.1 release is a metadata/docs patch
-with no operator or kernel changes. Both JSON files record `brand`, `brand_zh`, `package`, `version` (`0.2.0`)
-and a UTC+8 timestamp in their `meta` block.
+The tuned suite in `results.json` was recorded with `tachyon_ops` **0.2.0** (kernel behaviour unchanged since); the all-operator
+regression in `all_ops_results.json` was re-run on the post-0.2.1 performance working tree with `tachyon_ops` **0.2.1**. Both
+JSON files record `brand`, `brand_zh`, `package`, `version` and a UTC+8 timestamp in their `meta` block.
 
 ```bash
 # From PyPI (published 0.2.1; PyPI displays the project as tachyon-ops):
@@ -54,15 +56,23 @@ Runtime dependencies (`torch>=2.0`, `tilelang>=0.1.16`, `numpy>=1.24`) are decla
 - **Bandwidth-bound elementwise matches PyTorch**: `tachyon_add` / `tachyon_gelu` / `tachyon_exp` are 0.94–1.04× at
   N=1M–64M. At 64M elements all three are HBM-bandwidth bound at ~628–637 GB/s; at 1M the working set fits partly in L2
   (~676–766 GB/s). The single 0.94× point is `tachyon_add` at 16M, within run-to-run clock variance.
-- **All-operator canonical regression**: among 578 comparable operators, **422 are faster (73.0%)**, 24 tie at exactly
-  1.00× and 132 are slower (156 not faster in total); geometric-mean speed-up **1.2591×**, median **1.1351×** (556 CUDA-graph, 22 wall-clock;
-  127 excluded as host/meta, CPU-reference or shape-mutating). 353 operators are >1.05×, 213 are >1.25× and 60 are >3×
-  faster; 153 lie within ±5% of parity.
+- **All-operator canonical regression**: among 578 comparable operators, **432 are faster (74.7%)**, 22 tie at exactly
+  1.00× and 124 are slower (146 not faster in total); geometric-mean speed-up **1.3033×**, median **1.1428×** (556 CUDA-graph, 22 wall-clock;
+  127 excluded as host/meta, CPU-reference or shape-mutating). 376 operators are >1.05×, 222 are >1.25× and 60 are >3×
+  faster; 148 lie within ±5% of parity.
+- **Post-0.2.1 performance iteration** (unreleased code; snapshot 2026-12-31 14:54 +0800): padding backward gathers
+  inverse coordinates/intervals (`tachyon_reflection_pad2d_backward` 0.31→1.32×, `tachyon_reflection_pad3d_backward`
+  0.08→0.94×, `tachyon_replication_pad3d_backward` 0.30→1.03×), `tachyon_index_fill` / `tachyon_index_fill_` cache the
+  compiled launcher and device scratch buffers (0.33→1.75× / 0.12→1.00×), adaptive max pooling iterates only the active
+  window (`tachyon_adaptive_max_pool3d` 0.47→1.64×, `tachyon_adaptive_max_pool2d` 0.83→1.53×), grid-sampler backward
+  materialises coordinates before the corner loop (3-D 0.22→1.22×, 2-D 0.62→1.20×), NLL forward fuses its reduction
+  (`tachyon_nll_loss` 0.67→1.04×), `stack` fuses its copies (0.75→1.16×), and `upsample_nearest2d_backward` uses
+  preimage ranges (0.58→0.89×). Details and residual gaps are in [Limitations](#limitations).
 - **Not everything is faster** — see [Limitations](#limitations) for the honest list: cuDNN still wins `tachyon_conv2d` at
-  BS=8/16 (0.87× / 0.84×); 2-D/N-D and real-FFT fallback transforms (0.30–0.87×), backward padding / grid-sampler kernels
-  (down to 0.08×), split/unbind/chunk style ops (0.22–0.31×) and allocation-only metadata ops (~0.48–0.50×) remain
-  slower; an isolated canonical outlier `tachyon_acos_` measures 0.16×; the 22 wall-clock operators include host
-  overhead (9 wins / 13 losses). A complete per-operator table is in [`all_ops_results.json`](all_ops_results.json).
+  BS=8/16 (0.87× / 0.84×); 2-D/N-D and real-FFT fallback transforms (0.30–0.91×), split/unbind/chunk style ops
+  (0.21–0.32×), allocation-only metadata ops (~0.49–0.53×) and host-synchronising dynamic-shape ops remain slower;
+  batch-norm backward is 0.68–0.86×; the 22 wall-clock operators include host overhead (11 wins / 11 losses). A complete
+  per-operator table is in [`all_ops_results.json`](all_ops_results.json).
 
 ## Methodology
 
@@ -123,7 +133,7 @@ Runtime dependencies (`torch>=2.0`, `tilelang>=0.1.16`, `numpy>=1.24`) are decla
 ## Charts and results
 
 Every table below is derived from the JSON snapshots named in the header (tuned: 2026-12-31 11:02:27 +0800; all-ops:
-2026-12-31 11:04:20 +0800). Chart titles, legends and captions use canonical `tachyon_<op>` names.
+2026-12-31 14:54:52 +0800). Chart titles, legends and captions use canonical `tachyon_<op>` names.
 
 ### 1. GEMM (`tachyon_mm`) — throughput, latency and speed-up vs matrix size
 
@@ -249,29 +259,50 @@ fallback (see Limitations).
 
 | Family | Comparable | Faster | Geomean speed-up | Median speed-up |
 | :--- | ---: | ---: | ---: | ---: |
-| `elementwise` | 243 | 174 | 1.08× | 1.07× |
-| `reduction` | 48 | 46 | 1.67× | 1.40× |
-| `matmul` | 17 | 16 | 1.59× | 1.37× |
-| `linalg` | 21 | 20 | 3.70× | 4.67× |
-| `fft` | 22 | 9 | 0.86× | 0.87× |
-| `spatial` | 53 | 37 | 1.16× | 1.26× |
-| `nn` | 37 | 30 | 1.49× | 1.51× |
-| `random` | 31 | 31 | 3.35× | 3.27× |
-| `indexing` | 60 | 41 | 0.94× | 1.11× |
-| `meta` | 39 | 13 | 0.93× | 1.00× |
-| `rnn` | 7 | 5 | 1.63× | 1.65× |
-| **All comparable** | **578** | **422 (73.0%)** | **1.26×** | **1.14×** |
+| `elementwise` | 243 | 177 | 1.10× | 1.08× |
+| `reduction` | 48 | 46 | 1.66× | 1.37× |
+| `matmul` | 17 | 17 | 1.82× | 1.47× |
+| `linalg` | 21 | 20 | 3.58× | 4.55× |
+| `fft` | 22 | 9 | 0.86× | 0.88× |
+| `spatial` | 53 | 42 | 1.39× | 1.31× |
+| `nn` | 37 | 30 | 1.52× | 1.58× |
+| `random` | 31 | 31 | 3.32× | 3.25× |
+| `indexing` | 60 | 43 | 1.00× | 1.11× |
+| `meta` | 39 | 12 | 0.93× | 1.00× |
+| `rnn` | 7 | 5 | 1.67× | 1.66× |
+| **All comparable** | **578** | **432 (74.7%)** | **1.30×** | **1.14×** |
 
 All 63 `special` operators are excluded from the statistics (CPU reference), so they have no `by_group` row. The 578
-comparable operators split into **556 CUDA-graph-timed** and **22 wall-clock-timed** operators; 156 are not faster,
-of which 24 tie at exactly 1.00×. Distribution facts: 353 operators are >1.05×, 213 are >1.25×, 60 are >3× and 153 lie
-within ±5% of parity. The strongest families are `linalg` (20/21 wins; single-kernel small-matrix factorizations vs
-cuSOLVER dispatch/host sync), `random` (31/31; TileLang Philox kernels run in ~1.8–2.1 µs, while most PyTorch RNG
-kernels take ~6–8 µs on the tiny canonical shapes), `reduction` (46/48), `matmul` (16/17; the remaining entry is a 1.000× tie
-`tachyon_addmm_`) and `nn` (30/37).
+comparable operators split into **556 CUDA-graph-timed** and **22 wall-clock-timed** operators; 146 are not faster,
+of which 22 tie at exactly 1.00×. Distribution facts: 376 operators are >1.05×, 222 are >1.25×, 60 are >3× and 148 lie
+within ±5% of parity. The strongest families are `linalg` (20/21 wins), `random` (31/31), `reduction` (46/48),
+`matmul` (17/17; `tachyon_addmm_` moved into the win column), `spatial` (42/53, up from 37/53), `nn` (30/37) and
+`elementwise` (177/243, geomean 1.10×).
 
-**Timing mode breakdown**: 556 operators were timed with CUDA graphs, 22 with wall-clock in a fresh process. The 22
-wall-clock operators are those where the reference (or both sides) cannot be graph-captured on this host:
+**Post-0.2.1 iteration gains** (same canonical configs, before → after):
+
+| Operator | Before | After | tl µs / PyTorch µs |
+| :--- | ---: | ---: | ---: |
+| `tachyon_reflection_pad2d_backward` | 0.310× | **1.318×** | 2.25 / 3.02 |
+| `tachyon_reflection_pad3d_backward` | 0.077× | **0.943×** | 3.58 / 3.38 |
+| `tachyon_replication_pad3d_backward` | 0.303× | **1.032×** | 3.31 / 3.43 |
+| `tachyon_index_fill` | 0.327× | **1.748×** | 12.68 / 22.29 (wall) |
+| `tachyon_index_fill_` | 0.119× | **1.002×** | 9.56 / 9.59 (wall) |
+| `tachyon_adaptive_max_pool2d` | 0.831× | **1.526×** | 1.95 / 2.97 |
+| `tachyon_adaptive_max_pool3d` | 0.472× | **1.636×** | 2.82 / 4.61 |
+| `tachyon_grid_sampler_2d_backward` | 0.624× | **1.197×** | 4.30 / 5.12 |
+| `tachyon_grid_sampler_3d_backward` | 0.223× | **1.216×** | 4.51 / 5.43 |
+| `tachyon_nll_loss` / `_forward` | 0.667× / 0.689× | **1.042× / 1.045×** | 2.46 / 2.56 |
+| `tachyon_stack` | 0.750× | **1.163×** | 1.84 / 2.20 |
+| `tachyon_upsample_nearest2d_backward` | 0.576× | **0.893×** | 2.97 / 2.65 |
+
+`tachyon_reflection_pad1d_backward` (1.51×), `tachyon_replication_pad1d_backward` (1.62×),
+`tachyon_replication_pad2d_backward` (1.32×), `tachyon_adaptive_max_pool2d_backward` (1.46×) and
+`tachyon_adaptive_max_pool3d_backward` (1.36×) remained wins; `tachyon_nll_loss2d_forward` stayed above parity (1.05×).
+
+**Timing mode breakdown**: 556 operators were timed with CUDA graphs (421 wins / 113 losses, geomean 1.32×, median 1.15×)
+and 22 with wall-clock in a fresh process. The 22 wall-clock operators are those where the reference (or both sides)
+cannot be graph-captured on this host:
 
 - Graph-incompatible reference / both sides (16): `tachyon_bincount`, `tachyon_cholesky`, `tachyon_index_fill`,
   `tachyon_index_fill_`, `tachyon_istft`, `tachyon_linalg_eig`, `tachyon_linalg_eigvals`,
@@ -283,72 +314,91 @@ wall-clock operators are those where the reference (or both sides) cannot be gra
 - Host-path quantized RNN entrypoints where the baseline also allocates/copies from the host (2):
   `tachyon_quantized_gru`, `tachyon_quantized_lstm`.
 
-Wall-clock timing **includes host overhead on both sides**. TileLang's wall-clock cost on these tiny shapes is
-~44–99 µs per call for the 16 graph-incompatible operators and 140–243 µs for the dynamic-shape ops and quantized RNNs;
-PyTorch ATen ranges from ~11–44 µs on most tiny index/dynamic ops to ~50–370 µs on the host-synchronizing linalg and
-unique/istft references. As a result 9 wall ops win and 13 lose (median ratio 0.77×): heavy-linalg wall ops
-`tachyon_linalg_eig` (6.30×), `tachyon_linalg_matrix_exp` (6.26×), `tachyon_linalg_eigvals` (4.38×), `tachyon_svd`
-(2.37×), plus `tachyon_unique_dim` (1.35×), `tachyon_linalg_ldl_factor_ex` (1.34×), `tachyon_linalg_lu` (1.09×),
-`tachyon_segment_reduce` (1.05×) and `tachyon_linalg_ldl_solve` (1.05×) still win because their GPU work dominates,
-while dispatch-bound ops lose (`tachyon_nonzero`/`tachyon_nonzero_numpy` 0.12×, `tachyon_index_fill_` 0.12×,
-`tachyon_masked_select` 0.21×, `tachyon_repeat_interleave` 0.30×, `tachyon_index_fill` 0.33×,
-`tachyon_unique_consecutive` 0.50×, `tachyon_cholesky` 0.69×, `tachyon_masked_scatter_backward` 0.71×,
-`tachyon_quantized_gru` 0.73×, `tachyon_quantized_lstm` 0.74×, `tachyon_bincount` 0.80×, `tachyon_istft` 0.89×).
-These 22 operators should be read with that caveat; graph-mode numbers exclude host overhead on both sides.
+Wall-clock timing **includes host overhead on both sides**. TileLang's wall-clock cost on these shapes is ~47–253 µs per
+call; PyTorch ATen ranges from ~9.6 µs to ~378 µs. As a result **11 wall ops win and 11 lose (median ratio 0.96×)**.
+Wins: `tachyon_index_fill` (1.75×), `tachyon_index_fill_` (1.00×), `tachyon_segment_reduce` (1.06×),
+`tachyon_linalg_ldl_solve` (1.06×), `tachyon_linalg_lu` (1.10×), `tachyon_linalg_ldl_factor_ex` (1.36×),
+`tachyon_unique_dim` (1.40×), `tachyon_svd` (2.37×), `tachyon_linalg_eigvals` (4.38×), `tachyon_linalg_matrix_exp`
+(5.48×) and `tachyon_linalg_eig` (5.94×). Losses: `tachyon_nonzero` (0.11×), `tachyon_nonzero_numpy` (0.13×),
+`tachyon_masked_select` (0.18×), `tachyon_repeat_interleave` (0.30×), `tachyon_unique_consecutive` (0.50×),
+`tachyon_masked_scatter_backward` (0.62×), `tachyon_cholesky` (0.68×), `tachyon_quantized_lstm` (0.77×),
+`tachyon_quantized_gru` (0.81×), `tachyon_bincount` (0.84×) and `tachyon_istft` (0.92×).
 
 ## Limitations
 
-This release optimizes the compute-heavy families and a large share of the rest, but **it does not make all 705
-operators faster than PyTorch**. The measured gaps are:
+This iteration improves the worst canonical regressions and raises the win rate to 74.7%, but **it does not make all
+705 operators faster than PyTorch in every case**. Remaining gaps in the latest snapshot (2026-12-31 14:54 +0800):
 
 - **`tachyon_conv2d` at BS=8/16**: 0.87× and 0.84× (8.97 vs 10.36 and 11.54 vs 13.72 TFLOPS) — cuDNN's large-tile kernels
-  remain ahead, while BS=1/2/4 win at 1.44 / 1.18 / 1.21×.
+  remain ahead, while BS=1/2/4 win at 1.44 / 1.18 / 1.21× (tuned suite, unchanged).
 - **FFT at 2-D/N-D and real transforms**: the tuned 1-D complex sweep wins all 18 points (1.02–1.47×), but
-  `tachyon_fft_fft2` (0.43×), `tachyon_fft_ifft2` (0.60×), `tachyon_fft_fftn` (0.33×), `tachyon_fft_ifftn` (0.34×),
-  `tachyon_fft_irfftn` (0.30×), `tachyon_fft_rfftn` (0.64×), `tachyon_fft_rfft2` (0.63×), `tachyon_fft_irfft2`
-  (0.60×), `tachyon_fft_hfftn` (0.36×), `tachyon_fft_hfft2` (0.74×), `tachyon_fft_ihfftn` (0.87×) and
-  `tachyon_fft_rfft` (0.87×) still use the direct-DFT fallback and span 0.30–0.87× vs cuFFT; `tachyon_istft` is
-  0.89× in wall mode. The `fft` family geomean is therefore 0.86× even though the tuned 1-D points are 1.02–1.47× and
-  `tachyon_fft_fft` on its tiny canonical config is 1.03×.
-- **Backward padding, grid-sampler, 3-D pooling and unfold kernels**: `tachyon_reflection_pad3d_backward` 0.08×,
-  `tachyon_grid_sampler_3d_backward` 0.22×, `tachyon_replication_pad3d_backward` 0.30×,
-  `tachyon_reflection_pad2d_backward` 0.31×, `tachyon_adaptive_max_pool3d` 0.47×, `tachyon_unfold` 0.49×,
-  `tachyon_upsample_nearest2d_backward` 0.58×, `tachyon_grid_sampler_2d_backward` 0.62× and
-  `tachyon_adaptive_max_pool2d` 0.83× are scalar per-output kernels on tiny canonical shapes and are slower than
-  PyTorch's vectorized ATen kernels.
-- **`split`/`unbind`/`chunk` family**: `tachyon_split` 0.22×, `tachyon_split_with_sizes` 0.22×,
-  `tachyon_unsafe_split` 0.22×, `tachyon_unbind` 0.22×, `tachyon_tensor_split` 0.23×, `tachyon_unsafe_chunk` 0.23×,
-  `tachyon_unsafe_split_with_sizes` 0.31× (~4.1–4.15 µs vs ~0.92 µs): PyTorch returns views, while the TileLang
-  implementation materializes each slice with a copy kernel. `tachyon_stack` is 0.75× and `tachyon_cat` 1.03×.
-- **Empty/allocation metadata ops**: `tachyon_empty`, `tachyon_empty_like`, `tachyon_empty_strided`,
-  `tachyon_empty_permuted`, `tachyon_new_empty`, `tachyon_new_empty_strided` are ~0.48–0.50× because they launch a
-  TileLang kernel where PyTorch only allocates; `tachyon_positive` (0.50×) is a view in PyTorch but a kernel here, and
-  `tachyon_alias_copy` is 0.61×.
+  `tachyon_fft_fft2` (0.43×), `tachyon_fft_ifft2` (0.59×), `tachyon_fft_fftn` (0.34×), `tachyon_fft_ifftn` (0.33×),
+  `tachyon_fft_irfftn` (0.30×), `tachyon_fft_rfftn` (0.63×), `tachyon_fft_rfft2` (0.63×), `tachyon_fft_irfft2`
+  (0.60×), `tachyon_fft_hfftn` (0.36×), `tachyon_fft_hfft2` (0.74×), `tachyon_fft_ihfftn` (0.86×) and
+  `tachyon_fft_rfft` (0.91×) still use the direct-DFT fallback and span 0.30–0.91× vs cuFFT; `tachyon_istft` is
+  0.92× in wall mode. The `fft` family geomean is therefore 0.86× even though the tuned 1-D points are 1.02–1.47×.
+- **`split`/`unbind`/`chunk` family**: `tachyon_split` 0.22×, `tachyon_split_with_sizes` 0.21×,
+  `tachyon_unsafe_split` 0.23×, `tachyon_unbind` 0.22×, `tachyon_tensor_split` 0.22×, `tachyon_unsafe_chunk` 0.22×,
+  `tachyon_unsafe_split_with_sizes` 0.32× (~4.1–4.2 µs vs ~0.9 µs): PyTorch returns views, while the TileLang
+  implementation materialises each slice with a copy kernel. `tachyon_stack` was fused in this iteration and is now
+  1.16×; `tachyon_cat` remains above parity.
+- **Empty/allocation and view metadata ops**: `tachyon_empty`, `tachyon_empty_like`, `tachyon_empty_strided`,
+  `tachyon_empty_permuted`, `tachyon_new_empty`, `tachyon_new_empty_strided` are ~0.49–0.53× because they launch a
+  TileLang zero-fill kernel where PyTorch only allocates; `tachyon_positive` (0.48×) is an alias in PyTorch but a
+  kernel here, `tachyon_unfold` (0.49×) materialises a view, and `tachyon_alias_copy` is 0.61×.
 - **Dynamic-shape ops in wall mode** (`tachyon_nonzero`, `tachyon_nonzero_numpy`, `tachyon_masked_select`,
-  `tachyon_repeat_interleave`, `tachyon_index_fill`, `tachyon_index_fill_`) are 0.12–0.33× under wall-clock timing,
-  where TileLang eager dispatch overhead dominates; dynamic outputs also prevent graph timing.
-- **`tachyon_nll_loss` / `tachyon_nll_loss_forward`** in canonical configs are 0.67× / 0.69×, and **batch-norm backward**
-  kernels are 0.67–0.86× (`tachyon_native_batch_norm_backward` 0.67×, `tachyon_miopen_batch_norm_backward` 0.67×,
-  `tachyon_cudnn_batch_norm_backward` 0.85×, `tachyon_batch_norm_backward` 0.86×); these were not part of the tuned
-  set.
-- **Isolated elementwise outlier**: `tachyon_acos_` is 0.16× on its canonical config (13.41 vs 2.15 µs), whereas the
-  non-in-place `tachyon_acos` is 1.03×. The elementwise family still wins 174/243 (geomean 1.08×); most other
-  near-parity points are ~2 µs kernel measurements within noise.
-- **Wall-clock timing**: host overhead is included; `tachyon_quantized_gru`/`tachyon_quantized_lstm`,
-  `tachyon_cholesky`, `tachyon_bincount` and the dynamic-shape ops are dominated by dispatch cost rather than kernel
-  time. No claim is made that their kernel throughput is slower.
+  `tachyon_repeat_interleave`) are 0.11–0.30× under wall-clock timing: each call rebuilds descriptors, allocates
+  scratch buffers and synchronises once to discover the output length, so eager dispatch/host overhead dominates.
+  `tachyon_index_fill` / `tachyon_index_fill_` were optimised in this iteration (0.33→1.75× / 0.12→1.00×) by caching
+  descriptors, launchers and scratch buffers.
+- **Batch-norm backward variants** are 0.68–0.86× (`tachyon_native_batch_norm_backward` 0.68×,
+  `tachyon_miopen_batch_norm_backward` 0.68×, `tachyon_cudnn_batch_norm_backward` 0.85×,
+  `tachyon_batch_norm_backward` 0.86×); these use a two-kernel sums+gradient plan on small canonical tensors and
+  were not fused in this round. `tachyon_nll_loss` / `tachyon_nll_loss_forward` were fused and now win at
+  1.04× / 1.05×.
+- **Residual near-parity kernels**: `tachyon_upsample_nearest2d_backward` 0.89× (down from 0.58×; preimage ranges,
+  still launch-bound), `tachyon_reflection_pad2d` forward 0.89×, `tachyon_reflection_pad3d_backward` 0.94× (down from
+  0.08×; tiny 54-element output), `tachyon_pow_` 0.82× and most ~1.9–2.0 µs elementwise kernels are within run-to-run
+  measurement noise. The earlier `tachyon_acos_` 0.16× outlier was transient; it now measures ~1.0×.
+- **Wall-clock timing**: host overhead is included; the quantized RNNs, `tachyon_cholesky`, `tachyon_bincount` and the
+  dynamic-shape ops are dominated by dispatch/sync cost rather than kernel time. No claim is made that their kernel
+  throughput is slower.
 - **CANN is not benchmarked**: this is a CUDA-only host. CANN kernels are verified at the source-lowering level and
   retain scalar/generic implementations (no performance claims for Ascend).
-- **Tuning scope**: the fast paths cover `tachyon_mm`/`tachyon_bmm`/`tachyon_addmm`/`tachyon_matmul`,
+- **Tuning scope**: the tuned fast paths cover `tachyon_mm`/`tachyon_bmm`/`tachyon_addmm`/`tachyon_matmul`,
   `tachyon_conv2d`/`tachyon_convolution`, contiguous homogeneous elementwise, 18 reduction ops, forward
-  `tachyon_native_layer_norm`, 1-D complex FFT for power-of-two N ≤ 1024, and `tachyon_cat` (≤8 inputs). Non-contiguous
-  layouts, mixed dtypes, broadcast shapes, `tachyon_native_layer_norm_backward`, `tachyon_native_group_norm`, 2-D/real
-  FFT, non-power-of-two N, and `tachyon_convolution_backward` keep the generic kernels.
-- **Hardware/clock variance**: this A5000 host shows ~5–15% run-to-run variation on some memory-bound and large GEMM
-  workloads; paired interleaved medians are used, but near-1.0× differences (and the 16M `tachyon_add` point) are
-  within noise.
+  `tachyon_native_layer_norm`, 1-D complex FFT for power-of-two N ≤ 1024, and `tachyon_cat` (≤8 inputs). This iteration
+  adds specialised paths for 1-D/2-D/3-D reflection and replication padding backward, `index_fill`/`index_fill_`,
+  adaptive max pooling (2-D/3-D forward and backward), 2-D/3-D grid-sampler backward, nearest-2-D upsample backward,
+  small-target NLL forward, and equal-shape `stack` (N ≤ 8). Non-contiguous layouts (except explicit copy-back paths),
+  mixed dtypes, broadcast shapes, backward layer norm/group norm, 2-D/real FFT, non-power-of-two FFT, and
+  `tachyon_convolution_backward` keep the generic kernels.
+- **Hardware/clock variance**: this A5000 host shows noticeable run-to-run variation on small kernels and some
+  memory-bound/large GEMM workloads (the old `acos_` 13.4 µs point was one such outlier). Paired interleaved medians are
+  used, but near-1.0× differences are within noise; a guarantee that every operator beats PyTorch for every input shape,
+  dtype, layout, batch size and GPU is not achievable with a fixed kernel set. What is verified here: canonical shapes
+  are measured reproducibly, and the semantics/boundaries above are respected.
+- **Boundary conditions of the new paths**:
+  - Pad backward validation mirrors ATen: reflection padding requires every pad value < its input spatial extent and
+    output extents > 0; replication allows arbitrary pads provided output extents > 0. Negative padding is supported
+    (crop coordinates fall back to explicit candidates). Verified against ATen on 32 custom configs (asymmetric,
+    zero/negative padding, size-1 dimensions, non-contiguous `grad_output`) in addition to the six canonical cases.
+  - `index_fill` supports negative indices wrapped as `idx + dim_size`; out-of-range indices leave the output unchanged
+    instead of raising a device-side error. In-place non-contiguous `self` is copied back after the kernel.
+  - Adaptive-pool backward only visits output windows that contain the input coordinate; this is exact for
+    `adaptive_start/adaptive_end` windows, including overlapping windows.
+  - NLL forward fuses loss+reduction only when the number of target positions `p <= 256`; larger targets use the
+    two-kernel per-position + reduction plan.
+  - `stack` fuses only equal-shape inputs with `N <= 8`; other cases (including `N > 8` or mixed shapes) keep the
+    multi-kernel fallback.
+  - `upsample_nearest2d_backward` preimage tables match ATen's float32 `floor(dst * (in/out))` mapping; when the maximum
+    preimage box exceeds 64 elements it falls back to the full output scan.
+  - `grid_sampler_{2,3}d_backward` returns `(grad_input, grad_grid)` for `output_mask=[True, True]` and the configured
+    interpolation/padding/align mode; nearest mode uses the 2-D/3-D nearest path, and `output_mask` variants outside the
+    canonical config are not benchmarked.
 - **Precision**: strict FP32; TF32 must stay disabled for the comparison to be meaningful. `tachyon_mm` max_abs is
   9.92e-5 at 512³ and 1.98e-4 at 1024³, while rel_l2 stays 4.46e-7–5.47e-7 (normal FP32 accumulation-order difference).
+  All 705 operators pass the numeric comparison against ATen and CANN source lowering.
 
 ## Reproduce
 
@@ -380,7 +430,7 @@ Requirements: Python 3.10+, PyTorch 2.11 with CUDA, TileLang 0.1.16, an NVIDIA G
 | `results.json` | 54 tuned measurements + environment/brand metadata (timestamp 2026-12-31 11:02:27 +0800) |
 | `benchmark_all_ops.py` | Canonical-config regression for all 705 canonical `tachyon_<op>` operators (graph timing + fresh-process fallback) |
 | `run_all_ops_regression.py` | Driver that resumes `benchmark_all_ops.py` in fresh processes for wall-clock ops |
-| `all_ops_results.json` | 705 per-operator records, summary and per-family aggregates (timestamp 2026-12-31 11:04:20 +0800) |
+| `all_ops_results.json` | 705 per-operator records, summary and per-family aggregates (timestamp 2026-12-31 14:54:52 +0800; post-0.2.1 iteration) |
 | `plot_metrics.py` | Matplotlib chart generator (7 PNGs) for TachyonOps |
 | `mm_tflops_scaling.png` | `tachyon_mm` throughput, latency and speed-up vs matrix size |
 | `batch_size_scaling.png` | `tachyon_bmm` / `tachyon_conv2d` throughput and speed-up vs batch size |
@@ -399,6 +449,7 @@ Requirements: Python 3.10+, PyTorch 2.11 with CUDA, TileLang 0.1.16, an NVIDIA G
   microsecond differences as approximate.
 - **Raw data**: every chart is generated from `results.json` / `all_ops_results.json`; the per-operator loss list can be
   reproduced by filtering `records` with `comparable == true` and `speedup <= 1.0`.
-- **Brand metadata**: both JSON files record `brand: "TachyonOps"`, `brand_zh: "超光算子库"`, `package: "tachyon_ops"`
-  and `version: "0.2.0"` (the benchmark snapshot was recorded before the 0.2.1 metadata-only release); see the main
-  [README](../README.md) and [CHANGELOG](../CHANGELOG.md) for the release overview.
+- **Brand metadata**: both JSON files record `brand: "TachyonOps"`, `brand_zh: "超光算子库"`, `package: "tachyon_ops"`;
+  `results.json` records `version: "0.2.0"` (tuned suite, kernels unchanged) and `all_ops_results.json` records
+  `version: "0.2.1"` (post-0.2.1 performance iteration, unreleased). See the main [README](../README.md) and
+  [CHANGELOG](../CHANGELOG.md) for the release overview.

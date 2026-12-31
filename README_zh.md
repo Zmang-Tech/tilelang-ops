@@ -31,13 +31,14 @@
 
 本版本在 705 算子库的基础上加入了按算子族的 CUDA 优化：共享内存分块 + 寄存器累加的 GEMM、带共享 halo 的隐式 GEMM 卷积、128-bit 向量化逐元素 kernel、warp 级归约与单 kernel 融合 layer norm、radix-2/4/8 FFT、单 kernel `cat`，以及宿主端 PrimFunc 缓存。基准采用 CUDA Graph 回放计时（仅 GPU kernel 时间，不含 host 开销）、交替轮次的配对中位数比值，双端关闭 TF32。
 
-以下数字全部来自**最新一次严格 FP32 运行**：调优基准 [`performance/results.json`](performance/results.json)（54 个测量点，快照 **2026-12-31 11:02 +0800**）与全算子回归 [`performance/all_ops_results.json`](performance/all_ops_results.json)（705 个算子，快照 **2026-12-31 11:04 +0800**）。统计口径区分 CUDA Graph 计时、wall-clock 计时与被排除算子。
+以下数字全部来自**最新一次严格 FP32 运行**：调优基准 [`performance/results.json`](performance/results.json)（54 个测量点，快照 **2026-12-31 11:02 +0800**）与全算子回归 [`performance/all_ops_results.json`](performance/all_ops_results.json)（705 个算子，快照 **2026-12-31 14:54 +0800**）。统计口径区分 CUDA Graph 计时、wall-clock 计时与被排除算子。
 
 - **`tachyon_mm`**：128³–1024³ 相对 cuBLAS 依次为 1.21 / 1.00 / 1.01 / 1.08 / 1.10×；1024³ 达到 **14.17 TFLOPS**（cuBLAS 13.12）。
 - **`tachyon_bmm` / `tachyon_conv2d`（BS=1…16）**：`tachyon_bmm` 全 BS 段快 1.18–4.16×；`tachyon_conv2d` 在 BS=1/2/4 快 1.44 / 1.18 / 1.21×，BS=8/16 为 0.87 / 0.84×（cuDNN 仍更强）。
 - **逐元素（`tachyon_add` / `tachyon_gelu` / `tachyon_exp`，1M–64M）**：与 PyTorch 持平，0.94–1.04×；64M 元素时三个 kernel 均受 HBM 带宽限制（约 628–637 GB/s），1M 工作集部分命中 L2（约 676–766 GB/s）。唯一 0.94× 点是 16M 处的 `tachyon_add`。
 - **`tachyon_native_layer_norm` / `tachyon_sum` / `tachyon_fft_fft`**：layer norm 在 BS=1/2/4/8/16 为 1.84 / 1.79 / 1.60 / 2.09 / 2.32×；sum 在 4K–64K 行为 1.50 / 1.03 / 1.01 / 1.01×（4K 行时 1198 GB/s）；`tachyon_fft_fft` 全部 18 个测量点均快于 cuFFT（1.02–1.47×）。
-- **705 算子规范配置全量回归**：578 个可比算子中 **422 个更快（73.0%）**，24 个恰为 1.00×、132 个更慢（合计 156 个未更快）；几何平均 **1.26×**、中位数 **1.14×**；556 个采用 CUDA Graph 计时、22 个采用 wall-clock 计时（9 胜 / 13 负，中位数 0.77×，含 host 开销）；127 个被排除（49 个 host/meta、63 个 special 的 CPU 参考、14 个其他 CPU 参考、1 个输入形状可变算子）。
+- **0.2.1 之后的性能迭代**：反向 padding 改为逆坐标/区间收集（`tachyon_reflection_pad2d_backward` 0.31→1.32×、`tachyon_reflection_pad3d_backward` 0.08→0.94×、`tachyon_replication_pad3d_backward` 0.30→1.03×）；`index_fill`/`index_fill_` 缓存启动器与设备暂存缓冲（0.33→1.75× / 0.12→1.00×）；adaptive max pool 只遍历有效窗口（`tachyon_adaptive_max_pool3d` 0.47→1.64×）；grid-sampler 反向将坐标显式物化（3-D 0.22→1.22×、2-D 0.62→1.20×）；NLL 前向融合归约（0.67→1.04×）；`stack` 融合拷贝（0.75→1.16×）；`upsample_nearest2d_backward` 使用预像区间（0.58→0.89×）。
+- **705 算子规范配置全量回归**：578 个可比算子中 **432 个更快（74.7%）**，22 个恰为 1.00×、124 个更慢（合计 146 个未更快）；几何平均 **1.30×**、中位数 **1.14×**；556 个采用 CUDA Graph 计时（421 胜 / 113 负，几何平均 1.32×、中位数 1.15×）、22 个采用 wall-clock 计时（11 胜 / 11 负，中位数 0.96×，含 host 开销）；127 个被排除（49 个 host/meta、63 个 special 的 CPU 参考、14 个其他 CPU 参考、1 个输入形状可变算子）。
 
 ![GEMM（tachyon_mm）吞吐与延迟随矩阵规模变化](performance/mm_tflops_scaling.png)
 
@@ -65,9 +66,9 @@
 
 ![全算子规范配置回归按族汇总](performance/all_ops_regression.png)
 
-*全算子规范配置回归：578 个可比算子的按族几何平均加速比与分布（24 个恰为 1.00×，156 个未更快）。*
+*全算子规范配置回归：578 个可比算子的按族几何平均加速比与分布（22 个恰为 1.00×，146 个未更快）。*
 
-**并非所有算子都更快**：未走 radix 路径的 2-D/N-D 与实数 FFT 仍使用直接 DFT 回退（0.30–0.87×；`tachyon_fft_rfft` 为 0.87×），反向 padding、grid-sampler 类 kernel（最低 `tachyon_reflection_pad3d_backward` 0.08×）以及 split/unbind/chunk 类算子（0.22–0.31×）在极小规范形状上较慢；空张量/分配类元数据算子（`tachyon_empty*` 约 0.48–0.50×、`tachyon_positive` 0.50×）在 PyTorch 仅分配或返回视图的场景下会启动一个 kernel；另有一个孤立的规范配置离群点 `tachyon_acos_`（0.16×，13.4 对 2.2 µs）。22 个采用 wall-clock 计时的算子因包含 host 开销而 9 胜 13 负（中位数 0.77×）。完整清单与限制见 [`performance/README.md`](performance/README.md)。
+**并非所有算子都更快**：未走 radix 路径的 2-D/N-D 与实数 FFT 仍使用直接 DFT 回退（0.30–0.91×；`tachyon_fft_rfft` 为 0.91×），以拷贝 kernel 物化 PyTorch 视图的 split/unbind/chunk 类算子仍为 0.21–0.32×，空张量/分配类元数据算子（`tachyon_empty*` 约 0.49–0.53×）以及 `tachyon_positive`（0.48×）/`tachyon_unfold`（0.49×）在 PyTorch 仅分配或返回视图的场景下会启动一个 kernel，依赖 host 同步的动态形状 wall-clock 算子（`tachyon_nonzero` 0.11×、`tachyon_masked_select` 0.18×、`tachyon_repeat_interleave` 0.30×）受调度/同步开销主导，batch-norm 反向变体为 0.68–0.86×，`tachyon_upsample_nearest2d_backward`（0.89×）与 `tachyon_reflection_pad3d_backward`（0.94×）仍略低于持平。22 个采用 wall-clock 计时的算子因包含 host 开销而 11 胜 11 负（中位数 0.96×）。完整清单与限制见 [`performance/README.md`](performance/README.md)。
 
 完整图集（测量方法、按族优化说明、全部 7 张图的结果表、705 算子回归明细、限制与复现命令）见 [`performance/README.md`](performance/README.md)。
 
@@ -287,7 +288,7 @@ docs/                   # 已提交的项目文档：DEV_GUIDE.md、OPERATOR_CAT
 - **本机 CANN 运行**：当前开发机为纯 CUDA 环境，未安装 CANN 工具链与 `torch_npu`。因此 CANN 适配在源码 lower 层完成验证（每个 kernel 均生成 AscendC 源码）；建议在昇腾环境使用 `./test_ops.sh --backend cann --cann-mode run` 复跑 NPU 运行时测试。
 - **厂商/遗留入口**（`tachyon_cudnn_batch_norm*`、`tachyon_miopen_*`、`tachyon_mkldnn_rnn_layer*`、`tachyon_quantized_gru`/`tachyon_quantized_lstm`）在规范测试用例上实现了与原生等价算子相同的数学语义，不调用厂商私有库。
 - **随机算子**采用统计性质验证，不与 PyTorch RNG 逐 bit 比较。
-- **性能（最新严格 FP32 运行）**：计算密集型代表算子（`tachyon_mm`/`tachyon_bmm`/`tachyon_addmm`、`tachyon_conv2d`、连续同构逐元素、18 个归约、前向 layer norm、2 的幂 1-D 复 FFT、`tachyon_cat`）已加入 CUDA 快速路径；CANN 保留通用 kernel，未做性能基准。705 算子规范回归中 578 个可比算子有 422 个更快（几何平均 1.26×，中位数 1.14×）；已知落后项包括 BS=8/16 的 `tachyon_conv2d`（0.87 / 0.84×）、2-D/N-D 与实数 FFT（0.30–0.87×）、反向 padding/grid-sampler（最低 0.08×）、split/unbind/chunk（0.22–0.31×）以及仅分配类元数据算子（约 0.48–0.50×）；另有一个孤立离群点 `tachyon_acos_`（0.16×）。22 个无法 graph 捕获的算子采用含 host 开销的 wall-clock 计时（9 胜 / 13 负，中位数 0.77×）；127 个算子被排除在统计之外（49 个 host/meta、63 个 special 的 CPU 参考、14 个其他 CPU 参考、1 个形状可变算子）。详见 [`performance/README.md`](performance/README.md)。
+- **性能（最新严格 FP32 运行）**：计算密集型代表算子（`tachyon_mm`/`tachyon_bmm`/`tachyon_addmm`、`tachyon_conv2d`、连续同构逐元素、18 个归约、前向 layer norm、2 的幂 1-D 复 FFT、`tachyon_cat`）以及 0.2.1 之后迭代的反向 padding、index fill、adaptive pooling、grid-sampler 反向、NLL、`stack` 与 nearest-upsample 反向均已加入 CUDA 快速路径；CANN 保留通用 kernel，未做性能基准。705 算子规范回归中 578 个可比算子有 432 个更快（几何平均 1.30×，中位数 1.14×）；已知落后项包括 BS=8/16 的 `tachyon_conv2d`（0.87 / 0.84×）、2-D/N-D 与实数 FFT（0.30–0.91×）、split/unbind/chunk（0.21–0.32×）、仅分配类元数据算子（约 0.49–0.53×）、依赖 host 同步的动态形状算子以及 batch-norm 反向（0.68–0.86×）。22 个无法 graph 捕获的算子采用含 host 开销的 wall-clock 计时（11 胜 / 11 负，中位数 0.96×）；127 个算子被排除在统计之外（49 个 host/meta、63 个 special 的 CPU 参考、14 个其他 CPU 参考、1 个形状可变算子）。详见 [`performance/README.md`](performance/README.md)。
 - **精度**：调优基准为严格 FP32（双端关闭 TF32）。全部 54 个测量点中 rel_l2 最大为 5.47e-7；最大逐元素偏差为 `tachyon_mm` 在 1024³ 的 max_abs 1.98e-4（512³ 时为 9.92e-5），属于正常的 FP32 累加顺序差异；`tachyon_fft_fft` 的 max_abs 范围为 2.4e-6–3.83e-5。大累加场景建议以 rel_l2 而非逐元素 max_abs 衡量精度。
 - **文档**：开发指南、算子目录、验证报告、算子清单与算子 schema 已提交到 [`docs/`](docs/)；两篇编写范式参考资料（`TileLang算子编写范式.md`、`AscendC算子编写范式.md`）保留在本地并被 Git 忽略。
 - 不提交 `build/`、`logs/`、`outputs/` 下的构建产物（`build/`、`logs/`、`outputs/` 已忽略；wheel 构建到 `dist/`）。

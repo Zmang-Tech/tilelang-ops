@@ -3,8 +3,8 @@
     "brand": "TachyonOps",
     "brand_zh": "超光算子库",
     "package": "tachyon_ops",
-    "version": "0.2.0",
-    "timestamp": "2026-12-31 11:04:20 +0800",
+    "version": "0.2.1",
+    "timestamp": "2026-12-31 14:54:52 +0800",
     "gpu": "NVIDIA RTX A5000",
     "compute_capability": "sm_86",
     "torch": "2.11.0+cu130",
@@ -18,11 +18,11 @@
   "summary": {
     "total_ops": 705,
     "comparable": 578,
-    "wins": 422,
-    "losses": 156,
-    "win_rate": 0.7301,
-    "geomean_speedup": 1.2591,
-    "median_speedup": 1.1351,
+    "wins": 432,
+    "losses": 146,
+    "win_rate": 0.7474,
+    "geomean_speedup": 1.3033,
+    "median_speedup": 1.1428,
     "graph_timed": 556,
     "wall_timed": 22,
     "skipped": 127,
@@ -31,69 +31,69 @@
     "by_group": {
       "elementwise": {
         "total": 243,
-        "wins": 174,
-        "geomean": 1.0837,
-        "median": 1.0679
+        "wins": 177,
+        "geomean": 1.1039,
+        "median": 1.0793
       },
       "fft": {
         "total": 22,
         "wins": 9,
-        "geomean": 0.8574,
-        "median": 0.8692
+        "geomean": 0.8593,
+        "median": 0.8827
       },
       "indexing": {
         "total": 60,
-        "wins": 41,
-        "geomean": 0.944,
-        "median": 1.1064
+        "wins": 43,
+        "geomean": 1.0041,
+        "median": 1.1095
       },
       "linalg": {
         "total": 21,
         "wins": 20,
-        "geomean": 3.7002,
-        "median": 4.668
+        "geomean": 3.5789,
+        "median": 4.5519
       },
       "matmul": {
         "total": 17,
-        "wins": 16,
-        "geomean": 1.5927,
-        "median": 1.3688
+        "wins": 17,
+        "geomean": 1.8153,
+        "median": 1.4687
       },
       "meta": {
         "total": 39,
-        "wins": 13,
-        "geomean": 0.9309,
+        "wins": 12,
+        "geomean": 0.93,
         "median": 0.9974
       },
       "nn": {
         "total": 37,
         "wins": 30,
-        "geomean": 1.4934,
-        "median": 1.5116
+        "geomean": 1.5246,
+        "median": 1.5802
       },
       "random": {
         "total": 31,
         "wins": 31,
-        "geomean": 3.345,
-        "median": 3.2708
+        "geomean": 3.3179,
+        "median": 3.2528
       },
       "reduction": {
         "total": 48,
         "wins": 46,
-        "geomean": 1.6681,
-        "median": 1.3957
+        "geomean": 1.6597,
+        "median": 1.3725
       },
       "rnn": {
         "total": 7,
         "wins": 5,
-        "geomean": 1.6276,
-        "median": 1.6496
+        "geomean": 1.6688,
+        "median": 1.6642
       },
       "spatial": {
         "total": 53,
-        "wins": 37,
-        "geomean": 1.1556,
-        "median": 1.2568
+        "wins": 42,
+        "geomean": 1.3885,
+        "median": 1.3062
       }
     }
   },
@@ -127,9 +127,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9949,
-      "tl_us": 2.189,
-      "torch_us": 2.165,
+      "speedup": 1.0042,
+      "tl_us": 1.894,
+      "torch_us": 1.902,
       "comparable": true
     },
     {
@@ -161,9 +161,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0038,
-      "tl_us": 2.109,
-      "torch_us": 2.117,
+      "speedup": 0.9965,
+      "tl_us": 1.888,
+      "torch_us": 1.843,
       "comparable": true
     },
     {
@@ -195,9 +195,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9329,
-      "tl_us": 2.195,
-      "torch_us": 2.048,
+      "speedup": 1.0025,
+      "tl_us": 1.89,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -229,9 +229,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9785,
-      "tl_us": 2.088,
-      "torch_us": 2.048,
+      "speedup": 1.0008,
+      "tl_us": 1.894,
+      "torch_us": 1.896,
       "comparable": true
     },
     {
@@ -263,9 +263,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0263,
-      "tl_us": 1.946,
-      "torch_us": 2.043,
+      "speedup": 1.0,
+      "tl_us": 1.894,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -297,9 +297,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.1603,
-      "tl_us": 13.414,
-      "torch_us": 2.15,
+      "speedup": 0.9992,
+      "tl_us": 1.896,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -331,9 +331,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0616,
-      "tl_us": 2.202,
-      "torch_us": 2.344,
+      "speedup": 1.1711,
+      "tl_us": 2.005,
+      "torch_us": 2.349,
       "comparable": true
     },
     {
@@ -365,9 +365,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0056,
-      "tl_us": 2.291,
-      "torch_us": 2.304,
+      "speedup": 1.1579,
+      "tl_us": 1.946,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -393,9 +393,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.8312,
-      "tl_us": 3.621,
-      "torch_us": 3.006,
+      "speedup": 1.5263,
+      "tl_us": 1.946,
+      "torch_us": 2.97,
       "comparable": true
     },
     {
@@ -421,9 +421,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4016,
-      "tl_us": 2.155,
-      "torch_us": 3.021,
+      "speedup": 1.4553,
+      "tl_us": 2.003,
+      "torch_us": 2.918,
       "comparable": true
     },
     {
@@ -452,9 +452,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4718,
-      "tl_us": 10.035,
-      "torch_us": 4.758,
+      "speedup": 1.6364,
+      "tl_us": 2.816,
+      "torch_us": 4.608,
       "comparable": true
     },
     {
@@ -483,9 +483,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4419,
-      "tl_us": 2.202,
-      "torch_us": 3.174,
+      "speedup": 1.3574,
+      "tl_us": 2.301,
+      "torch_us": 3.123,
       "comparable": true
     },
     {
@@ -530,9 +530,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 2.202,
-      "torch_us": 2.202,
+      "speedup": 1.1053,
+      "tl_us": 1.946,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -577,9 +577,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0206,
-      "tl_us": 2.15,
-      "torch_us": 2.202,
+      "speedup": 1.1309,
+      "tl_us": 1.894,
+      "torch_us": 2.099,
       "comparable": true
     },
     {
@@ -599,9 +599,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.8058,
-      "tl_us": 2.208,
-      "torch_us": 6.195,
+      "speedup": 3.1631,
+      "tl_us": 1.942,
+      "torch_us": 6.144,
       "comparable": true
     },
     {
@@ -621,9 +621,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.2705,
-      "tl_us": 2.165,
-      "torch_us": 4.966,
+      "speedup": 2.5929,
+      "tl_us": 1.894,
+      "torch_us": 4.912,
       "comparable": true
     },
     {
@@ -675,9 +675,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0539,
-      "tl_us": 2.138,
-      "torch_us": 2.304,
+      "speedup": 1.2701,
+      "tl_us": 1.854,
+      "torch_us": 2.355,
       "comparable": true
     },
     {
@@ -729,9 +729,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0914,
-      "tl_us": 2.152,
-      "torch_us": 2.349,
+      "speedup": 1.2448,
+      "tl_us": 1.845,
+      "torch_us": 2.304,
       "comparable": true
     },
     {
@@ -783,9 +783,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0455,
-      "tl_us": 2.253,
-      "torch_us": 2.304,
+      "speedup": 1.2199,
+      "tl_us": 1.843,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -837,9 +837,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0447,
-      "tl_us": 2.203,
-      "torch_us": 2.304,
+      "speedup": 1.2222,
+      "tl_us": 1.843,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -858,9 +858,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0056,
-      "tl_us": 11.277,
-      "torch_us": 11.994,
+      "speedup": 2.1326,
+      "tl_us": 1.894,
+      "torch_us": 4.045,
       "comparable": true
     },
     {
@@ -879,9 +879,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 3.955,
-      "torch_us": 3.942,
+      "speedup": 1.4361,
+      "tl_us": 1.894,
+      "torch_us": 2.755,
       "comparable": true
     },
     {
@@ -899,9 +899,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3273,
-      "tl_us": 2.816,
-      "torch_us": 3.738,
+      "speedup": 1.9035,
+      "tl_us": 1.99,
+      "torch_us": 3.789,
       "comparable": true
     },
     {
@@ -919,9 +919,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0617,
-      "tl_us": 2.411,
-      "torch_us": 2.56,
+      "speedup": 1.3267,
+      "tl_us": 1.851,
+      "torch_us": 2.458,
       "comparable": true
     },
     {
@@ -939,9 +939,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0258,
-      "tl_us": 2.062,
-      "torch_us": 2.15,
+      "speedup": 1.0314,
+      "tl_us": 1.885,
+      "torch_us": 1.944,
       "comparable": true
     },
     {
@@ -963,9 +963,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 8.4706,
-      "tl_us": 1.904,
-      "torch_us": 16.128,
+      "speedup": 8.75,
+      "tl_us": 1.846,
+      "torch_us": 16.179,
       "comparable": true
     },
     {
@@ -1001,8 +1001,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6087,
-      "tl_us": 3.118,
+      "speedup": 0.6066,
+      "tl_us": 3.123,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -1041,8 +1041,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3102,
-      "tl_us": 2.032,
+      "speedup": 1.3333,
+      "tl_us": 1.997,
       "torch_us": 2.662,
       "comparable": true
     },
@@ -1062,9 +1062,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 6.7839,
-      "tl_us": 1.947,
-      "torch_us": 13.261,
+      "speedup": 6.973,
+      "tl_us": 1.894,
+      "torch_us": 13.21,
       "comparable": true
     },
     {
@@ -1107,9 +1107,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3594,
-      "tl_us": 1.843,
-      "torch_us": 2.506,
+      "speedup": 1.3201,
+      "tl_us": 1.894,
+      "torch_us": 2.501,
       "comparable": true
     },
     {
@@ -1152,9 +1152,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3219,
-      "tl_us": 1.885,
-      "torch_us": 2.501,
+      "speedup": 1.3492,
+      "tl_us": 1.851,
+      "torch_us": 2.498,
       "comparable": true
     },
     {
@@ -1192,9 +1192,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3299,
-      "tl_us": 1.848,
-      "torch_us": 2.458,
+      "speedup": 1.2308,
+      "tl_us": 1.997,
+      "torch_us": 2.406,
       "comparable": true
     },
     {
@@ -1252,9 +1252,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2525,
-      "tl_us": 2.085,
-      "torch_us": 2.658,
+      "speedup": 1.3077,
+      "tl_us": 2.032,
+      "torch_us": 2.611,
       "comparable": true
     },
     {
@@ -1272,9 +1272,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9785,
-      "tl_us": 1.934,
-      "torch_us": 1.893,
+      "speedup": 0.973,
+      "tl_us": 1.894,
+      "torch_us": 1.843,
       "comparable": true
     },
     {
@@ -1306,9 +1306,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.901,
-      "torch_us": 1.894,
+      "speedup": 0.9713,
+      "tl_us": 1.934,
+      "torch_us": 1.848,
       "comparable": true
     },
     {
@@ -1340,9 +1340,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9967,
+      "speedup": 0.977,
       "tl_us": 1.946,
-      "torch_us": 1.894,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -1374,8 +1374,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1842,
-      "tl_us": 1.946,
+      "speedup": 1.1833,
+      "tl_us": 1.99,
       "torch_us": 2.304,
       "comparable": true
     },
@@ -1408,9 +1408,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0801,
-      "tl_us": 2.038,
-      "torch_us": 2.202,
+      "speedup": 1.1538,
+      "tl_us": 1.946,
+      "torch_us": 2.293,
       "comparable": true
     },
     {
@@ -1442,9 +1442,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0213,
-      "tl_us": 1.842,
-      "torch_us": 1.942,
+      "speedup": 0.9711,
+      "tl_us": 1.939,
+      "torch_us": 1.933,
       "comparable": true
     },
     {
@@ -1476,9 +1476,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0059,
-      "tl_us": 1.936,
-      "torch_us": 1.894,
+      "speedup": 0.9439,
+      "tl_us": 1.997,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -1510,9 +1510,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.043,
-      "tl_us": 2.048,
-      "torch_us": 2.136,
+      "speedup": 1.1275,
+      "tl_us": 1.946,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -1544,9 +1544,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1092,
-      "tl_us": 1.934,
-      "torch_us": 2.146,
+      "speedup": 1.0789,
+      "tl_us": 1.946,
+      "torch_us": 2.099,
       "comparable": true
     },
     {
@@ -1578,8 +1578,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9518,
-      "tl_us": 1.99,
+      "speedup": 0.9778,
+      "tl_us": 1.946,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -1623,8 +1623,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2348,
-      "tl_us": 1.989,
+      "speedup": 1.2632,
+      "tl_us": 1.946,
       "torch_us": 2.458,
       "comparable": true
     },
@@ -1668,9 +1668,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1729,
-      "tl_us": 2.008,
-      "torch_us": 2.355,
+      "speedup": 1.2685,
+      "tl_us": 1.898,
+      "torch_us": 2.406,
       "comparable": true
     },
     {
@@ -1702,9 +1702,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.894,
-      "torch_us": 1.859,
+      "speedup": 1.005,
+      "tl_us": 1.936,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -1736,9 +1736,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0679,
-      "tl_us": 1.909,
-      "torch_us": 2.048,
+      "speedup": 1.072,
+      "tl_us": 2.0,
+      "torch_us": 2.083,
       "comparable": true
     },
     {
@@ -1770,9 +1770,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1282,
-      "tl_us": 1.997,
-      "torch_us": 2.253,
+      "speedup": 1.1291,
+      "tl_us": 1.995,
+      "torch_us": 2.291,
       "comparable": true
     },
     {
@@ -1815,9 +1815,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4892,
-      "tl_us": 1.851,
-      "torch_us": 2.757,
+      "speedup": 1.5,
+      "tl_us": 1.877,
+      "torch_us": 2.765,
       "comparable": true
     },
     {
@@ -1860,9 +1860,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4324,
-      "tl_us": 1.894,
-      "torch_us": 2.714,
+      "speedup": 1.5026,
+      "tl_us": 1.882,
+      "torch_us": 2.765,
       "comparable": true
     },
     {
@@ -1951,9 +1951,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0252,
-      "tl_us": 1.845,
-      "torch_us": 1.942,
+      "speedup": 1.0,
+      "tl_us": 1.843,
+      "torch_us": 1.843,
       "comparable": true
     },
     {
@@ -1986,9 +1986,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
+      "speedup": 1.0179,
       "tl_us": 2.867,
-      "torch_us": 2.867,
+      "torch_us": 2.918,
       "comparable": true
     },
     {
@@ -2020,9 +2020,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9737,
-      "tl_us": 1.946,
-      "torch_us": 1.894,
+      "speedup": 0.9984,
+      "tl_us": 1.902,
+      "torch_us": 1.888,
       "comparable": true
     },
     {
@@ -2054,9 +2054,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9949,
-      "tl_us": 1.894,
-      "torch_us": 1.894,
+      "speedup": 1.0755,
+      "tl_us": 1.856,
+      "torch_us": 2.096,
       "comparable": true
     },
     {
@@ -2089,7 +2089,7 @@
       "status": "ok",
       "method": "cuda_graph",
       "speedup": 1.1081,
-      "tl_us": 1.936,
+      "tl_us": 1.894,
       "torch_us": 2.099,
       "comparable": true
     },
@@ -2122,9 +2122,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0834,
-      "tl_us": 1.938,
-      "torch_us": 2.149,
+      "speedup": 1.1391,
+      "tl_us": 1.894,
+      "torch_us": 2.138,
       "comparable": true
     },
     {
@@ -2156,9 +2156,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.894,
-      "torch_us": 1.894,
+      "speedup": 1.0217,
+      "tl_us": 1.843,
+      "torch_us": 1.883,
       "comparable": true
     },
     {
@@ -2201,8 +2201,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1684,
-      "tl_us": 2.061,
+      "speedup": 1.2948,
+      "tl_us": 1.894,
       "torch_us": 2.453,
       "comparable": true
     },
@@ -2246,9 +2246,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2669,
-      "tl_us": 1.894,
-      "torch_us": 2.395,
+      "speedup": 1.0638,
+      "tl_us": 2.406,
+      "torch_us": 2.509,
       "comparable": true
     },
     {
@@ -2280,9 +2280,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9932,
-      "tl_us": 1.946,
-      "torch_us": 1.946,
+      "speedup": 1.0059,
+      "tl_us": 1.899,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -2314,9 +2314,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0605,
-      "tl_us": 1.947,
-      "torch_us": 2.099,
+      "speedup": 1.0783,
+      "tl_us": 1.899,
+      "torch_us": 2.048,
       "comparable": true
     },
     {
@@ -2348,9 +2348,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1497,
-      "tl_us": 1.946,
-      "torch_us": 2.251,
+      "speedup": 1.1282,
+      "tl_us": 1.997,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -2391,9 +2391,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3612,
-      "tl_us": 1.994,
-      "torch_us": 2.714,
+      "speedup": 1.3302,
+      "tl_us": 2.045,
+      "torch_us": 2.75,
       "comparable": true
     },
     {
@@ -2434,9 +2434,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3023,
-      "tl_us": 2.202,
-      "torch_us": 2.867,
+      "speedup": 1.272,
+      "tl_us": 2.253,
+      "torch_us": 2.866,
       "comparable": true
     },
     {
@@ -2485,7 +2485,7 @@
       "method": "cuda_graph",
       "speedup": 1.3721,
       "tl_us": 2.202,
-      "torch_us": 3.072,
+      "torch_us": 3.067,
       "comparable": true
     },
     {
@@ -2532,9 +2532,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.8537,
+      "speedup": 1.878,
       "tl_us": 2.099,
-      "torch_us": 3.891,
+      "torch_us": 3.942,
       "comparable": true
     },
     {
@@ -2554,9 +2554,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.0113,
-      "tl_us": 1.986,
-      "torch_us": 3.994,
+      "speedup": 2.1944,
+      "tl_us": 1.843,
+      "torch_us": 4.096,
       "comparable": true
     },
     {
@@ -2576,9 +2576,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3688,
-      "tl_us": 1.997,
-      "torch_us": 2.714,
+      "speedup": 1.4211,
+      "tl_us": 1.946,
+      "torch_us": 2.765,
       "comparable": true
     },
     {
@@ -2628,9 +2628,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.6923,
-      "tl_us": 1.986,
-      "torch_us": 7.066,
+      "speedup": 3.7027,
+      "tl_us": 1.894,
+      "torch_us": 7.064,
       "comparable": true
     },
     {
@@ -2653,9 +2653,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.6049,
-      "tl_us": 1.96,
-      "torch_us": 7.066,
+      "speedup": 3.8155,
+      "tl_us": 1.843,
+      "torch_us": 7.056,
       "comparable": true
     },
     {
@@ -2690,9 +2690,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.1265,
-      "tl_us": 3.123,
-      "torch_us": 6.642,
+      "speedup": 2.159,
+      "tl_us": 3.059,
+      "torch_us": 6.605,
       "comparable": true
     },
     {
@@ -2729,9 +2729,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.4257,
-      "tl_us": 1.894,
-      "torch_us": 4.6,
+      "speedup": 2.4722,
+      "tl_us": 1.843,
+      "torch_us": 4.557,
       "comparable": true
     },
     {
@@ -2771,9 +2771,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 4.5316,
+      "speedup": 4.4426,
       "tl_us": 3.123,
-      "torch_us": 14.131,
+      "torch_us": 13.926,
       "comparable": true
     },
     {
@@ -2810,9 +2810,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.7963,
-      "tl_us": 52.567,
-      "torch_us": 41.046,
+      "speedup": 0.8357,
+      "tl_us": 49.231,
+      "torch_us": 41.414,
       "comparable": true
     },
     {
@@ -2855,9 +2855,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1625,
-      "tl_us": 1.851,
-      "torch_us": 2.15,
+      "speedup": 1.1667,
+      "tl_us": 1.894,
+      "torch_us": 2.158,
       "comparable": true
     },
     {
@@ -2900,8 +2900,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1586,
-      "tl_us": 1.856,
+      "speedup": 1.1566,
+      "tl_us": 1.859,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -2945,9 +2945,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1351,
-      "tl_us": 1.894,
-      "torch_us": 2.15,
+      "speedup": 1.1316,
+      "tl_us": 1.946,
+      "torch_us": 2.198,
       "comparable": true
     },
     {
@@ -2990,9 +2990,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1476,
-      "tl_us": 1.853,
-      "torch_us": 2.15,
+      "speedup": 0.981,
+      "tl_us": 2.445,
+      "torch_us": 2.406,
       "comparable": true
     },
     {
@@ -3025,8 +3025,8 @@
       "status": "ok",
       "method": "cuda_graph",
       "speedup": 1.0,
-      "tl_us": 1.843,
-      "torch_us": 1.843,
+      "tl_us": 1.997,
+      "torch_us": 1.997,
       "comparable": true
     },
     {
@@ -3058,9 +3058,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9459,
-      "tl_us": 1.894,
-      "torch_us": 1.83,
+      "speedup": 1.0727,
+      "tl_us": 2.0,
+      "torch_us": 2.147,
       "comparable": true
     },
     {
@@ -3103,9 +3103,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1299,
-      "tl_us": 1.859,
-      "torch_us": 2.15,
+      "speedup": 1.1458,
+      "tl_us": 1.845,
+      "torch_us": 2.112,
       "comparable": true
     },
     {
@@ -3148,8 +3148,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.142,
-      "tl_us": 1.882,
+      "speedup": 1.1368,
+      "tl_us": 1.894,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -3193,8 +3193,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1031,
-      "tl_us": 1.986,
+      "speedup": 1.1351,
+      "tl_us": 1.909,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -3238,13 +3238,58 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0015,
-      "tl_us": 2.099,
-      "torch_us": 2.15,
+      "speedup": 1.1389,
+      "tl_us": 1.848,
+      "torch_us": 2.141,
       "comparable": true
     },
     {
       "op": "tachyon_bitwise_xor",
+      "group": "elementwise",
+      "config": {
+        "arity": 2,
+        "in_shapes": [
+          [
+            4,
+            8,
+            8
+          ],
+          [
+            1,
+            8,
+            1
+          ]
+        ],
+        "out_shape": [
+          4,
+          8,
+          8
+        ],
+        "in_dtypes": [
+          "int32",
+          "int32"
+        ],
+        "in_dtype": "int32",
+        "out_dtype": "int32",
+        "out_dtypes": [
+          "int32"
+        ],
+        "gens": [
+          "int",
+          "int"
+        ],
+        "params": {},
+        "threads": 256
+      },
+      "status": "ok",
+      "method": "cuda_graph",
+      "speedup": 1.112,
+      "tl_us": 1.942,
+      "torch_us": 2.15,
+      "comparable": true
+    },
+    {
+      "op": "tachyon_bitwise_xor_",
       "group": "elementwise",
       "config": {
         "arity": 2,
@@ -3289,51 +3334,6 @@
       "comparable": true
     },
     {
-      "op": "tachyon_bitwise_xor_",
-      "group": "elementwise",
-      "config": {
-        "arity": 2,
-        "in_shapes": [
-          [
-            4,
-            8,
-            8
-          ],
-          [
-            1,
-            8,
-            1
-          ]
-        ],
-        "out_shape": [
-          4,
-          8,
-          8
-        ],
-        "in_dtypes": [
-          "int32",
-          "int32"
-        ],
-        "in_dtype": "int32",
-        "out_dtype": "int32",
-        "out_dtypes": [
-          "int32"
-        ],
-        "gens": [
-          "int",
-          "int"
-        ],
-        "params": {},
-        "threads": 256
-      },
-      "status": "ok",
-      "method": "cuda_graph",
-      "speedup": 1.1496,
-      "tl_us": 1.843,
-      "torch_us": 2.15,
-      "comparable": true
-    },
-    {
       "op": "tachyon_block_diag",
       "group": "indexing",
       "config": {
@@ -3354,8 +3354,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.054,
-      "tl_us": 5.008,
+      "speedup": 1.051,
+      "tl_us": 5.018,
       "torch_us": 5.274,
       "comparable": true
     },
@@ -3374,8 +3374,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3635,
-      "tl_us": 1.946,
+      "speedup": 1.3703,
+      "tl_us": 1.906,
       "torch_us": 2.611,
       "comparable": true
     },
@@ -3442,9 +3442,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0519,
-      "tl_us": 1.85,
-      "torch_us": 1.946,
+      "speedup": 1.0541,
+      "tl_us": 1.894,
+      "torch_us": 1.997,
       "comparable": true
     },
     {
@@ -3470,9 +3470,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.029,
-      "tl_us": 2.05,
-      "torch_us": 2.149,
+      "speedup": 1.05,
+      "tl_us": 2.048,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -3491,9 +3491,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.4634,
-      "tl_us": 2.099,
-      "torch_us": 7.27,
+      "speedup": 3.8443,
+      "tl_us": 1.894,
+      "torch_us": 7.306,
       "comparable": true
     },
     {
@@ -3512,9 +3512,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.1378,
-      "tl_us": 1.893,
-      "torch_us": 6.042,
+      "speedup": 3.1801,
+      "tl_us": 1.894,
+      "torch_us": 5.994,
       "comparable": true
     },
     {
@@ -3546,9 +3546,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9727,
-      "tl_us": 1.882,
-      "torch_us": 1.842,
+      "speedup": 1.027,
+      "tl_us": 1.894,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -3580,9 +3580,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0277,
-      "tl_us": 1.794,
-      "torch_us": 1.843,
+      "speedup": 0.9975,
+      "tl_us": 1.93,
+      "torch_us": 1.941,
       "comparable": true
     },
     {
@@ -3616,8 +3616,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4167,
-      "tl_us": 1.843,
+      "speedup": 1.3761,
+      "tl_us": 1.907,
       "torch_us": 2.611,
       "comparable": true
     },
@@ -3652,8 +3652,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4472,
-      "tl_us": 1.803,
+      "speedup": 1.3784,
+      "tl_us": 1.894,
       "torch_us": 2.611,
       "comparable": true
     },
@@ -3671,8 +3671,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1623,
-      "tl_us": 1.843,
+      "speedup": 1.1353,
+      "tl_us": 1.894,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -3687,9 +3687,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.6936,
-      "tl_us": 43.918,
-      "torch_us": 31.123,
+      "speedup": 0.6764,
+      "tl_us": 44.942,
+      "torch_us": 31.189,
       "comparable": true
     },
     {
@@ -3703,9 +3703,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 7.4872,
-      "tl_us": 1.997,
-      "torch_us": 14.95,
+      "speedup": 7.3,
+      "tl_us": 2.048,
+      "torch_us": 14.899,
       "comparable": true
     },
     {
@@ -3721,9 +3721,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 5.6522,
+      "speedup": 5.6739,
       "tl_us": 2.355,
-      "torch_us": 13.312,
+      "torch_us": 13.363,
       "comparable": true
     },
     {
@@ -3758,9 +3758,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0278,
-      "tl_us": 1.843,
-      "torch_us": 1.938,
+      "speedup": 0.9926,
+      "tl_us": 1.946,
+      "torch_us": 1.902,
       "comparable": true
     },
     {
@@ -3795,9 +3795,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9775,
-      "tl_us": 1.894,
-      "torch_us": 1.946,
+      "speedup": 1.0025,
+      "tl_us": 1.91,
+      "torch_us": 1.899,
       "comparable": true
     },
     {
@@ -3831,9 +3831,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0252,
-      "tl_us": 1.843,
-      "torch_us": 1.906,
+      "speedup": 1.0431,
+      "tl_us": 1.894,
+      "torch_us": 1.936,
       "comparable": true
     },
     {
@@ -3867,9 +3867,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.027,
+      "speedup": 1.0263,
       "tl_us": 1.894,
-      "torch_us": 1.894,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -3903,9 +3903,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0242,
-      "tl_us": 1.85,
-      "torch_us": 1.894,
+      "speedup": 0.9487,
+      "tl_us": 1.997,
+      "torch_us": 1.853,
       "comparable": true
     },
     {
@@ -3939,9 +3939,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0061,
-      "tl_us": 1.845,
-      "torch_us": 1.88,
+      "speedup": 0.978,
+      "tl_us": 1.894,
+      "torch_us": 1.853,
       "comparable": true
     },
     {
@@ -3976,8 +3976,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0286,
-      "tl_us": 1.853,
+      "speedup": 0.9679,
+      "tl_us": 1.997,
       "torch_us": 1.933,
       "comparable": true
     },
@@ -4013,9 +4013,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.88,
-      "torch_us": 1.894,
+      "speedup": 1.0203,
+      "tl_us": 1.894,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -4038,9 +4038,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9753,
-      "tl_us": 1.941,
-      "torch_us": 1.883,
+      "speedup": 0.9738,
+      "tl_us": 1.894,
+      "torch_us": 1.891,
       "comparable": true
     },
     {
@@ -4075,8 +4075,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7838,
-      "tl_us": 1.941,
+      "speedup": 1.7179,
+      "tl_us": 1.997,
       "torch_us": 3.43,
       "comparable": true
     },
@@ -4181,9 +4181,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6216,
-      "tl_us": 1.885,
-      "torch_us": 3.021,
+      "speedup": 1.6327,
+      "tl_us": 1.882,
+      "torch_us": 3.112,
       "comparable": true
     },
     {
@@ -4227,7 +4227,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.1291,
+      "speedup": 2.1296,
       "tl_us": 2.765,
       "torch_us": 5.888,
       "comparable": true
@@ -4278,7 +4278,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.1078,
+      "speedup": 2.1153,
       "tl_us": 2.15,
       "torch_us": 4.506,
       "comparable": true
@@ -4334,9 +4334,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.9969,
-      "tl_us": 2.611,
-      "torch_us": 7.875,
+      "speedup": 3.6566,
+      "tl_us": 2.646,
+      "torch_us": 9.677,
       "comparable": true
     },
     {
@@ -4365,7 +4365,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6486,
+      "speedup": 1.6757,
       "tl_us": 1.894,
       "torch_us": 3.174,
       "comparable": true
@@ -4396,9 +4396,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.972,
-      "tl_us": 1.946,
-      "torch_us": 1.946,
+      "speedup": 0.9942,
+      "tl_us": 1.941,
+      "torch_us": 1.93,
       "comparable": true
     },
     {
@@ -4441,9 +4441,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1359,
-      "tl_us": 1.848,
-      "torch_us": 2.142,
+      "speedup": 1.1944,
+      "tl_us": 1.843,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -4486,9 +4486,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.05,
-      "tl_us": 2.037,
-      "torch_us": 2.15,
+      "speedup": 1.1667,
+      "tl_us": 1.858,
+      "torch_us": 2.195,
       "comparable": true
     },
     {
@@ -4520,9 +4520,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1438,
-      "tl_us": 1.907,
-      "torch_us": 2.192,
+      "speedup": 1.1351,
+      "tl_us": 1.894,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -4554,9 +4554,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0814,
-      "tl_us": 1.986,
-      "torch_us": 2.15,
+      "speedup": 1.1351,
+      "tl_us": 1.894,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -4588,9 +4588,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.022,
-      "tl_us": 1.894,
-      "torch_us": 1.933,
+      "speedup": 1.0,
+      "tl_us": 1.848,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -4622,9 +4622,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0278,
+      "speedup": 1.1398,
       "tl_us": 1.843,
-      "torch_us": 1.894,
+      "torch_us": 2.048,
       "comparable": true
     },
     {
@@ -4667,9 +4667,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.8721,
-      "tl_us": 1.89,
-      "torch_us": 5.427,
+      "speedup": 2.9167,
+      "tl_us": 1.843,
+      "torch_us": 5.472,
       "comparable": true
     },
     {
@@ -4691,7 +4691,7 @@
       "method": "cuda_graph",
       "speedup": 1.0,
       "tl_us": 3.328,
-      "torch_us": 3.328,
+      "torch_us": 3.37,
       "comparable": true
     },
     {
@@ -4715,9 +4715,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.8493,
-      "tl_us": 3.738,
-      "torch_us": 3.174,
+      "speedup": 0.8514,
+      "tl_us": 3.789,
+      "torch_us": 3.226,
       "comparable": true
     },
     {
@@ -4764,9 +4764,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1482,
-      "tl_us": 1.91,
-      "torch_us": 2.194,
+      "speedup": 1.1579,
+      "tl_us": 1.894,
+      "torch_us": 2.243,
       "comparable": true
     },
     {
@@ -4813,9 +4813,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1667,
-      "tl_us": 1.848,
-      "torch_us": 2.202,
+      "speedup": 1.1351,
+      "tl_us": 1.902,
+      "torch_us": 2.2,
       "comparable": true
     },
     {
@@ -4858,9 +4858,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1166,
-      "tl_us": 1.894,
-      "torch_us": 2.115,
+      "speedup": 1.111,
+      "tl_us": 1.946,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -4895,8 +4895,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.136,
-      "tl_us": 1.894,
+      "speedup": 1.1361,
+      "tl_us": 1.893,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -4940,8 +4940,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1157,
-      "tl_us": 1.936,
+      "speedup": 1.1538,
+      "tl_us": 1.894,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -4977,9 +4977,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1389,
-      "tl_us": 1.843,
-      "torch_us": 2.099,
+      "speedup": 1.1316,
+      "tl_us": 1.894,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -5011,9 +5011,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9354,
-      "tl_us": 2.032,
-      "torch_us": 1.894,
+      "speedup": 1.0189,
+      "tl_us": 1.893,
+      "torch_us": 1.906,
       "comparable": true
     },
     {
@@ -5045,9 +5045,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9459,
-      "tl_us": 1.894,
-      "torch_us": 1.843,
+      "speedup": 0.9731,
+      "tl_us": 1.89,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -5089,8 +5089,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0278,
-      "tl_us": 1.843,
+      "speedup": 0.994,
+      "tl_us": 1.894,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -5109,8 +5109,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6248,
-      "tl_us": 1.859,
+      "speedup": 1.6159,
+      "tl_us": 1.894,
       "torch_us": 3.021,
       "comparable": true
     },
@@ -5151,8 +5151,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6,
-      "tl_us": 1.894,
+      "speedup": 1.6068,
+      "tl_us": 1.88,
       "torch_us": 3.021,
       "comparable": true
     },
@@ -5172,9 +5172,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0244,
-      "tl_us": 1.888,
-      "torch_us": 1.891,
+      "speedup": 1.0227,
+      "tl_us": 1.886,
+      "torch_us": 1.944,
       "comparable": true
     },
     {
@@ -5195,9 +5195,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6389,
+      "speedup": 1.658,
       "tl_us": 1.843,
-      "torch_us": 3.056,
+      "torch_us": 3.067,
       "comparable": true
     },
     {
@@ -5295,9 +5295,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.8095,
-      "tl_us": 2.15,
-      "torch_us": 3.877,
+      "speedup": 1.7843,
+      "tl_us": 2.144,
+      "torch_us": 3.826,
       "comparable": true
     },
     {
@@ -5340,8 +5340,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1883,
-      "tl_us": 1.853,
+      "speedup": 1.1622,
+      "tl_us": 1.894,
       "torch_us": 2.202,
       "comparable": true
     },
@@ -5385,9 +5385,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1944,
+      "speedup": 1.2128,
       "tl_us": 1.894,
-      "torch_us": 2.202,
+      "torch_us": 2.254,
       "comparable": true
     },
     {
@@ -5430,9 +5430,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1681,
-      "tl_us": 1.885,
-      "torch_us": 2.202,
+      "speedup": 1.1962,
+      "tl_us": 1.854,
+      "torch_us": 2.293,
       "comparable": true
     },
     {
@@ -5475,9 +5475,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1613,
-      "tl_us": 1.904,
-      "torch_us": 2.203,
+      "speedup": 1.1316,
+      "tl_us": 1.946,
+      "torch_us": 2.214,
       "comparable": true
     },
     {
@@ -5491,8 +5491,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.0,
-      "tl_us": 1.894,
+      "speedup": 2.0278,
+      "tl_us": 1.843,
       "torch_us": 3.789,
       "comparable": true
     },
@@ -5512,9 +5512,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.2635,
-      "tl_us": 1.894,
-      "torch_us": 6.182,
+      "speedup": 3.2405,
+      "tl_us": 1.896,
+      "torch_us": 6.144,
       "comparable": true
     },
     {
@@ -5550,9 +5550,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3514,
-      "tl_us": 1.894,
-      "torch_us": 2.56,
+      "speedup": 1.3158,
+      "tl_us": 1.997,
+      "torch_us": 2.611,
       "comparable": true
     },
     {
@@ -5588,9 +5588,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3514,
-      "tl_us": 1.894,
-      "torch_us": 2.56,
+      "speedup": 1.3421,
+      "tl_us": 1.946,
+      "torch_us": 2.611,
       "comparable": true
     },
     {
@@ -5638,9 +5638,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1316,
+      "speedup": 1.1554,
       "tl_us": 1.946,
-      "torch_us": 2.202,
+      "torch_us": 2.248,
       "comparable": true
     },
     {
@@ -5662,7 +5662,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.0723,
+      "speedup": 2.0811,
       "tl_us": 1.894,
       "torch_us": 3.942,
       "comparable": true
@@ -5687,9 +5687,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.9222,
-      "tl_us": 1.891,
-      "torch_us": 3.635,
+      "speedup": 1.9722,
+      "tl_us": 1.843,
+      "torch_us": 3.686,
       "comparable": true
     },
     {
@@ -5708,9 +5708,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4974,
-      "tl_us": 1.853,
-      "torch_us": 0.922,
+      "speedup": 0.5278,
+      "tl_us": 1.843,
+      "torch_us": 0.973,
       "comparable": true
     },
     {
@@ -5733,9 +5733,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4835,
-      "tl_us": 1.896,
-      "torch_us": 0.917,
+      "speedup": 0.4931,
+      "tl_us": 1.85,
+      "torch_us": 0.922,
       "comparable": true
     },
     {
@@ -5766,9 +5766,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4761,
-      "tl_us": 1.894,
-      "torch_us": 0.886,
+      "speedup": 0.4959,
+      "tl_us": 1.946,
+      "torch_us": 0.922,
       "comparable": true
     },
     {
@@ -5795,9 +5795,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4996,
-      "tl_us": 1.845,
-      "torch_us": 0.922,
+      "speedup": 0.5135,
+      "tl_us": 1.894,
+      "torch_us": 0.96,
       "comparable": true
     },
     {
@@ -5840,9 +5840,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1373,
-      "tl_us": 1.899,
-      "torch_us": 2.202,
+      "speedup": 1.2222,
+      "tl_us": 1.843,
+      "torch_us": 2.19,
       "comparable": true
     },
     {
@@ -5885,9 +5885,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4033,
-      "tl_us": 1.861,
-      "torch_us": 2.606,
+      "speedup": 1.3582,
+      "tl_us": 1.885,
+      "torch_us": 2.56,
       "comparable": true
     },
     {
@@ -6039,9 +6039,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9495,
-      "tl_us": 1.997,
-      "torch_us": 1.896,
+      "speedup": 0.9737,
+      "tl_us": 1.946,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -6135,9 +6135,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9507,
-      "tl_us": 1.946,
-      "torch_us": 1.882,
+      "speedup": 0.9861,
+      "tl_us": 1.894,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -6185,9 +6185,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.894,
-      "torch_us": 1.938,
+      "speedup": 1.0136,
+      "tl_us": 1.886,
+      "torch_us": 1.906,
       "comparable": true
     },
     {
@@ -6219,9 +6219,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9959,
-      "tl_us": 1.906,
-      "torch_us": 1.938,
+      "speedup": 1.0452,
+      "tl_us": 1.91,
+      "torch_us": 1.997,
       "comparable": true
     },
     {
@@ -6253,9 +6253,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.894,
-      "torch_us": 1.946,
+      "speedup": 0.9941,
+      "tl_us": 1.906,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -6273,7 +6273,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.8378,
+      "speedup": 3.8519,
       "tl_us": 1.894,
       "torch_us": 7.322,
       "comparable": true
@@ -6293,8 +6293,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.8537,
-      "tl_us": 2.099,
+      "speedup": 3.1973,
+      "tl_us": 1.89,
       "torch_us": 6.042,
       "comparable": true
     },
@@ -6332,9 +6332,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0348,
-      "tl_us": 1.93,
-      "torch_us": 1.992,
+      "speedup": 1.0811,
+      "tl_us": 1.894,
+      "torch_us": 1.997,
       "comparable": true
     },
     {
@@ -6357,9 +6357,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4294,
-      "tl_us": 8.346,
-      "torch_us": 3.584,
+      "speedup": 0.4287,
+      "tl_us": 8.397,
+      "torch_us": 3.578,
       "comparable": true
     },
     {
@@ -6379,8 +6379,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.3322,
-      "tl_us": 15.565,
+      "speedup": 0.3348,
+      "tl_us": 15.499,
       "torch_us": 5.171,
       "comparable": true
     },
@@ -6398,9 +6398,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.8807,
-      "tl_us": 1.851,
-      "torch_us": 3.43,
+      "speedup": 1.8843,
+      "tl_us": 1.894,
+      "torch_us": 3.533,
       "comparable": true
     },
     {
@@ -6419,9 +6419,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.9102,
+      "speedup": 1.9149,
       "tl_us": 2.406,
-      "torch_us": 4.598,
+      "torch_us": 4.608,
       "comparable": true
     },
     {
@@ -6444,9 +6444,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.7411,
-      "tl_us": 10.086,
-      "torch_us": 7.475,
+      "speedup": 0.7366,
+      "tl_us": 10.126,
+      "torch_us": 7.466,
       "comparable": true
     },
     {
@@ -6466,9 +6466,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.3578,
-      "tl_us": 21.035,
-      "torch_us": 7.526,
+      "speedup": 0.3568,
+      "tl_us": 21.085,
+      "torch_us": 7.523,
       "comparable": true
     },
     {
@@ -6487,9 +6487,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7895,
-      "tl_us": 1.946,
-      "torch_us": 3.482,
+      "speedup": 1.8611,
+      "tl_us": 1.843,
+      "torch_us": 3.43,
       "comparable": true
     },
     {
@@ -6512,9 +6512,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.5991,
+      "speedup": 0.5939,
       "tl_us": 8.448,
-      "torch_us": 5.069,
+      "torch_us": 5.018,
       "comparable": true
     },
     {
@@ -6534,9 +6534,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.3346,
+      "speedup": 0.3339,
       "tl_us": 15.565,
-      "torch_us": 5.208,
+      "torch_us": 5.214,
       "comparable": true
     },
     {
@@ -6557,8 +6557,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7998,
-      "tl_us": 1.934,
+      "speedup": 1.7692,
+      "tl_us": 1.997,
       "torch_us": 3.482,
       "comparable": true
     },
@@ -6578,9 +6578,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4793,
-      "tl_us": 2.355,
-      "torch_us": 3.482,
+      "speedup": 1.4605,
+      "tl_us": 2.408,
+      "torch_us": 3.52,
       "comparable": true
     },
     {
@@ -6603,9 +6603,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5551,
-      "tl_us": 5.722,
-      "torch_us": 8.898,
+      "speedup": 1.5324,
+      "tl_us": 5.68,
+      "torch_us": 8.704,
       "comparable": true
     },
     {
@@ -6625,8 +6625,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.8687,
-      "tl_us": 10.138,
+      "speedup": 0.86,
+      "tl_us": 10.283,
       "torch_us": 8.806,
       "comparable": true
     },
@@ -6646,9 +6646,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.9149,
+      "speedup": 1.9167,
       "tl_us": 2.458,
-      "torch_us": 4.65,
+      "torch_us": 4.659,
       "comparable": true
     },
     {
@@ -6671,9 +6671,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6025,
-      "tl_us": 10.086,
-      "torch_us": 6.093,
+      "speedup": 0.599,
+      "tl_us": 10.138,
+      "torch_us": 6.042,
       "comparable": true
     },
     {
@@ -6693,9 +6693,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.2961,
-      "tl_us": 21.094,
-      "torch_us": 6.246,
+      "speedup": 0.2978,
+      "tl_us": 21.146,
+      "torch_us": 6.296,
       "comparable": true
     },
     {
@@ -6714,9 +6714,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.8696,
+      "speedup": 0.9055,
       "tl_us": 2.304,
-      "torch_us": 2.048,
+      "torch_us": 2.04,
       "comparable": true
     },
     {
@@ -6739,8 +6739,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6297,
-      "tl_us": 5.773,
+      "speedup": 0.6339,
+      "tl_us": 5.734,
       "torch_us": 3.635,
       "comparable": true
     },
@@ -6761,9 +6761,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6376,
-      "tl_us": 10.035,
-      "torch_us": 6.398,
+      "speedup": 0.6345,
+      "tl_us": 10.086,
+      "torch_us": 6.4,
       "comparable": true
     },
     {
@@ -6783,9 +6783,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9754,
-      "tl_us": 1.89,
-      "torch_us": 1.853,
+      "speedup": 0.9931,
+      "tl_us": 1.848,
+      "torch_us": 1.851,
       "comparable": true
     },
     {
@@ -6805,9 +6805,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9697,
-      "tl_us": 1.901,
-      "torch_us": 1.843,
+      "speedup": 1.026,
+      "tl_us": 1.85,
+      "torch_us": 1.893,
       "comparable": true
     },
     {
@@ -6839,9 +6839,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9771,
-      "tl_us": 1.886,
-      "torch_us": 1.899,
+      "speedup": 0.9287,
+      "tl_us": 1.997,
+      "torch_us": 1.891,
       "comparable": true
     },
     {
@@ -6873,9 +6873,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.973,
-      "tl_us": 1.944,
-      "torch_us": 1.843,
+      "speedup": 1.0253,
+      "tl_us": 1.898,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -6895,9 +6895,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9233,
-      "tl_us": 2.107,
-      "torch_us": 1.946,
+      "speedup": 1.0501,
+      "tl_us": 1.886,
+      "torch_us": 1.994,
       "comparable": true
     },
     {
@@ -6940,8 +6940,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0674,
-      "tl_us": 9.87,
+      "speedup": 1.067,
+      "tl_us": 9.882,
       "torch_us": 10.547,
       "comparable": true
     },
@@ -6974,9 +6974,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.894,
-      "torch_us": 1.894,
+      "speedup": 0.9785,
+      "tl_us": 1.938,
+      "torch_us": 1.896,
       "comparable": true
     },
     {
@@ -7008,9 +7008,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9688,
-      "tl_us": 1.894,
-      "torch_us": 1.843,
+      "speedup": 0.9784,
+      "tl_us": 1.938,
+      "torch_us": 1.89,
       "comparable": true
     },
     {
@@ -7053,9 +7053,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5946,
-      "tl_us": 1.894,
-      "torch_us": 3.021,
+      "speedup": 1.5769,
+      "tl_us": 1.883,
+      "torch_us": 2.97,
       "comparable": true
     },
     {
@@ -7098,9 +7098,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7356,
-      "tl_us": 1.894,
-      "torch_us": 3.288,
+      "speedup": 1.7687,
+      "tl_us": 1.898,
+      "torch_us": 3.328,
       "comparable": true
     },
     {
@@ -7143,8 +7143,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1089,
-      "tl_us": 1.939,
+      "speedup": 1.1053,
+      "tl_us": 1.946,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -7188,9 +7188,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1667,
-      "tl_us": 1.88,
-      "torch_us": 2.15,
+      "speedup": 1.1288,
+      "tl_us": 1.95,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -7278,7 +7278,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1351,
+      "speedup": 1.1671,
       "tl_us": 1.894,
       "torch_us": 2.202,
       "comparable": true
@@ -7312,9 +7312,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9974,
-      "tl_us": 1.851,
-      "torch_us": 1.843,
+      "speedup": 0.9818,
+      "tl_us": 1.93,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -7346,9 +7346,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0263,
-      "tl_us": 1.946,
-      "torch_us": 1.997,
+      "speedup": 0.973,
+      "tl_us": 1.894,
+      "torch_us": 1.843,
       "comparable": true
     },
     {
@@ -7377,9 +7377,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 3.021,
-      "torch_us": 3.021,
+      "speedup": 1.0313,
+      "tl_us": 3.014,
+      "torch_us": 3.072,
       "comparable": true
     },
     {
@@ -7412,7 +7412,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2185,
+      "speedup": 1.2432,
       "tl_us": 1.894,
       "torch_us": 2.355,
       "comparable": true
@@ -7430,9 +7430,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0078,
-      "tl_us": 1.843,
-      "torch_us": 1.858,
+      "speedup": 1.0,
+      "tl_us": 1.894,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -7452,9 +7452,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0052,
-      "tl_us": 1.834,
-      "torch_us": 1.843,
+      "speedup": 1.0,
+      "tl_us": 1.843,
+      "torch_us": 1.888,
       "comparable": true
     },
     {
@@ -7482,8 +7482,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1389,
-      "tl_us": 1.843,
+      "speedup": 1.1081,
+      "tl_us": 1.894,
       "torch_us": 2.099,
       "comparable": true
     },
@@ -7573,9 +7573,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.139,
-      "tl_us": 1.888,
-      "torch_us": 2.202,
+      "speedup": 1.1667,
+      "tl_us": 1.843,
+      "torch_us": 2.162,
       "comparable": true
     },
     {
@@ -7618,9 +7618,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3865,
-      "tl_us": 1.846,
-      "torch_us": 2.56,
+      "speedup": 1.4115,
+      "tl_us": 1.843,
+      "torch_us": 2.602,
       "comparable": true
     },
     {
@@ -7654,8 +7654,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0278,
-      "tl_us": 1.843,
+      "speedup": 1.0242,
+      "tl_us": 1.85,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -7690,9 +7690,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.843,
-      "torch_us": 1.894,
+      "speedup": 0.9895,
+      "tl_us": 2.754,
+      "torch_us": 2.714,
       "comparable": true
     },
     {
@@ -7737,9 +7737,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1351,
-      "tl_us": 1.894,
-      "torch_us": 2.15,
+      "speedup": 1.0,
+      "tl_us": 2.714,
+      "torch_us": 2.714,
       "comparable": true
     },
     {
@@ -7757,9 +7757,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.8158,
-      "tl_us": 1.946,
-      "torch_us": 7.424,
+      "speedup": 2.7778,
+      "tl_us": 2.765,
+      "torch_us": 7.68,
       "comparable": true
     },
     {
@@ -7777,9 +7777,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.3333,
-      "tl_us": 1.843,
-      "torch_us": 6.195,
+      "speedup": 2.8407,
+      "tl_us": 2.765,
+      "torch_us": 7.773,
       "comparable": true
     },
     {
@@ -7796,9 +7796,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0534,
-      "tl_us": 1.886,
-      "torch_us": 1.946,
+      "speedup": 1.0,
+      "tl_us": 2.722,
+      "torch_us": 2.722,
       "comparable": true
     },
     {
@@ -7815,9 +7815,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0052,
-      "tl_us": 2.139,
-      "torch_us": 2.152,
+      "speedup": 0.9994,
+      "tl_us": 2.765,
+      "torch_us": 2.816,
       "comparable": true
     },
     {
@@ -7860,9 +7860,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1586,
-      "tl_us": 1.856,
-      "torch_us": 2.189,
+      "speedup": 0.9702,
+      "tl_us": 2.56,
+      "torch_us": 2.194,
       "comparable": true
     },
     {
@@ -7905,9 +7905,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3795,
+      "speedup": 1.3998,
       "tl_us": 1.893,
-      "torch_us": 2.611,
+      "torch_us": 2.65,
       "comparable": true
     },
     {
@@ -7951,8 +7951,8 @@
       "status": "ok",
       "method": "cuda_graph",
       "speedup": 1.1667,
-      "tl_us": 1.859,
-      "torch_us": 2.15,
+      "tl_us": 1.846,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -7995,9 +7995,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3901,
-      "tl_us": 1.843,
-      "torch_us": 2.602,
+      "speedup": 1.4007,
+      "tl_us": 1.894,
+      "torch_us": 2.611,
       "comparable": true
     },
     {
@@ -8022,9 +8022,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2568,
+      "speedup": 1.243,
       "tl_us": 2.355,
-      "torch_us": 2.955,
+      "torch_us": 2.918,
       "comparable": true
     },
     {
@@ -8059,9 +8059,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6236,
-      "tl_us": 8.189,
-      "torch_us": 5.109,
+      "speedup": 1.1969,
+      "tl_us": 4.301,
+      "torch_us": 5.12,
       "comparable": true
     },
     {
@@ -8088,9 +8088,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
+      "speedup": 0.9677,
       "tl_us": 3.123,
-      "torch_us": 3.123,
+      "torch_us": 3.072,
       "comparable": true
     },
     {
@@ -8128,9 +8128,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.2229,
-      "tl_us": 24.115,
-      "torch_us": 5.376,
+      "speedup": 1.2159,
+      "tl_us": 4.506,
+      "torch_us": 5.427,
       "comparable": true
     },
     {
@@ -8145,9 +8145,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6496,
+      "speedup": 1.6642,
       "tl_us": 7.014,
-      "torch_us": 11.571,
+      "torch_us": 11.674,
       "comparable": true
     },
     {
@@ -8190,9 +8190,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2017,
-      "tl_us": 1.832,
-      "torch_us": 2.202,
+      "speedup": 1.2276,
+      "tl_us": 1.835,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -8235,9 +8235,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4562,
-      "tl_us": 1.792,
-      "torch_us": 2.61,
+      "speedup": 1.4382,
+      "tl_us": 1.84,
+      "torch_us": 2.654,
       "comparable": true
     },
     {
@@ -8271,8 +8271,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9737,
-      "tl_us": 1.946,
+      "speedup": 1.0,
+      "tl_us": 1.894,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -8305,8 +8305,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9497,
-      "tl_us": 1.946,
+      "speedup": 1.0,
+      "tl_us": 1.843,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -8339,9 +8339,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9916,
+      "speedup": 1.0,
       "tl_us": 1.894,
-      "torch_us": 1.878,
+      "torch_us": 1.896,
       "comparable": true
     },
     {
@@ -8384,9 +8384,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1033,
-      "tl_us": 1.843,
-      "torch_us": 1.992,
+      "speedup": 1.0603,
+      "tl_us": 1.883,
+      "torch_us": 1.997,
       "comparable": true
     },
     {
@@ -8418,9 +8418,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9772,
+      "speedup": 0.9974,
       "tl_us": 1.894,
-      "torch_us": 1.851,
+      "torch_us": 1.891,
       "comparable": true
     },
     {
@@ -8452,9 +8452,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9809,
-      "tl_us": 1.982,
-      "torch_us": 1.946,
+      "speedup": 0.9737,
+      "tl_us": 1.946,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -8497,9 +8497,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1026,
-      "tl_us": 1.997,
-      "torch_us": 2.202,
+      "speedup": 1.0732,
+      "tl_us": 2.099,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -8534,9 +8534,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9984,
-      "tl_us": 2.918,
-      "torch_us": 2.914,
+      "speedup": 0.9965,
+      "tl_us": 1.85,
+      "torch_us": 2.09,
       "comparable": true
     },
     {
@@ -8571,9 +8571,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.973,
-      "tl_us": 1.894,
-      "torch_us": 1.843,
+      "speedup": 1.0216,
+      "tl_us": 1.854,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -8619,8 +8619,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9737,
-      "tl_us": 1.946,
+      "speedup": 1.0217,
+      "tl_us": 1.853,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -8664,9 +8664,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1436,
-      "tl_us": 1.894,
-      "torch_us": 2.192,
+      "speedup": 1.1639,
+      "tl_us": 1.888,
+      "torch_us": 2.16,
       "comparable": true
     },
     {
@@ -8709,9 +8709,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1667,
-      "tl_us": 1.843,
-      "torch_us": 2.155,
+      "speedup": 1.1631,
+      "tl_us": 1.893,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -8742,9 +8742,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 4.0476,
-      "tl_us": 3.221,
-      "torch_us": 12.954,
+      "speedup": 4.0707,
+      "tl_us": 3.174,
+      "torch_us": 12.902,
       "comparable": true
     },
     {
@@ -8781,9 +8781,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.8551,
-      "tl_us": 1.987,
-      "torch_us": 3.635,
+      "speedup": 1.9459,
+      "tl_us": 1.894,
+      "torch_us": 3.686,
       "comparable": true
     },
     {
@@ -8814,9 +8814,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3034,
-      "tl_us": 3.021,
-      "torch_us": 3.933,
+      "speedup": 1.2686,
+      "tl_us": 3.067,
+      "torch_us": 3.928,
       "comparable": true
     },
     {
@@ -8849,9 +8849,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5946,
-      "tl_us": 1.894,
-      "torch_us": 3.021,
+      "speedup": 1.6649,
+      "tl_us": 1.843,
+      "torch_us": 3.069,
       "comparable": true
     },
     {
@@ -8894,9 +8894,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2081,
-      "tl_us": 1.853,
-      "torch_us": 2.238,
+      "speedup": 1.2468,
+      "tl_us": 1.851,
+      "torch_us": 2.304,
       "comparable": true
     },
     {
@@ -8939,9 +8939,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1711,
-      "tl_us": 1.88,
-      "torch_us": 2.237,
+      "speedup": 1.2145,
+      "tl_us": 1.85,
+      "torch_us": 2.288,
       "comparable": true
     },
     {
@@ -9097,9 +9097,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.9231,
-      "tl_us": 1.997,
-      "torch_us": 3.84,
+      "speedup": 2.0,
+      "tl_us": 1.946,
+      "torch_us": 3.891,
       "comparable": true
     },
     {
@@ -9157,9 +9157,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3842,
-      "tl_us": 1.89,
-      "torch_us": 2.627,
+      "speedup": 1.39,
+      "tl_us": 1.891,
+      "torch_us": 2.662,
       "comparable": true
     },
     {
@@ -9180,9 +9180,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.1099,
-      "tl_us": 1.893,
-      "torch_us": 3.984,
+      "speedup": 2.0789,
+      "tl_us": 1.946,
+      "torch_us": 4.045,
       "comparable": true
     },
     {
@@ -9204,9 +9204,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5881,
-      "tl_us": 1.934,
-      "torch_us": 3.061,
+      "speedup": 1.6182,
+      "tl_us": 1.894,
+      "torch_us": 3.072,
       "comparable": true
     },
     {
@@ -9226,8 +9226,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.8333,
-      "tl_us": 1.843,
+      "speedup": 1.734,
+      "tl_us": 1.949,
       "torch_us": 3.379,
       "comparable": true
     },
@@ -9248,9 +9248,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1056,
-      "tl_us": 1.894,
-      "torch_us": 2.099,
+      "speedup": 1.1108,
+      "tl_us": 1.891,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -9271,9 +9271,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.3274,
-      "tl_us": 66.567,
-      "torch_us": 22.037,
+      "speedup": 1.748,
+      "tl_us": 12.676,
+      "torch_us": 22.294,
       "comparable": true
     },
     {
@@ -9294,9 +9294,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.1193,
-      "tl_us": 80.58,
-      "torch_us": 10.705,
+      "speedup": 1.0023,
+      "tl_us": 9.557,
+      "torch_us": 9.594,
       "comparable": true
     },
     {
@@ -9335,9 +9335,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7813,
+      "speedup": 1.7798,
       "tl_us": 2.15,
-      "torch_us": 3.83,
+      "torch_us": 3.827,
       "comparable": true
     },
     {
@@ -9376,9 +9376,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2195,
-      "tl_us": 2.099,
-      "torch_us": 2.56,
+      "speedup": 1.2453,
+      "tl_us": 2.048,
+      "torch_us": 2.555,
       "comparable": true
     },
     {
@@ -9400,9 +9400,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.4054,
-      "tl_us": 1.894,
-      "torch_us": 4.547,
+      "speedup": 2.1463,
+      "tl_us": 2.099,
+      "torch_us": 4.506,
       "comparable": true
     },
     {
@@ -9425,9 +9425,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 6.734,
-      "tl_us": 1.901,
-      "torch_us": 12.8,
+      "speedup": 6.6639,
+      "tl_us": 1.904,
+      "torch_us": 12.691,
       "comparable": true
     },
     {
@@ -9448,9 +9448,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4928,
-      "tl_us": 1.946,
-      "torch_us": 2.856,
+      "speedup": 1.4785,
+      "tl_us": 1.939,
+      "torch_us": 2.867,
       "comparable": true
     },
     {
@@ -9575,8 +9575,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.6585,
-      "tl_us": 2.099,
+      "speedup": 3.0278,
+      "tl_us": 1.843,
       "torch_us": 5.581,
       "comparable": true
     },
@@ -9623,9 +9623,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.5405,
-      "tl_us": 1.894,
-      "torch_us": 6.707,
+      "speedup": 3.5986,
+      "tl_us": 1.85,
+      "torch_us": 6.706,
       "comparable": true
     },
     {
@@ -9657,8 +9657,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6892,
-      "tl_us": 1.843,
+      "speedup": 1.6857,
+      "tl_us": 1.853,
       "torch_us": 3.123,
       "comparable": true
     },
@@ -9691,8 +9691,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0076,
-      "tl_us": 1.886,
+      "speedup": 1.0279,
+      "tl_us": 1.843,
       "torch_us": 1.946,
       "comparable": true
     },
@@ -9725,9 +9725,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0295,
-      "tl_us": 1.853,
-      "torch_us": 1.936,
+      "speedup": 1.0252,
+      "tl_us": 1.894,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -9759,9 +9759,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0017,
-      "tl_us": 1.939,
-      "torch_us": 1.942,
+      "speedup": 0.973,
+      "tl_us": 1.894,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -9789,9 +9789,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.8884,
-      "tl_us": 98.484,
-      "torch_us": 87.498,
+      "speedup": 0.9169,
+      "tl_us": 95.549,
+      "torch_us": 86.447,
       "comparable": true
     },
     {
@@ -9848,9 +9848,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.3474,
-      "tl_us": 1.894,
-      "torch_us": 4.443,
+      "speedup": 2.3158,
+      "tl_us": 1.946,
+      "torch_us": 4.454,
       "comparable": true
     },
     {
@@ -9939,8 +9939,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1448,
-      "tl_us": 1.878,
+      "speedup": 1.1389,
+      "tl_us": 1.843,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -9984,9 +9984,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1667,
+      "speedup": 1.1641,
       "tl_us": 1.843,
-      "torch_us": 2.189,
+      "torch_us": 2.146,
       "comparable": true
     },
     {
@@ -10029,8 +10029,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1697,
-      "tl_us": 1.843,
+      "speedup": 1.1371,
+      "tl_us": 1.891,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -10074,9 +10074,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3421,
-      "tl_us": 1.946,
-      "torch_us": 2.613,
+      "speedup": 1.3854,
+      "tl_us": 1.885,
+      "torch_us": 2.611,
       "comparable": true
     },
     {
@@ -10110,9 +10110,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0253,
-      "tl_us": 1.898,
-      "torch_us": 1.997,
+      "speedup": 0.9747,
+      "tl_us": 1.894,
+      "torch_us": 1.846,
       "comparable": true
     },
     {
@@ -10146,9 +10146,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9487,
-      "tl_us": 1.997,
-      "torch_us": 1.858,
+      "speedup": 1.0251,
+      "tl_us": 1.894,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -10194,8 +10194,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9721,
-      "tl_us": 1.949,
+      "speedup": 0.9737,
+      "tl_us": 1.946,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -10241,9 +10241,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9572,
-      "tl_us": 2.507,
-      "torch_us": 2.4,
+      "speedup": 0.9967,
+      "tl_us": 1.946,
+      "torch_us": 1.939,
       "comparable": true
     },
     {
@@ -10288,9 +10288,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0017,
-      "tl_us": 1.891,
-      "torch_us": 1.946,
+      "speedup": 1.022,
+      "tl_us": 1.89,
+      "torch_us": 1.936,
       "comparable": true
     },
     {
@@ -10333,9 +10333,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.155,
-      "tl_us": 1.858,
-      "torch_us": 2.15,
+      "speedup": 1.1053,
+      "tl_us": 1.946,
+      "torch_us": 2.19,
       "comparable": true
     },
     {
@@ -10378,9 +10378,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4131,
-      "tl_us": 1.851,
-      "torch_us": 2.616,
+      "speedup": 1.4132,
+      "tl_us": 1.843,
+      "torch_us": 2.611,
       "comparable": true
     },
     {
@@ -10423,8 +10423,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1429,
-      "tl_us": 1.882,
+      "speedup": 1.1667,
+      "tl_us": 1.843,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -10468,9 +10468,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3903,
-      "tl_us": 1.882,
-      "torch_us": 2.616,
+      "speedup": 1.3792,
+      "tl_us": 1.894,
+      "torch_us": 2.613,
       "comparable": true
     },
     {
@@ -10559,9 +10559,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.973,
-      "tl_us": 1.894,
-      "torch_us": 1.848,
+      "speedup": 1.0,
+      "tl_us": 1.843,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -10576,9 +10576,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 6.3947,
-      "tl_us": 1.946,
-      "torch_us": 12.442,
+      "speedup": 6.2614,
+      "tl_us": 1.995,
+      "torch_us": 12.493,
       "comparable": true
     },
     {
@@ -10597,9 +10597,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0278,
-      "tl_us": 1.85,
-      "torch_us": 1.941,
+      "speedup": 1.0501,
+      "tl_us": 1.96,
+      "torch_us": 1.997,
       "comparable": true
     },
     {
@@ -10612,9 +10612,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 6.3022,
-      "tl_us": 57.679,
-      "torch_us": 370.473,
+      "speedup": 5.9348,
+      "tl_us": 61.896,
+      "torch_us": 378.186,
       "comparable": true
     },
     {
@@ -10627,9 +10627,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 4.3797,
-      "tl_us": 51.904,
-      "torch_us": 230.235,
+      "speedup": 4.3748,
+      "tl_us": 52.536,
+      "torch_us": 228.296,
       "comparable": true
     },
     {
@@ -10646,9 +10646,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 8.101,
-      "tl_us": 1.997,
-      "torch_us": 16.176,
+      "speedup": 7.619,
+      "tl_us": 2.15,
+      "torch_us": 16.333,
       "comparable": true
     },
     {
@@ -10662,9 +10662,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 11.2208,
-      "tl_us": 2.094,
-      "torch_us": 23.45,
+      "speedup": 9.06,
+      "tl_us": 2.56,
+      "torch_us": 23.194,
       "comparable": true
     },
     {
@@ -10679,9 +10679,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 1.3366,
-      "tl_us": 51.919,
-      "torch_us": 70.033,
+      "speedup": 1.3617,
+      "tl_us": 51.17,
+      "torch_us": 70.171,
       "comparable": true
     },
     {
@@ -10697,9 +10697,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 1.0457,
-      "tl_us": 47.664,
-      "torch_us": 50.722,
+      "speedup": 1.0631,
+      "tl_us": 46.907,
+      "torch_us": 50.783,
       "comparable": true
     },
     {
@@ -10713,9 +10713,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 1.0931,
-      "tl_us": 51.99,
-      "torch_us": 56.589,
+      "speedup": 1.0954,
+      "tl_us": 49.63,
+      "torch_us": 55.279,
       "comparable": true
     },
     {
@@ -10730,9 +10730,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 7.3077,
-      "tl_us": 1.997,
-      "torch_us": 14.634,
+      "speedup": 7.0999,
+      "tl_us": 2.034,
+      "torch_us": 14.438,
       "comparable": true
     },
     {
@@ -10748,9 +10748,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 4.668,
-      "tl_us": 2.347,
-      "torch_us": 10.957,
+      "speedup": 4.5519,
+      "tl_us": 2.406,
+      "torch_us": 10.906,
       "comparable": true
     },
     {
@@ -10764,9 +10764,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 6.2609,
-      "tl_us": 50.135,
-      "torch_us": 313.892,
+      "speedup": 5.4832,
+      "tl_us": 49.956,
+      "torch_us": 273.916,
       "comparable": true
     },
     {
@@ -10780,9 +10780,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 13.075,
+      "speedup": 13.0,
       "tl_us": 2.048,
-      "torch_us": 26.778,
+      "torch_us": 26.624,
       "comparable": true
     },
     {
@@ -10799,8 +10799,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.812,
-      "tl_us": 2.349,
+      "speedup": 2.8632,
+      "tl_us": 2.304,
       "torch_us": 6.605,
       "comparable": true
     },
@@ -10840,9 +10840,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3562,
-      "tl_us": 1.846,
-      "torch_us": 2.504,
+      "speedup": 1.2951,
+      "tl_us": 1.898,
+      "torch_us": 2.494,
       "comparable": true
     },
     {
@@ -10860,9 +10860,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2937,
-      "tl_us": 1.939,
-      "torch_us": 2.458,
+      "speedup": 1.3243,
+      "tl_us": 1.894,
+      "torch_us": 2.496,
       "comparable": true
     },
     {
@@ -10884,9 +10884,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 6.2183,
-      "tl_us": 2.198,
-      "torch_us": 13.67,
+      "speedup": 6.7,
+      "tl_us": 2.048,
+      "torch_us": 13.722,
       "comparable": true
     },
     {
@@ -10934,9 +10934,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9818,
-      "tl_us": 1.934,
-      "torch_us": 1.946,
+      "speedup": 0.9966,
+      "tl_us": 1.899,
+      "torch_us": 1.931,
       "comparable": true
     },
     {
@@ -10968,9 +10968,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0278,
-      "tl_us": 1.843,
-      "torch_us": 1.941,
+      "speedup": 0.9798,
+      "tl_us": 1.946,
+      "torch_us": 1.944,
       "comparable": true
     },
     {
@@ -11002,8 +11002,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9705,
-      "tl_us": 1.952,
+      "speedup": 1.0278,
+      "tl_us": 1.843,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -11036,9 +11036,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0541,
-      "tl_us": 1.894,
-      "torch_us": 1.992,
+      "speedup": 1.0358,
+      "tl_us": 1.878,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -11070,8 +11070,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.8981,
-      "tl_us": 2.166,
+      "speedup": 0.9512,
+      "tl_us": 2.099,
       "torch_us": 1.946,
       "comparable": true
     },
@@ -11104,9 +11104,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0857,
-      "tl_us": 1.792,
-      "torch_us": 1.946,
+      "speedup": 1.0246,
+      "tl_us": 1.949,
+      "torch_us": 1.944,
       "comparable": true
     },
     {
@@ -11138,9 +11138,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0217,
+      "speedup": 1.0538,
       "tl_us": 1.843,
-      "torch_us": 1.886,
+      "torch_us": 1.933,
       "comparable": true
     },
     {
@@ -11172,9 +11172,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0216,
-      "tl_us": 1.854,
-      "torch_us": 1.894,
+      "speedup": 1.0403,
+      "tl_us": 1.843,
+      "torch_us": 1.93,
       "comparable": true
     },
     {
@@ -11193,9 +11193,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.8947,
-      "tl_us": 1.946,
-      "torch_us": 7.526,
+      "speedup": 3.9189,
+      "tl_us": 1.894,
+      "torch_us": 7.424,
       "comparable": true
     },
     {
@@ -11214,9 +11214,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.2105,
-      "tl_us": 1.946,
-      "torch_us": 6.198,
+      "speedup": 3.2644,
+      "tl_us": 1.894,
+      "torch_us": 6.195,
       "comparable": true
     },
     {
@@ -11246,9 +11246,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1111,
-      "tl_us": 1.894,
-      "torch_us": 2.048,
+      "speedup": 1.0526,
+      "tl_us": 1.946,
+      "torch_us": 2.099,
       "comparable": true
     },
     {
@@ -11263,9 +11263,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0773,
-      "tl_us": 1.934,
-      "torch_us": 2.083,
+      "speedup": 1.1111,
+      "tl_us": 1.843,
+      "torch_us": 2.048,
       "comparable": true
     },
     {
@@ -11308,9 +11308,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2517,
-      "tl_us": 1.882,
-      "torch_us": 2.355,
+      "speedup": 1.2632,
+      "tl_us": 1.946,
+      "torch_us": 2.398,
       "comparable": true
     },
     {
@@ -11353,9 +11353,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1921,
-      "tl_us": 1.933,
-      "torch_us": 2.304,
+      "speedup": 1.2424,
+      "tl_us": 1.894,
+      "torch_us": 2.354,
       "comparable": true
     },
     {
@@ -11396,9 +11396,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.432,
-      "tl_us": 1.859,
-      "torch_us": 2.653,
+      "speedup": 1.3995,
+      "tl_us": 1.894,
+      "torch_us": 2.662,
       "comparable": true
     },
     {
@@ -11441,8 +11441,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1117,
-      "tl_us": 1.934,
+      "speedup": 1.1824,
+      "tl_us": 1.894,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -11486,7 +11486,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1351,
+      "speedup": 1.1588,
       "tl_us": 1.894,
       "torch_us": 2.15,
       "comparable": true
@@ -11520,9 +11520,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0296,
+      "speedup": 1.0234,
       "tl_us": 1.843,
-      "torch_us": 1.894,
+      "torch_us": 1.886,
       "comparable": true
     },
     {
@@ -11554,9 +11554,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.843,
-      "torch_us": 1.843,
+      "speedup": 0.9474,
+      "tl_us": 1.946,
+      "torch_us": 1.891,
       "comparable": true
     },
     {
@@ -11599,9 +11599,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1318,
+      "speedup": 1.1343,
       "tl_us": 1.894,
-      "torch_us": 2.15,
+      "torch_us": 2.149,
       "comparable": true
     },
     {
@@ -11644,9 +11644,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1351,
-      "tl_us": 1.894,
-      "torch_us": 2.15,
+      "speedup": 1.1576,
+      "tl_us": 1.848,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -11689,8 +11689,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1399,
-      "tl_us": 1.886,
+      "speedup": 1.1667,
+      "tl_us": 1.843,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -11734,9 +11734,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1866,
-      "tl_us": 1.843,
-      "torch_us": 2.187,
+      "speedup": 1.1858,
+      "tl_us": 1.846,
+      "torch_us": 2.186,
       "comparable": true
     },
     {
@@ -11768,8 +11768,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1538,
-      "tl_us": 1.997,
+      "speedup": 1.1321,
+      "tl_us": 2.035,
       "torch_us": 2.304,
       "comparable": true
     },
@@ -11802,9 +11802,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2364,
-      "tl_us": 2.362,
-      "torch_us": 2.918,
+      "speedup": 1.2674,
+      "tl_us": 2.365,
+      "torch_us": 2.92,
       "comparable": true
     },
     {
@@ -11847,9 +11847,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1875,
-      "tl_us": 1.894,
-      "torch_us": 2.189,
+      "speedup": 1.1389,
+      "tl_us": 1.846,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -11909,9 +11909,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 7.132,
-      "tl_us": 1.902,
-      "torch_us": 13.568,
+      "speedup": 7.3889,
+      "tl_us": 1.843,
+      "torch_us": 13.619,
       "comparable": true
     },
     {
@@ -11926,9 +11926,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5597,
+      "speedup": 1.5672,
       "tl_us": 6.861,
-      "torch_us": 10.701,
+      "torch_us": 10.752,
       "comparable": true
     },
     {
@@ -11971,9 +11971,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0744,
-      "tl_us": 2.085,
-      "torch_us": 2.216,
+      "speedup": 1.1944,
+      "tl_us": 1.843,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -12016,9 +12016,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3901,
-      "tl_us": 1.878,
-      "torch_us": 2.56,
+      "speedup": 1.375,
+      "tl_us": 1.894,
+      "torch_us": 2.606,
       "comparable": true
     },
     {
@@ -12033,9 +12033,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 5.0513,
-      "tl_us": 2.088,
-      "torch_us": 10.394,
+      "speedup": 4.974,
+      "tl_us": 2.09,
+      "torch_us": 10.392,
       "comparable": true
     },
     {
@@ -12071,9 +12071,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.8284,
+      "speedup": 2.8305,
       "tl_us": 3.021,
-      "torch_us": 8.544,
+      "torch_us": 8.55,
       "comparable": true
     },
     {
@@ -12101,9 +12101,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5517,
-      "tl_us": 2.035,
-      "torch_us": 3.174,
+      "speedup": 1.5641,
+      "tl_us": 1.997,
+      "torch_us": 3.158,
       "comparable": true
     },
     {
@@ -12131,9 +12131,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9905,
-      "tl_us": 1.861,
-      "torch_us": 1.894,
+      "speedup": 1.0,
+      "tl_us": 1.946,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -12163,9 +12163,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.9663,
-      "tl_us": 2.091,
-      "torch_us": 8.294,
+      "speedup": 4.0703,
+      "tl_us": 2.048,
+      "torch_us": 8.336,
       "comparable": true
     },
     {
@@ -12197,7 +12197,7 @@
       "method": "cuda_graph",
       "speedup": 3.7105,
       "tl_us": 1.946,
-      "torch_us": 7.219,
+      "torch_us": 7.262,
       "comparable": true
     },
     {
@@ -12227,9 +12227,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.7065,
-      "tl_us": 67.329,
-      "torch_us": 43.85,
+      "speedup": 0.6227,
+      "tl_us": 65.984,
+      "torch_us": 41.711,
       "comparable": true
     },
     {
@@ -12256,9 +12256,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.2111,
-      "tl_us": 167.699,
-      "torch_us": 35.392,
+      "speedup": 0.1797,
+      "tl_us": 181.667,
+      "torch_us": 37.889,
       "comparable": true
     },
     {
@@ -12282,9 +12282,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3995,
+      "speedup": 1.4014,
       "tl_us": 1.894,
-      "torch_us": 2.651,
+      "torch_us": 2.653,
       "comparable": true
     },
     {
@@ -12332,9 +12332,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4595,
-      "tl_us": 1.894,
-      "torch_us": 2.714,
+      "speedup": 1.1458,
+      "tl_us": 2.458,
+      "torch_us": 2.758,
       "comparable": true
     },
     {
@@ -12373,9 +12373,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3039,
-      "tl_us": 1.894,
-      "torch_us": 2.459,
+      "speedup": 1.3062,
+      "tl_us": 1.85,
+      "torch_us": 2.458,
       "comparable": true
     },
     {
@@ -12414,9 +12414,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7233,
-      "tl_us": 2.139,
-      "torch_us": 3.686,
+      "speedup": 1.8718,
+      "tl_us": 1.997,
+      "torch_us": 3.738,
       "comparable": true
     },
     {
@@ -12461,8 +12461,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2745,
-      "tl_us": 2.611,
+      "speedup": 1.2441,
+      "tl_us": 2.662,
       "torch_us": 3.328,
       "comparable": true
     },
@@ -12508,9 +12508,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5,
-      "tl_us": 2.25,
-      "torch_us": 3.379,
+      "speedup": 1.1546,
+      "tl_us": 2.918,
+      "torch_us": 3.37,
       "comparable": true
     },
     {
@@ -12536,9 +12536,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6098,
-      "tl_us": 2.099,
-      "torch_us": 3.379,
+      "speedup": 1.6953,
+      "tl_us": 2.048,
+      "torch_us": 3.472,
       "comparable": true
     },
     {
@@ -12577,9 +12577,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6723,
+      "speedup": 1.6757,
       "tl_us": 1.894,
-      "torch_us": 3.168,
+      "torch_us": 3.174,
       "comparable": true
     },
     {
@@ -12622,9 +12622,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.25,
-      "tl_us": 1.843,
-      "torch_us": 2.35,
+      "speedup": 1.2478,
+      "tl_us": 1.883,
+      "torch_us": 2.355,
       "comparable": true
     },
     {
@@ -12662,8 +12662,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2119,
-      "tl_us": 1.986,
+      "speedup": 1.2703,
+      "tl_us": 1.894,
       "torch_us": 2.406,
       "comparable": true
     },
@@ -12700,9 +12700,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.433,
-      "tl_us": 3.533,
-      "torch_us": 12.125,
+      "speedup": 3.4885,
+      "tl_us": 3.478,
+      "torch_us": 12.134,
       "comparable": true
     },
     {
@@ -12767,9 +12767,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4595,
-      "tl_us": 1.894,
-      "torch_us": 2.765,
+      "speedup": 1.449,
+      "tl_us": 1.899,
+      "torch_us": 2.754,
       "comparable": true
     },
     {
@@ -12812,9 +12812,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.246,
-      "tl_us": 1.894,
-      "torch_us": 2.358,
+      "speedup": 1.2633,
+      "tl_us": 1.896,
+      "torch_us": 2.406,
       "comparable": true
     },
     {
@@ -12834,9 +12834,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7231,
+      "speedup": 1.7351,
       "tl_us": 3.328,
-      "torch_us": 5.734,
+      "torch_us": 5.786,
       "comparable": true
     },
     {
@@ -12860,9 +12860,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6715,
+      "speedup": 0.6836,
       "tl_us": 3.738,
-      "torch_us": 2.509,
+      "torch_us": 2.56,
       "comparable": true
     },
     {
@@ -12885,9 +12885,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 6.405,
-      "tl_us": 8.242,
-      "torch_us": 52.787,
+      "speedup": 6.5157,
+      "tl_us": 8.141,
+      "torch_us": 53.094,
       "comparable": true
     },
     {
@@ -12919,8 +12919,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1351,
-      "tl_us": 1.894,
+      "speedup": 1.1107,
+      "tl_us": 1.936,
       "torch_us": 2.15,
       "comparable": true
     },
@@ -12953,9 +12953,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1438,
-      "tl_us": 1.88,
-      "torch_us": 2.15,
+      "speedup": 1.1667,
+      "tl_us": 1.894,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -12998,9 +12998,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9785,
-      "tl_us": 2.451,
-      "torch_us": 2.406,
+      "speedup": 0.9796,
+      "tl_us": 2.458,
+      "torch_us": 2.458,
       "comparable": true
     },
     {
@@ -13062,9 +13062,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4167,
-      "tl_us": 1.856,
-      "torch_us": 2.661,
+      "speedup": 1.4687,
+      "tl_us": 1.843,
+      "torch_us": 2.707,
       "comparable": true
     },
     {
@@ -13141,9 +13141,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 4.3759,
+      "speedup": 4.3902,
       "tl_us": 2.099,
-      "torch_us": 9.181,
+      "torch_us": 9.216,
       "comparable": true
     },
     {
@@ -13173,7 +13173,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2759,
+      "speedup": 1.2716,
       "tl_us": 2.97,
       "torch_us": 3.789,
       "comparable": true
@@ -13207,8 +13207,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5128,
-      "tl_us": 1.997,
+      "speedup": 1.5986,
+      "tl_us": 1.89,
       "torch_us": 3.021,
       "comparable": true
     },
@@ -13252,9 +13252,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0941,
-      "tl_us": 1.936,
-      "torch_us": 2.099,
+      "speedup": 1.1566,
+      "tl_us": 1.85,
+      "torch_us": 2.139,
       "comparable": true
     },
     {
@@ -13297,9 +13297,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1389,
+      "speedup": 1.1667,
       "tl_us": 1.843,
-      "torch_us": 2.139,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -13334,9 +13334,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1042,
-      "tl_us": 4.301,
-      "torch_us": 4.749,
+      "speedup": 1.1093,
+      "tl_us": 4.246,
+      "torch_us": 4.762,
       "comparable": true
     },
     {
@@ -13365,8 +13365,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0515,
-      "tl_us": 5.006,
+      "speedup": 1.0504,
+      "tl_us": 5.018,
       "torch_us": 5.274,
       "comparable": true
     },
@@ -13404,9 +13404,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 19.2669,
+      "speedup": 19.2162,
       "tl_us": 1.894,
-      "torch_us": 36.499,
+      "torch_us": 36.557,
       "comparable": true
     },
     {
@@ -13449,9 +13449,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1028,
-      "tl_us": 1.946,
-      "torch_us": 2.141,
+      "speedup": 1.1652,
+      "tl_us": 1.843,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -13494,9 +13494,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0769,
-      "tl_us": 1.997,
-      "torch_us": 2.099,
+      "speedup": 1.1631,
+      "tl_us": 1.805,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -13512,9 +13512,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.263,
-      "tl_us": 1.934,
-      "torch_us": 2.394,
+      "speedup": 1.2517,
+      "tl_us": 1.882,
+      "torch_us": 2.355,
       "comparable": true
     },
     {
@@ -13603,8 +13603,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0034,
-      "tl_us": 1.894,
+      "speedup": 1.0233,
+      "tl_us": 1.851,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -13641,8 +13641,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9681,
-      "tl_us": 1.904,
+      "speedup": 0.9983,
+      "tl_us": 1.891,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -13679,9 +13679,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.3896,
-      "tl_us": 8.494,
-      "torch_us": 20.326,
+      "speedup": 2.3684,
+      "tl_us": 8.496,
+      "torch_us": 20.122,
       "comparable": true
     },
     {
@@ -13717,9 +13717,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2691,
-      "tl_us": 1.894,
-      "torch_us": 2.397,
+      "speedup": 1.2713,
+      "tl_us": 1.893,
+      "torch_us": 2.406,
       "comparable": true
     },
     {
@@ -13753,9 +13753,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9788,
-      "tl_us": 1.883,
-      "torch_us": 1.894,
+      "speedup": 1.0251,
+      "tl_us": 1.843,
+      "torch_us": 1.898,
       "comparable": true
     },
     {
@@ -13775,8 +13775,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7154,
-      "tl_us": 3.376,
+      "speedup": 1.7297,
+      "tl_us": 3.368,
       "torch_us": 5.786,
       "comparable": true
     },
@@ -13801,9 +13801,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6747,
+      "speedup": 0.6849,
       "tl_us": 3.738,
-      "torch_us": 2.522,
+      "torch_us": 2.573,
       "comparable": true
     },
     {
@@ -13822,8 +13822,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.238,
-      "tl_us": 1.896,
+      "speedup": 3.1342,
+      "tl_us": 1.946,
       "torch_us": 6.139,
       "comparable": true
     },
@@ -13843,8 +13843,8 @@
       "status": "ok",
       "method": "cuda_graph",
       "speedup": 1.0541,
-      "tl_us": 1.898,
-      "torch_us": 1.997,
+      "tl_us": 1.894,
+      "torch_us": 2.048,
       "comparable": true
     },
     {
@@ -13866,9 +13866,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7773,
+      "speedup": 1.7656,
       "tl_us": 3.277,
-      "torch_us": 5.824,
+      "torch_us": 5.786,
       "comparable": true
     },
     {
@@ -13895,9 +13895,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.1944,
-      "tl_us": 3.686,
-      "torch_us": 8.09,
+      "speedup": 2.2139,
+      "tl_us": 3.674,
+      "torch_us": 8.133,
       "comparable": true
     },
     {
@@ -13917,9 +13917,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5116,
-      "tl_us": 2.202,
-      "torch_us": 3.368,
+      "speedup": 1.5802,
+      "tl_us": 2.195,
+      "torch_us": 3.421,
       "comparable": true
     },
     {
@@ -13944,9 +13944,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3115,
+      "speedup": 1.2951,
       "tl_us": 3.123,
-      "torch_us": 4.096,
+      "torch_us": 4.032,
       "comparable": true
     },
     {
@@ -13989,9 +13989,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1404,
-      "tl_us": 1.901,
-      "torch_us": 2.165,
+      "speedup": 1.2049,
+      "tl_us": 1.827,
+      "torch_us": 2.198,
       "comparable": true
     },
     {
@@ -14034,8 +14034,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2821,
-      "tl_us": 1.997,
+      "speedup": 1.3514,
+      "tl_us": 1.894,
       "torch_us": 2.56,
       "comparable": true
     },
@@ -14068,9 +14068,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0017,
-      "tl_us": 1.894,
-      "torch_us": 1.946,
+      "speedup": 1.0278,
+      "tl_us": 1.843,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -14102,9 +14102,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9975,
-      "tl_us": 1.997,
-      "torch_us": 1.946,
+      "speedup": 0.957,
+      "tl_us": 1.936,
+      "torch_us": 1.853,
       "comparable": true
     },
     {
@@ -14136,9 +14136,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.978,
-      "tl_us": 1.986,
-      "torch_us": 1.941,
+      "speedup": 0.9925,
+      "tl_us": 1.899,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -14170,9 +14170,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0228,
-      "tl_us": 1.909,
-      "torch_us": 1.938,
+      "speedup": 0.9737,
+      "tl_us": 2.464,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -14195,9 +14195,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4996,
-      "tl_us": 1.946,
-      "torch_us": 0.973,
+      "speedup": 0.4952,
+      "tl_us": 1.851,
+      "torch_us": 0.917,
       "comparable": true
     },
     {
@@ -14228,9 +14228,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.5,
-      "tl_us": 1.946,
-      "torch_us": 0.973,
+      "speedup": 0.5076,
+      "tl_us": 1.843,
+      "torch_us": 0.962,
       "comparable": true
     },
     {
@@ -14250,9 +14250,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9737,
-      "tl_us": 1.946,
-      "torch_us": 1.894,
+      "speedup": 0.9799,
+      "tl_us": 1.835,
+      "torch_us": 1.843,
       "comparable": true
     },
     {
@@ -14272,9 +14272,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.973,
-      "tl_us": 1.997,
-      "torch_us": 1.891,
+      "speedup": 0.9656,
+      "tl_us": 1.909,
+      "torch_us": 1.843,
       "comparable": true
     },
     {
@@ -14294,9 +14294,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.946,
-      "torch_us": 1.934,
+      "speedup": 0.9974,
+      "tl_us": 1.85,
+      "torch_us": 1.843,
       "comparable": true
     },
     {
@@ -14339,9 +14339,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1656,
-      "tl_us": 1.933,
-      "torch_us": 2.253,
+      "speedup": 1.2222,
+      "tl_us": 1.843,
+      "torch_us": 2.304,
       "comparable": true
     },
     {
@@ -14384,7 +14384,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1932,
+      "speedup": 1.1883,
       "tl_us": 1.894,
       "torch_us": 2.253,
       "comparable": true
@@ -14409,8 +14409,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6667,
-      "tl_us": 3.84,
+      "speedup": 1.0417,
+      "tl_us": 2.458,
       "torch_us": 2.56,
       "comparable": true
     },
@@ -14468,9 +14468,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1923,
-      "tl_us": 5.325,
-      "torch_us": 6.342,
+      "speedup": 1.0511,
+      "tl_us": 5.997,
+      "torch_us": 6.349,
       "comparable": true
     },
     {
@@ -14494,8 +14494,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.637,
-      "tl_us": 1.997,
+      "speedup": 1.6101,
+      "tl_us": 2.035,
       "torch_us": 3.277,
       "comparable": true
     },
@@ -14519,9 +14519,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.6892,
-      "tl_us": 3.789,
-      "torch_us": 2.611,
+      "speedup": 1.0451,
+      "tl_us": 2.45,
+      "torch_us": 2.56,
       "comparable": true
     },
     {
@@ -14544,9 +14544,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.1159,
-      "tl_us": 219.326,
-      "torch_us": 25.549,
+      "speedup": 0.1113,
+      "tl_us": 225.764,
+      "torch_us": 24.544,
       "comparable": true
     },
     {
@@ -14569,9 +14569,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.1162,
-      "tl_us": 227.939,
-      "torch_us": 26.48,
+      "speedup": 0.1247,
+      "tl_us": 220.154,
+      "torch_us": 27.46,
       "comparable": true
     },
     {
@@ -14596,8 +14596,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.6798,
-      "tl_us": 3.158,
+      "speedup": 3.6613,
+      "tl_us": 3.174,
       "torch_us": 11.622,
       "comparable": true
     },
@@ -14637,9 +14637,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3108,
-      "tl_us": 1.952,
-      "torch_us": 2.469,
+      "speedup": 1.3006,
+      "tl_us": 1.89,
+      "torch_us": 2.458,
       "comparable": true
     },
     {
@@ -14663,9 +14663,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 4.027,
-      "tl_us": 1.904,
-      "torch_us": 7.629,
+      "speedup": 3.9529,
+      "tl_us": 1.902,
+      "torch_us": 7.573,
       "comparable": true
     },
     {
@@ -14684,9 +14684,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.2681,
-      "tl_us": 1.894,
-      "torch_us": 6.195,
+      "speedup": 3.2814,
+      "tl_us": 1.888,
+      "torch_us": 6.206,
       "comparable": true
     },
     {
@@ -14729,9 +14729,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1622,
-      "tl_us": 1.894,
-      "torch_us": 2.194,
+      "speedup": 1.1623,
+      "tl_us": 1.946,
+      "torch_us": 2.246,
       "comparable": true
     },
     {
@@ -14774,8 +14774,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3805,
-      "tl_us": 1.854,
+      "speedup": 1.2821,
+      "tl_us": 1.997,
       "torch_us": 2.56,
       "comparable": true
     },
@@ -14805,8 +14805,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0242,
-      "tl_us": 1.85,
+      "speedup": 0.9024,
+      "tl_us": 2.048,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -14827,9 +14827,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9974,
-      "tl_us": 1.882,
-      "torch_us": 1.843,
+      "speedup": 0.9983,
+      "tl_us": 1.843,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -14848,8 +14848,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.7779,
-      "tl_us": 1.894,
+      "speedup": 3.2653,
+      "tl_us": 2.195,
       "torch_us": 7.168,
       "comparable": true
     },
@@ -14877,9 +14877,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.0,
-      "tl_us": 1.894,
-      "torch_us": 5.728,
+      "speedup": 2.5838,
+      "tl_us": 2.214,
+      "torch_us": 5.722,
       "comparable": true
     },
     {
@@ -14923,8 +14923,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.6778,
-      "tl_us": 1.912,
+      "speedup": 2.1628,
+      "tl_us": 2.458,
       "torch_us": 5.171,
       "comparable": true
     },
@@ -14962,9 +14962,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5321,
-      "tl_us": 1.894,
-      "torch_us": 2.902,
+      "speedup": 1.4193,
+      "tl_us": 2.091,
+      "torch_us": 2.968,
       "comparable": true
     },
     {
@@ -15023,9 +15023,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.894,
-      "torch_us": 1.946,
+      "speedup": 0.9759,
+      "tl_us": 2.253,
+      "torch_us": 2.198,
       "comparable": true
     },
     {
@@ -15055,9 +15055,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9487,
-      "tl_us": 1.997,
-      "torch_us": 1.894,
+      "speedup": 0.9136,
+      "tl_us": 2.298,
+      "torch_us": 2.099,
       "comparable": true
     },
     {
@@ -15074,8 +15074,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.894,
+      "speedup": 1.0269,
+      "tl_us": 1.845,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -15098,9 +15098,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3459,
-      "tl_us": 5.923,
-      "torch_us": 7.925,
+      "speedup": 1.3565,
+      "tl_us": 5.888,
+      "torch_us": 7.987,
       "comparable": true
     },
     {
@@ -15173,9 +15173,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4957,
-      "tl_us": 1.861,
-      "torch_us": 0.917,
+      "speedup": 0.4783,
+      "tl_us": 1.843,
+      "torch_us": 0.882,
       "comparable": true
     },
     {
@@ -15218,9 +15218,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3148,
-      "tl_us": 1.901,
-      "torch_us": 2.499,
+      "speedup": 1.3399,
+      "tl_us": 1.894,
+      "torch_us": 2.501,
       "comparable": true
     },
     {
@@ -15259,9 +15259,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.8253,
-      "tl_us": 2.253,
-      "torch_us": 1.894,
+      "speedup": 0.8184,
+      "tl_us": 2.246,
+      "torch_us": 1.838,
       "comparable": true
     },
     {
@@ -15302,9 +15302,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0811,
-      "tl_us": 1.894,
-      "torch_us": 2.042,
+      "speedup": 1.0716,
+      "tl_us": 1.899,
+      "torch_us": 2.048,
       "comparable": true
     },
     {
@@ -15342,9 +15342,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.28,
-      "tl_us": 1.88,
-      "torch_us": 2.402,
+      "speedup": 1.2995,
+      "tl_us": 1.843,
+      "torch_us": 2.406,
       "comparable": true
     },
     {
@@ -15368,9 +15368,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.7321,
-      "tl_us": 240.807,
-      "torch_us": 183.432,
+      "speedup": 0.8116,
+      "tl_us": 253.185,
+      "torch_us": 194.842,
       "comparable": true
     },
     {
@@ -15394,9 +15394,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.744,
-      "tl_us": 242.595,
-      "torch_us": 180.487,
+      "speedup": 0.7697,
+      "tl_us": 242.984,
+      "torch_us": 187.035,
       "comparable": true
     },
     {
@@ -15428,9 +15428,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.973,
-      "tl_us": 1.894,
-      "torch_us": 1.888,
+      "speedup": 1.0503,
+      "tl_us": 1.843,
+      "torch_us": 1.936,
       "comparable": true
     },
     {
@@ -15462,9 +15462,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9235,
-      "tl_us": 1.946,
-      "torch_us": 1.792,
+      "speedup": 1.0176,
+      "tl_us": 1.904,
+      "torch_us": 1.938,
       "comparable": true
     },
     {
@@ -15483,9 +15483,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.25,
-      "tl_us": 1.843,
-      "torch_us": 6.042,
+      "speedup": 3.2103,
+      "tl_us": 1.894,
+      "torch_us": 6.077,
       "comparable": true
     },
     {
@@ -15504,9 +15504,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.3251,
-      "tl_us": 1.806,
-      "torch_us": 6.006,
+      "speedup": 3.1883,
+      "tl_us": 1.894,
+      "torch_us": 6.04,
       "comparable": true
     },
     {
@@ -15524,9 +15524,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.2384,
-      "tl_us": 1.893,
-      "torch_us": 6.093,
+      "speedup": 3.1817,
+      "tl_us": 1.946,
+      "torch_us": 6.144,
       "comparable": true
     },
     {
@@ -15544,9 +15544,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.3362,
-      "tl_us": 1.85,
-      "torch_us": 6.181,
+      "speedup": 3.2953,
+      "tl_us": 1.88,
+      "torch_us": 6.195,
       "comparable": true
     },
     {
@@ -15565,9 +15565,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.2675,
-      "tl_us": 1.896,
-      "torch_us": 6.232,
+      "speedup": 3.3524,
+      "tl_us": 2.048,
+      "torch_us": 6.235,
       "comparable": true
     },
     {
@@ -15586,8 +15586,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.2005,
-      "tl_us": 1.931,
+      "speedup": 3.2,
+      "tl_us": 1.936,
       "torch_us": 6.195,
       "comparable": true
     },
@@ -15603,9 +15603,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.1152,
-      "tl_us": 5.376,
-      "torch_us": 16.742,
+      "speedup": 3.0849,
+      "tl_us": 5.427,
+      "torch_us": 16.794,
       "comparable": true
     },
     {
@@ -15657,9 +15657,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1111,
-      "tl_us": 1.853,
-      "torch_us": 2.09,
+      "speedup": 1.0526,
+      "tl_us": 1.946,
+      "torch_us": 2.048,
       "comparable": true
     },
     {
@@ -15691,8 +15691,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.113,
-      "tl_us": 1.843,
+      "speedup": 1.0793,
+      "tl_us": 1.898,
       "torch_us": 2.048,
       "comparable": true
     },
@@ -15712,9 +15712,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9404,
+      "speedup": 0.9941,
       "tl_us": 1.906,
-      "torch_us": 1.792,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -15733,9 +15733,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5542,
-      "tl_us": 1.845,
-      "torch_us": 2.904,
+      "speedup": 1.5135,
+      "tl_us": 1.894,
+      "torch_us": 2.867,
       "comparable": true
     },
     {
@@ -15757,8 +15757,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9024,
-      "tl_us": 2.099,
+      "speedup": 0.8876,
+      "tl_us": 2.146,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -15781,9 +15781,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.3105,
-      "tl_us": 9.728,
-      "torch_us": 3.021,
+      "speedup": 1.3182,
+      "tl_us": 2.253,
+      "torch_us": 3.019,
       "comparable": true
     },
     {
@@ -15808,9 +15808,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1228,
-      "tl_us": 2.099,
-      "torch_us": 2.355,
+      "speedup": 1.1262,
+      "tl_us": 2.091,
+      "torch_us": 2.406,
       "comparable": true
     },
     {
@@ -15835,9 +15835,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.077,
-      "tl_us": 44.544,
-      "torch_us": 3.43,
+      "speedup": 0.9429,
+      "tl_us": 3.584,
+      "torch_us": 3.379,
       "comparable": true
     },
     {
@@ -15869,9 +15869,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0227,
-      "tl_us": 1.853,
-      "torch_us": 1.893,
+      "speedup": 1.0278,
+      "tl_us": 1.886,
+      "torch_us": 1.909,
       "comparable": true
     },
     {
@@ -15903,9 +15903,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9474,
-      "tl_us": 1.946,
-      "torch_us": 1.885,
+      "speedup": 1.0025,
+      "tl_us": 1.89,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -15937,9 +15937,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0017,
-      "tl_us": 1.853,
-      "torch_us": 1.843,
+      "speedup": 1.0034,
+      "tl_us": 1.882,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -15982,9 +15982,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2649,
-      "tl_us": 1.902,
-      "torch_us": 2.406,
+      "speedup": 1.2953,
+      "tl_us": 1.891,
+      "torch_us": 2.45,
       "comparable": true
     },
     {
@@ -16027,9 +16027,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1631,
-      "tl_us": 1.893,
-      "torch_us": 2.202,
+      "speedup": 1.1892,
+      "tl_us": 1.894,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -16073,9 +16073,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.0477,
-      "tl_us": 1.946,
-      "torch_us": 5.928,
+      "speedup": 2.9231,
+      "tl_us": 1.997,
+      "torch_us": 5.88,
       "comparable": true
     },
     {
@@ -16111,9 +16111,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.1022,
-      "tl_us": 1.894,
-      "torch_us": 5.877,
+      "speedup": 3.0438,
+      "tl_us": 1.901,
+      "torch_us": 5.786,
       "comparable": true
     },
     {
@@ -16133,8 +16133,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0323,
-      "tl_us": 1.835,
+      "speedup": 1.0,
+      "tl_us": 1.894,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -16154,9 +16154,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.3021,
-      "tl_us": 139.919,
-      "torch_us": 42.347,
+      "speedup": 0.2983,
+      "tl_us": 141.737,
+      "torch_us": 42.068,
       "comparable": true
     },
     {
@@ -16175,9 +16175,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0059,
-      "tl_us": 1.883,
-      "torch_us": 1.894,
+      "speedup": 1.0,
+      "tl_us": 1.894,
+      "torch_us": 1.944,
       "comparable": true
     },
     {
@@ -16196,9 +16196,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5251,
-      "tl_us": 1.947,
-      "torch_us": 2.97,
+      "speedup": 1.6213,
+      "tl_us": 1.893,
+      "torch_us": 3.059,
       "comparable": true
     },
     {
@@ -16220,8 +16220,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0077,
-      "tl_us": 1.88,
+      "speedup": 1.0,
+      "tl_us": 1.894,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -16244,9 +16244,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2041,
-      "tl_us": 2.509,
-      "torch_us": 3.021,
+      "speedup": 1.3182,
+      "tl_us": 2.253,
+      "torch_us": 3.008,
       "comparable": true
     },
     {
@@ -16271,9 +16271,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1622,
-      "tl_us": 1.894,
-      "torch_us": 2.202,
+      "speedup": 1.1944,
+      "tl_us": 1.882,
+      "torch_us": 2.251,
       "comparable": true
     },
     {
@@ -16298,9 +16298,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.3028,
-      "tl_us": 11.16,
-      "torch_us": 3.379,
+      "speedup": 1.0323,
+      "tl_us": 3.314,
+      "torch_us": 3.43,
       "comparable": true
     },
     {
@@ -16340,8 +16340,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4975,
-      "tl_us": 1.942,
+      "speedup": 1.5405,
+      "tl_us": 1.894,
       "torch_us": 2.918,
       "comparable": true
     },
@@ -16368,9 +16368,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5135,
-      "tl_us": 1.894,
-      "torch_us": 2.901,
+      "speedup": 1.0748,
+      "tl_us": 2.715,
+      "torch_us": 2.918,
       "comparable": true
     },
     {
@@ -16411,7 +16411,7 @@
       "status": "ok",
       "method": "cuda_graph",
       "speedup": 1.8598,
-      "tl_us": 5.478,
+      "tl_us": 5.475,
       "torch_us": 10.189,
       "comparable": true
     },
@@ -16427,8 +16427,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.8127,
-      "tl_us": 5.621,
+      "speedup": 1.8258,
+      "tl_us": 5.574,
       "torch_us": 10.189,
       "comparable": true
     },
@@ -16452,9 +16452,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.8108,
+      "speedup": 1.8319,
       "tl_us": 1.894,
-      "torch_us": 3.43,
+      "torch_us": 3.47,
       "comparable": true
     },
     {
@@ -16475,9 +16475,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9924,
-      "tl_us": 1.894,
-      "torch_us": 1.93,
+      "speedup": 0.9487,
+      "tl_us": 1.997,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -16509,9 +16509,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.027,
-      "tl_us": 1.894,
-      "torch_us": 1.941,
+      "speedup": 0.9793,
+      "tl_us": 1.934,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -16543,9 +16543,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0218,
-      "tl_us": 1.979,
-      "torch_us": 1.997,
+      "speedup": 1.0,
+      "tl_us": 1.894,
+      "torch_us": 1.942,
       "comparable": true
     },
     {
@@ -16574,9 +16574,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.1665,
-      "tl_us": 1.96,
-      "torch_us": 6.195,
+      "speedup": 3.2432,
+      "tl_us": 1.894,
+      "torch_us": 6.182,
       "comparable": true
     },
     {
@@ -16605,7 +16605,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.9459,
+      "speedup": 3.8919,
       "tl_us": 1.894,
       "torch_us": 7.424,
       "comparable": true
@@ -16638,9 +16638,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0263,
+      "speedup": 1.0197,
       "tl_us": 1.946,
-      "torch_us": 2.056,
+      "torch_us": 1.984,
       "comparable": true
     },
     {
@@ -16669,9 +16669,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 4.4153,
-      "tl_us": 1.946,
-      "torch_us": 8.642,
+      "speedup": 4.5676,
+      "tl_us": 1.894,
+      "torch_us": 8.653,
       "comparable": true
     },
     {
@@ -16703,9 +16703,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9738,
-      "tl_us": 1.899,
-      "torch_us": 1.845,
+      "speedup": 0.9976,
+      "tl_us": 1.894,
+      "torch_us": 1.984,
       "comparable": true
     },
     {
@@ -16737,9 +16737,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0008,
-      "tl_us": 1.946,
-      "torch_us": 1.946,
+      "speedup": 1.0207,
+      "tl_us": 1.894,
+      "torch_us": 1.896,
       "comparable": true
     },
     {
@@ -16784,7 +16784,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1368,
+      "speedup": 1.1351,
       "tl_us": 1.894,
       "torch_us": 2.15,
       "comparable": true
@@ -16799,9 +16799,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9796,
-      "tl_us": 1.894,
-      "torch_us": 1.886,
+      "speedup": 0.9974,
+      "tl_us": 1.848,
+      "torch_us": 1.882,
       "comparable": true
     },
     {
@@ -16828,9 +16828,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.8056,
-      "tl_us": 1.843,
-      "torch_us": 3.328,
+      "speedup": 1.6211,
+      "tl_us": 2.048,
+      "torch_us": 3.277,
       "comparable": true
     },
     {
@@ -16860,8 +16860,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1073,
-      "tl_us": 1.85,
+      "speedup": 1.1062,
+      "tl_us": 1.898,
       "torch_us": 2.099,
       "comparable": true
     },
@@ -16892,9 +16892,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7838,
+      "speedup": 1.81,
       "tl_us": 1.894,
-      "torch_us": 3.379,
+      "torch_us": 3.429,
       "comparable": true
     },
     {
@@ -16924,9 +16924,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1349,
-      "tl_us": 1.85,
-      "torch_us": 2.106,
+      "speedup": 1.0838,
+      "tl_us": 1.904,
+      "torch_us": 2.094,
       "comparable": true
     },
     {
@@ -16958,9 +16958,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.0513,
-      "tl_us": 1.997,
-      "torch_us": 6.042,
+      "speedup": 2.9727,
+      "tl_us": 2.048,
+      "torch_us": 6.083,
       "comparable": true
     },
     {
@@ -17041,9 +17041,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.068,
-      "tl_us": 2.051,
-      "torch_us": 2.202,
+      "speedup": 1.1351,
+      "tl_us": 1.894,
+      "torch_us": 2.2,
       "comparable": true
     },
     {
@@ -17093,8 +17093,8 @@
       "status": "ok",
       "method": "wall",
       "speedup": 1.0547,
-      "tl_us": 55.267,
-      "torch_us": 55.372,
+      "tl_us": 54.233,
+      "torch_us": 54.988,
       "comparable": true
     },
     {
@@ -17129,9 +17129,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6111,
-      "tl_us": 1.843,
-      "torch_us": 2.97,
+      "speedup": 1.6193,
+      "tl_us": 1.858,
+      "torch_us": 3.008,
       "comparable": true
     },
     {
@@ -17151,9 +17151,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6389,
-      "tl_us": 1.843,
-      "torch_us": 3.072,
+      "speedup": 1.6609,
+      "tl_us": 1.896,
+      "torch_us": 3.123,
       "comparable": true
     },
     {
@@ -17185,9 +17185,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3789,
-      "tl_us": 1.896,
-      "torch_us": 2.614,
+      "speedup": 1.3476,
+      "tl_us": 1.938,
+      "torch_us": 2.611,
       "comparable": true
     },
     {
@@ -17221,7 +17221,7 @@
       "method": "cuda_graph",
       "speedup": 1.3514,
       "tl_us": 1.894,
-      "torch_us": 2.56,
+      "torch_us": 2.611,
       "comparable": true
     },
     {
@@ -17310,9 +17310,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1351,
-      "tl_us": 1.894,
-      "torch_us": 2.194,
+      "speedup": 1.1061,
+      "tl_us": 1.95,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -17344,9 +17344,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1053,
+      "speedup": 1.1282,
       "tl_us": 1.946,
-      "torch_us": 2.15,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -17389,9 +17389,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9804,
-      "tl_us": 1.885,
-      "torch_us": 1.843,
+      "speedup": 0.9679,
+      "tl_us": 1.946,
+      "torch_us": 1.883,
       "comparable": true
     },
     {
@@ -17423,9 +17423,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9763,
-      "tl_us": 1.89,
-      "torch_us": 1.843,
+      "speedup": 0.9935,
+      "tl_us": 1.941,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -17457,8 +17457,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.843,
+      "speedup": 0.9966,
+      "tl_us": 1.851,
       "torch_us": 1.843,
       "comparable": true
     },
@@ -17491,9 +17491,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9975,
+      "speedup": 1.0207,
       "tl_us": 1.843,
-      "torch_us": 1.894,
+      "torch_us": 1.885,
       "comparable": true
     },
     {
@@ -17525,9 +17525,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0256,
-      "tl_us": 1.997,
-      "torch_us": 2.048,
+      "speedup": 1.0265,
+      "tl_us": 2.045,
+      "torch_us": 2.09,
       "comparable": true
     },
     {
@@ -17559,9 +17559,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0061,
-      "tl_us": 2.046,
-      "torch_us": 2.099,
+      "speedup": 1.0281,
+      "tl_us": 1.992,
+      "torch_us": 2.088,
       "comparable": true
     },
     {
@@ -17604,9 +17604,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1026,
-      "tl_us": 1.997,
-      "torch_us": 2.202,
+      "speedup": 1.1316,
+      "tl_us": 1.99,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -17638,9 +17638,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1144,
-      "tl_us": 1.93,
-      "torch_us": 2.15,
+      "speedup": 1.1291,
+      "tl_us": 1.946,
+      "torch_us": 2.19,
       "comparable": true
     },
     {
@@ -17768,8 +17768,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0278,
-      "tl_us": 1.843,
+      "speedup": 1.0042,
+      "tl_us": 1.894,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -17802,9 +17802,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0251,
-      "tl_us": 1.853,
-      "torch_us": 1.931,
+      "speedup": 0.9967,
+      "tl_us": 1.934,
+      "torch_us": 1.942,
       "comparable": true
     },
     {
@@ -17859,7 +17859,7 @@
       "status": "ok",
       "method": "cuda_graph",
       "speedup": 1.0784,
-      "tl_us": 2.754,
+      "tl_us": 2.75,
       "torch_us": 2.97,
       "comparable": true
     },
@@ -17883,8 +17883,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0526,
-      "tl_us": 2.918,
+      "speedup": 1.0641,
+      "tl_us": 2.906,
       "torch_us": 3.072,
       "comparable": true
     },
@@ -17916,9 +17916,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3517,
+      "speedup": 1.3559,
       "tl_us": 3.021,
-      "torch_us": 4.083,
+      "torch_us": 4.096,
       "comparable": true
     },
     {
@@ -17951,8 +17951,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7222,
-      "tl_us": 1.843,
+      "speedup": 1.6316,
+      "tl_us": 1.946,
       "torch_us": 3.174,
       "comparable": true
     },
@@ -17983,9 +17983,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.8375,
-      "tl_us": 3.122,
-      "torch_us": 8.858,
+      "speedup": 2.9,
+      "tl_us": 3.072,
+      "torch_us": 8.909,
       "comparable": true
     },
     {
@@ -18017,9 +18017,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 5.6145,
-      "tl_us": 1.851,
-      "torch_us": 10.342,
+      "speedup": 5.3421,
+      "tl_us": 1.946,
+      "torch_us": 10.394,
       "comparable": true
     },
     {
@@ -18054,9 +18054,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.375,
-      "tl_us": 2.048,
-      "torch_us": 2.861,
+      "speedup": 1.3487,
+      "tl_us": 2.088,
+      "torch_us": 2.816,
       "comparable": true
     },
     {
@@ -18102,9 +18102,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.075,
+      "speedup": 1.1,
       "tl_us": 2.048,
-      "torch_us": 2.202,
+      "torch_us": 2.253,
       "comparable": true
     },
     {
@@ -18138,9 +18138,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2105,
+      "speedup": 1.1842,
       "tl_us": 1.946,
-      "torch_us": 2.355,
+      "torch_us": 2.342,
       "comparable": true
     },
     {
@@ -18190,7 +18190,7 @@
       "method": "cuda_graph",
       "speedup": 5.4595,
       "tl_us": 1.894,
-      "torch_us": 10.331,
+      "torch_us": 10.328,
       "comparable": true
     },
     {
@@ -18914,8 +18914,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.223,
-      "tl_us": 4.096,
+      "speedup": 0.2228,
+      "tl_us": 4.147,
       "torch_us": 0.922,
       "comparable": true
     },
@@ -18937,7 +18937,7 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.2222,
+      "speedup": 0.213,
       "tl_us": 4.147,
       "torch_us": 0.922,
       "comparable": true
@@ -18960,9 +18960,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1327,
-      "tl_us": 4.187,
-      "torch_us": 4.698,
+      "speedup": 1.1371,
+      "tl_us": 4.142,
+      "torch_us": 4.71,
       "comparable": true
     },
     {
@@ -18994,9 +18994,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0546,
-      "tl_us": 1.893,
-      "torch_us": 1.987,
+      "speedup": 1.0323,
+      "tl_us": 1.885,
+      "torch_us": 1.946,
       "comparable": true
     },
     {
@@ -19028,9 +19028,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0838,
+      "speedup": 1.0483,
       "tl_us": 1.894,
-      "torch_us": 1.986,
+      "torch_us": 1.997,
       "comparable": true
     },
     {
@@ -19062,9 +19062,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.946,
-      "torch_us": 1.946,
+      "speedup": 0.9551,
+      "tl_us": 1.888,
+      "torch_us": 1.848,
       "comparable": true
     },
     {
@@ -19096,9 +19096,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9941,
-      "tl_us": 1.909,
-      "torch_us": 1.941,
+      "speedup": 0.98,
+      "tl_us": 1.843,
+      "torch_us": 1.843,
       "comparable": true
     },
     {
@@ -19138,9 +19138,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9541,
-      "tl_us": 1.986,
-      "torch_us": 1.894,
+      "speedup": 0.9991,
+      "tl_us": 1.845,
+      "torch_us": 1.856,
       "comparable": true
     },
     {
@@ -19162,9 +19162,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.75,
-      "tl_us": 2.902,
-      "torch_us": 2.15,
+      "speedup": 1.1632,
+      "tl_us": 1.843,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -19203,9 +19203,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7838,
-      "tl_us": 1.899,
-      "torch_us": 3.379,
+      "speedup": 1.7632,
+      "tl_us": 1.946,
+      "torch_us": 3.43,
       "comparable": true
     },
     {
@@ -19246,8 +19246,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7354,
-      "tl_us": 1.947,
+      "speedup": 1.7397,
+      "tl_us": 1.946,
       "torch_us": 3.379,
       "comparable": true
     },
@@ -19275,9 +19275,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7636,
-      "tl_us": 1.997,
-      "torch_us": 3.522,
+      "speedup": 1.6868,
+      "tl_us": 2.094,
+      "torch_us": 3.525,
       "comparable": true
     },
     {
@@ -19349,9 +19349,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1622,
-      "tl_us": 1.894,
-      "torch_us": 2.202,
+      "speedup": 1.05,
+      "tl_us": 2.042,
+      "torch_us": 2.146,
       "comparable": true
     },
     {
@@ -19396,9 +19396,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1334,
-      "tl_us": 1.894,
-      "torch_us": 2.15,
+      "speedup": 1.1657,
+      "tl_us": 1.845,
+      "torch_us": 2.186,
       "comparable": true
     },
     {
@@ -19443,9 +19443,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1568,
-      "tl_us": 1.846,
-      "torch_us": 2.136,
+      "speedup": 1.1081,
+      "tl_us": 1.894,
+      "torch_us": 2.144,
       "comparable": true
     },
     {
@@ -19490,9 +19490,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1342,
-      "tl_us": 1.896,
-      "torch_us": 2.15,
+      "speedup": 1.1314,
+      "tl_us": 1.888,
+      "torch_us": 2.144,
       "comparable": true
     },
     {
@@ -19535,9 +19535,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3316,
-      "tl_us": 1.843,
-      "torch_us": 2.454,
+      "speedup": 1.3299,
+      "tl_us": 1.848,
+      "torch_us": 2.458,
       "comparable": true
     },
     {
@@ -19553,9 +19553,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 2.3742,
-      "tl_us": 52.286,
-      "torch_us": 124.137,
+      "speedup": 2.3649,
+      "tl_us": 52.052,
+      "torch_us": 123.099,
       "comparable": true
     },
     {
@@ -19694,8 +19694,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9741,
-      "tl_us": 1.893,
+      "speedup": 1.0017,
+      "tl_us": 1.894,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -19721,9 +19721,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0866,
-      "tl_us": 1.885,
-      "torch_us": 2.099,
+      "speedup": 1.0,
+      "tl_us": 2.099,
+      "torch_us": 2.048,
       "comparable": true
     },
     {
@@ -19755,9 +19755,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1351,
-      "tl_us": 1.894,
-      "torch_us": 2.15,
+      "speedup": 1.158,
+      "tl_us": 1.888,
+      "torch_us": 2.197,
       "comparable": true
     },
     {
@@ -19789,9 +19789,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9632,
-      "tl_us": 3.088,
-      "torch_us": 2.976,
+      "speedup": 1.1351,
+      "tl_us": 1.933,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -19823,9 +19823,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0005,
-      "tl_us": 3.123,
-      "torch_us": 3.123,
+      "speedup": 0.9941,
+      "tl_us": 1.894,
+      "torch_us": 1.883,
       "comparable": true
     },
     {
@@ -19857,9 +19857,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.843,
-      "torch_us": 1.88,
+      "speedup": 0.9797,
+      "tl_us": 1.894,
+      "torch_us": 1.856,
       "comparable": true
     },
     {
@@ -19902,9 +19902,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9806,
-      "tl_us": 1.986,
-      "torch_us": 1.946,
+      "speedup": 1.0,
+      "tl_us": 1.994,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -19921,9 +19921,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.2247,
-      "tl_us": 4.142,
-      "torch_us": 0.93,
+      "speedup": 0.2165,
+      "tl_us": 4.19,
+      "torch_us": 0.909,
       "comparable": true
     },
     {
@@ -19958,9 +19958,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9975,
-      "tl_us": 1.899,
-      "torch_us": 1.885,
+      "speedup": 0.9779,
+      "tl_us": 1.885,
+      "torch_us": 1.88,
       "comparable": true
     },
     {
@@ -19995,9 +19995,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9786,
+      "speedup": 1.0,
       "tl_us": 1.894,
-      "torch_us": 1.88,
+      "torch_us": 1.906,
       "comparable": true
     },
     {
@@ -20042,9 +20042,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9991,
-      "tl_us": 1.845,
-      "torch_us": 1.843,
+      "speedup": 0.9737,
+      "tl_us": 1.946,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -20067,9 +20067,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0473,
-      "tl_us": 1.894,
-      "torch_us": 1.984,
+      "speedup": 1.0815,
+      "tl_us": 1.845,
+      "torch_us": 1.997,
       "comparable": true
     },
     {
@@ -20119,8 +20119,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 5.4054,
-      "tl_us": 1.894,
+      "speedup": 5.7143,
+      "tl_us": 1.792,
       "torch_us": 10.24,
       "comparable": true
     },
@@ -20157,9 +20157,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2694,
-      "tl_us": 1.845,
-      "torch_us": 2.355,
+      "speedup": 1.3056,
+      "tl_us": 1.843,
+      "torch_us": 2.406,
       "comparable": true
     },
     {
@@ -20250,8 +20250,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.2553,
-      "tl_us": 2.406,
+      "speedup": 3.2063,
+      "tl_us": 2.443,
       "torch_us": 7.834,
       "comparable": true
     },
@@ -20268,9 +20268,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2528,
-      "tl_us": 1.88,
-      "torch_us": 2.355,
+      "speedup": 1.2699,
+      "tl_us": 1.894,
+      "torch_us": 2.394,
       "comparable": true
     },
     {
@@ -20286,9 +20286,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1111,
-      "tl_us": 1.843,
-      "torch_us": 2.088,
+      "speedup": 1.1334,
+      "tl_us": 1.894,
+      "torch_us": 2.099,
       "comparable": true
     },
     {
@@ -20317,9 +20317,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.2466,
-      "tl_us": 1.894,
-      "torch_us": 2.362,
+      "speedup": 1.2708,
+      "tl_us": 1.885,
+      "torch_us": 2.36,
       "comparable": true
     },
     {
@@ -20335,9 +20335,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0874,
+      "speedup": 1.1047,
       "tl_us": 1.894,
-      "torch_us": 2.051,
+      "torch_us": 2.094,
       "comparable": true
     },
     {
@@ -20393,9 +20393,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1883,
-      "tl_us": 1.853,
-      "torch_us": 2.206,
+      "speedup": 1.1944,
+      "tl_us": 1.854,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -20438,9 +20438,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1962,
+      "speedup": 1.1936,
       "tl_us": 1.843,
-      "torch_us": 2.21,
+      "torch_us": 2.202,
       "comparable": true
     },
     {
@@ -20472,9 +20472,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.973,
-      "tl_us": 1.894,
-      "torch_us": 1.845,
+      "speedup": 1.0571,
+      "tl_us": 1.843,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -20507,7 +20507,7 @@
       "status": "ok",
       "method": "cuda_graph",
       "speedup": 0.973,
-      "tl_us": 1.894,
+      "tl_us": 1.934,
       "torch_us": 1.843,
       "comparable": true
     },
@@ -20524,9 +20524,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.2222,
+      "speedup": 0.2215,
       "tl_us": 4.147,
-      "torch_us": 0.922,
+      "torch_us": 0.918,
       "comparable": true
     },
     {
@@ -20542,9 +20542,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.099,
-      "tl_us": 5.171,
-      "torch_us": 5.683,
+      "speedup": 1.0874,
+      "tl_us": 5.274,
+      "torch_us": 5.734,
       "comparable": true
     },
     {
@@ -20562,9 +20562,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.4865,
-      "tl_us": 1.843,
-      "torch_us": 0.922,
+      "speedup": 0.4931,
+      "tl_us": 1.856,
+      "torch_us": 0.909,
       "comparable": true
     },
     {
@@ -20582,9 +20582,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.6388,
-      "tl_us": 1.878,
-      "torch_us": 4.864,
+      "speedup": 2.5929,
+      "tl_us": 1.894,
+      "torch_us": 4.912,
       "comparable": true
     },
     {
@@ -20602,8 +20602,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0,
-      "tl_us": 1.946,
+      "speedup": 0.9967,
+      "tl_us": 1.938,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -20623,9 +20623,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.941,
-      "tl_us": 1.845,
-      "torch_us": 7.27,
+      "speedup": 3.8108,
+      "tl_us": 1.894,
+      "torch_us": 7.219,
       "comparable": true
     },
     {
@@ -20644,9 +20644,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 3.2708,
+      "speedup": 3.2528,
       "tl_us": 1.843,
-      "torch_us": 6.029,
+      "torch_us": 5.997,
       "comparable": true
     },
     {
@@ -20699,9 +20699,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 0.5038,
-      "tl_us": 56.083,
-      "torch_us": 28.256,
+      "speedup": 0.5031,
+      "tl_us": 56.14,
+      "torch_us": 28.518,
       "comparable": true
     },
     {
@@ -20781,9 +20781,9 @@
       },
       "status": "ok",
       "method": "wall",
-      "speedup": 1.3492,
-      "tl_us": 62.258,
-      "torch_us": 85.759,
+      "speedup": 1.3959,
+      "tl_us": 62.115,
+      "torch_us": 86.704,
       "comparable": true
     },
     {
@@ -20800,9 +20800,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.2319,
+      "speedup": 0.2222,
       "tl_us": 4.147,
-      "torch_us": 0.962,
+      "torch_us": 0.922,
       "comparable": true
     },
     {
@@ -20819,9 +20819,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.2222,
-      "tl_us": 4.147,
-      "torch_us": 0.922,
+      "speedup": 0.232,
+      "tl_us": 4.194,
+      "torch_us": 0.973,
       "comparable": true
     },
     {
@@ -20841,8 +20841,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.3115,
-      "tl_us": 2.918,
+      "speedup": 0.3158,
+      "tl_us": 2.97,
       "torch_us": 0.922,
       "comparable": true
     },
@@ -20895,9 +20895,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0026,
-      "tl_us": 1.843,
-      "torch_us": 1.848,
+      "speedup": 0.9759,
+      "tl_us": 1.992,
+      "torch_us": 1.894,
       "comparable": true
     },
     {
@@ -20918,9 +20918,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 2.0645,
-      "tl_us": 1.934,
-      "torch_us": 3.994,
+      "speedup": 2.0811,
+      "tl_us": 1.894,
+      "torch_us": 3.984,
       "comparable": true
     },
     {
@@ -20941,9 +20941,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1854,
-      "tl_us": 1.846,
-      "torch_us": 2.189,
+      "speedup": 1.1351,
+      "tl_us": 1.939,
+      "torch_us": 2.15,
       "comparable": true
     },
     {
@@ -20962,9 +20962,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.6856,
+      "speedup": 1.6976,
       "tl_us": 1.894,
-      "torch_us": 3.174,
+      "torch_us": 3.216,
       "comparable": true
     },
     {
@@ -20982,9 +20982,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0481,
-      "tl_us": 1.894,
-      "torch_us": 1.986,
+      "speedup": 1.0566,
+      "tl_us": 1.936,
+      "torch_us": 2.002,
       "comparable": true
     },
     {
@@ -21004,8 +21004,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.007,
-      "tl_us": 1.859,
+      "speedup": 0.9737,
+      "tl_us": 1.946,
       "torch_us": 1.894,
       "comparable": true
     },
@@ -21026,9 +21026,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.5764,
-      "tl_us": 4.557,
-      "torch_us": 2.65,
+      "speedup": 0.8928,
+      "tl_us": 2.97,
+      "torch_us": 2.651,
       "comparable": true
     },
     {
@@ -21050,9 +21050,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.5946,
-      "tl_us": 1.894,
-      "torch_us": 3.021,
+      "speedup": 1.5153,
+      "tl_us": 1.99,
+      "torch_us": 2.97,
       "comparable": true
     },
     {
@@ -21075,9 +21075,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.1804,
-      "tl_us": 2.253,
-      "torch_us": 2.662,
+      "speedup": 1.186,
+      "tl_us": 2.245,
+      "torch_us": 2.712,
       "comparable": true
     },
     {
@@ -21116,8 +21116,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7368,
-      "tl_us": 1.904,
+      "speedup": 1.8056,
+      "tl_us": 1.843,
       "torch_us": 3.328,
       "comparable": true
     },
@@ -21159,9 +21159,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.7597,
-      "tl_us": 1.891,
-      "torch_us": 3.379,
+      "speedup": 1.7303,
+      "tl_us": 1.946,
+      "torch_us": 3.376,
       "comparable": true
     },
     {
@@ -21175,9 +21175,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.9492,
-      "tl_us": 1.891,
-      "torch_us": 3.686,
+      "speedup": 1.9474,
+      "tl_us": 1.946,
+      "torch_us": 3.789,
       "comparable": true
     },
     {
@@ -21246,9 +21246,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0287,
-      "tl_us": 1.883,
-      "torch_us": 1.893,
+      "speedup": 1.0808,
+      "tl_us": 1.882,
+      "torch_us": 2.034,
       "comparable": true
     },
     {
@@ -21298,8 +21298,8 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0248,
-      "tl_us": 1.997,
+      "speedup": 1.053,
+      "tl_us": 1.888,
       "torch_us": 1.997,
       "comparable": true
     },
@@ -21343,9 +21343,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.0419,
-      "tl_us": 2.408,
-      "torch_us": 2.56,
+      "speedup": 1.2229,
+      "tl_us": 2.01,
+      "torch_us": 2.451,
       "comparable": true
     },
     {
@@ -21388,9 +21388,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.3218,
-      "tl_us": 1.894,
-      "torch_us": 2.458,
+      "speedup": 1.2955,
+      "tl_us": 1.933,
+      "torch_us": 2.504,
       "comparable": true
     },
     {
@@ -21410,9 +21410,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 1.4545,
-      "tl_us": 1.936,
-      "torch_us": 2.816,
+      "speedup": 1.4996,
+      "tl_us": 1.909,
+      "torch_us": 2.862,
       "comparable": true
     },
     {
@@ -21433,8 +21433,8 @@
       "status": "ok",
       "method": "cuda_graph",
       "speedup": 1.0,
-      "tl_us": 1.843,
-      "torch_us": 1.843,
+      "tl_us": 1.8,
+      "torch_us": 1.792,
       "comparable": true
     },
     {
@@ -21450,9 +21450,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9809,
-      "tl_us": 1.838,
-      "torch_us": 1.843,
+      "speedup": 0.98,
+      "tl_us": 1.843,
+      "torch_us": 1.838,
       "comparable": true
     },
     {
@@ -21472,9 +21472,9 @@
       },
       "status": "ok",
       "method": "cuda_graph",
-      "speedup": 0.9983,
-      "tl_us": 1.843,
-      "torch_us": 1.84,
+      "speedup": 0.9762,
+      "tl_us": 1.885,
+      "torch_us": 1.848,
       "comparable": true
     }
   ]

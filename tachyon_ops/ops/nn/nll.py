@@ -58,6 +58,40 @@ def _fwd_plan(c):
     ignore = int(c["ignore_index"])
     n_inp = n * ch * s
 
+    if reduction != 0 and p <= 256:
+        # Small canonical cases: fuse per-position loss and reduction into one
+        # kernel (one launch instead of two).
+        slots = make_slots(
+            [Slot(n_inp, FLOAT_TL), Slot(p, INT64_TL), Slot(ch, FLOAT_TL)],
+            [Slot(1, FLOAT_TL), Slot(1, FLOAT_TL)],
+        )
+
+        @T.macro
+        def fused(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+            if tid == 0:
+                total = T.alloc_var("float32")
+                total = 0.0
+                tw = T.alloc_var("float32")
+                tw = 0.0
+                for pos in T.serial(p):
+                    y = I1[pos]
+                    if y != ignore:
+                        i = pos // s
+                        sp = pos % s
+                        w = I2[y]
+                        total = total - I0[(i * ch + y) * s + sp] * w
+                        tw = tw + w
+                if reduction == 1:
+                    if tw > 0.0:
+                        O0[0] = total / tw
+                    else:
+                        O0[0] = 0.0
+                else:
+                    O0[0] = total
+                O1[0] = tw
+
+        return [make_kernel(slots, fused, 1, 32)]
+
     slots1 = make_slots(
         [Slot(n_inp, FLOAT_TL), Slot(p, INT64_TL), Slot(ch, FLOAT_TL)],
         [Slot(p, FLOAT_TL), Slot(1, FLOAT_TL)],
@@ -134,6 +168,9 @@ def _fwd_impl(name, inputs, c, backend, return_total):
     results = execute_plan(name, backend, c, plan, bind, device)
     if reduction == 0:
         output = unflatten_tensor(results[0][8], tgt_shape, torch.float32)
+        total_weight = unflatten_tensor(results[0][9], (), torch.float32)
+    elif len(results) == 1:
+        output = unflatten_tensor(results[0][8], (), torch.float32)
         total_weight = unflatten_tensor(results[0][9], (), torch.float32)
     else:
         output = unflatten_tensor(results[1][8], (), torch.float32)

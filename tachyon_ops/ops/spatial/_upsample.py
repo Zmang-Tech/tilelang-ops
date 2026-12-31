@@ -311,7 +311,7 @@ def register_all():
     go_shape = (N, C, OH, OW)
     out_shape = (N, C, H, W)
     n_out = prod(out_shape)
-    threads = 128
+    threads = 32
 
     def make_inputs(device, c):
         return {"grad_output": rand_tensor(go_shape, device, scale=0.8)}
@@ -322,8 +322,49 @@ def register_all():
             list(cfg["output_size"]), list(cfg["input_size"]), None, None,
         )
 
+    def _reverse_ranges(in_size, out_size):
+        """Preimage ranges of the ATen nearest source index, matching float32 scale."""
+        scale = np.float32(np.float32(in_size) / np.float32(out_size))
+        buckets = [[] for _ in range(in_size)]
+        for o in range(out_size):
+            idx = int(np.floor(np.float32(o) * scale))
+            buckets[min(idx, in_size - 1)].append(o)
+        starts = [b[0] if b else 0 for b in buckets]
+        counts = [len(b) for b in buckets]
+        return starts, counts
+
+    oh_starts, oh_counts = _reverse_ranges(H, OH)
+    ow_starts, ow_counts = _reverse_ranges(W, OW)
+    max_oh = max(oh_counts) if oh_counts else 0
+    max_ow = max(ow_counts) if ow_counts else 0
+    use_inverse = max_oh * max_ow <= 64
+
+    def _select_expr(coord, values):
+        expr = values[-1]
+        for idx in range(len(values) - 2, -1, -1):
+            expr = T.if_then_else(coord == idx, values[idx], expr)
+        return expr
+
     def build_plan(c, backend):
         def factory():
+            if not use_inverse:
+                @T.macro
+                def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                    j = bx * threads + tid
+                    if j < n_out:
+                        n, c0, h, w = decode_flat(j, out_shape)
+                        acc = T.alloc_var("float32")
+                        acc = 0.0
+                        for oh in T.serial(OH):
+                            ih = _nearest_index(oh, H, OH)
+                            if ih == h:
+                                for ow in T.serial(OW):
+                                    iw = _nearest_index(ow, W, OW)
+                                    if iw == w:
+                                        acc = acc + I0[((n * C + c0) * OH + oh) * OW + ow]
+                        O0[j] = acc
+                return body
+
             @T.macro
             def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
                 j = bx * threads + tid
@@ -331,12 +372,16 @@ def register_all():
                     n, c0, h, w = decode_flat(j, out_shape)
                     acc = T.alloc_var("float32")
                     acc = 0.0
-                    for oh in T.serial(OH):
-                        ih = _nearest_index(oh, H, OH)
-                        if ih == h:
-                            for ow in T.serial(OW):
-                                iw = _nearest_index(ow, W, OW)
-                                if iw == w:
+                    oh0 = _select_expr(h, oh_starts)
+                    oh_n = _select_expr(h, oh_counts)
+                    ow0 = _select_expr(w, ow_starts)
+                    ow_n = _select_expr(w, ow_counts)
+                    for kh in T.serial(max_oh):
+                        if kh < oh_n:
+                            oh = oh0 + kh
+                            for kw in T.serial(max_ow):
+                                if kw < ow_n:
+                                    ow = ow0 + kw
                                     acc = acc + I0[((n * C + c0) * OH + oh) * OW + ow]
                     O0[j] = acc
             return body

@@ -11,8 +11,12 @@ from __future__ import annotations
 import torch
 import tilelang.language as T
 
-from tachyon_ops.common import broadcast_shapes
-from tachyon_ops.flat import Slot, make_slots
+from tachyon_ops.common import (
+    TL_TO_TORCH_DTYPE, broadcast_shapes, compile_prim_func, normalize_backend,
+)
+from tachyon_ops.flat import (
+    Slot, alloc_slot_tensor, build_flat_prim_func, make_slots,
+)
 
 from ._common import (
     THREADS,
@@ -299,7 +303,26 @@ def _index_add_desc(tag, cfg, inplace=False):
     return KernelDesc(tag, slots, lambda: body, max(1, (n + thr - 1) // thr), thr)
 
 
+_INDEX_FILL_DESC_CACHE: dict[tuple, KernelDesc] = {}
+_INDEX_FILL_BUILD_CACHE: dict[tuple, tuple] = {}
+_INDEX_FILL_BUILD_ID_CACHE: dict[int, tuple] = {}
+
+
+def _index_fill_cache_key(cfg, inplace=False):
+    shape = tuple(int(d) for d in cfg["shape"])
+    ndim = len(shape)
+    dim = int(cfg["dim"]) % ndim
+    m = len(cfg["index"])
+    dtype = str(cfg["dtype"])
+    thr = int(cfg.get("threads", THREADS))
+    return (shape, dim, m, dtype, thr, bool(inplace))
+
+
 def _index_fill_desc(tag, cfg, inplace=False):
+    cache_key = (tag, _index_fill_cache_key(cfg, inplace))
+    cached = _INDEX_FILL_DESC_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
     shape = tuple(int(d) for d in cfg["shape"])
     ndim = len(shape)
     dim = int(cfg["dim"]) % ndim
@@ -322,7 +345,8 @@ def _index_fill_desc(tag, cfg, inplace=False):
             mark = T.alloc_var("int32")
             mark = 0
             for k in T.serial(m):
-                if I1[k] == c:
+                # ATen wraps negative indices: -dsize <= idx < 0 maps to idx + dsize.
+                if T.Or(I1[k] == c, I1[k] + dsize == c):
                     mark = 1
             if inplace:
                 if mark == 1:
@@ -333,7 +357,9 @@ def _index_fill_desc(tag, cfg, inplace=False):
                 else:
                     O0[j] = I0[j]
 
-    return KernelDesc(tag, slots, lambda: body, max(1, (n + thr - 1) // thr), thr)
+    desc = KernelDesc(tag, slots, lambda: body, max(1, (n + thr - 1) // thr), thr)
+    _INDEX_FILL_DESC_CACHE[cache_key] = desc
+    return desc
 
 
 def _index_reduce_desc(tag, cfg, inplace=False):
@@ -552,20 +578,84 @@ def _index_fill_ref(inputs, cfg):
     return aten("index_fill", "int_Tensor", inputs["self"], int(cfg["dim"]), inputs["index"], inputs["value"])
 
 
-def _index_fill_build(cfg):
-    shape = tuple(int(d) for d in cfg["shape"])
+def _index_fill_runner(inputs, backend, desc, state, inplace):
+    if backend not in ("cuda", "cann"):
+        backend = normalize_backend(backend)
+    self_t = inputs["self"]
+    device = self_t.device
+    dummies = state["dummies"].get(device)
+    if dummies is None:
+        # Slots 0/1/2 hold real inputs and slot 8 the fresh output; the unused
+        # slots are never touched by this kernel, so allocate them once per device.
+        dummies = [
+            None if i in (0, 1, 2, 8) else alloc_slot_tensor(slot, device)
+            for i, slot in enumerate(desc.slots)
+        ]
+        state["dummies"][device] = dummies
+    self_contiguous = self_t.is_contiguous()
+    noncontiguous = bool(inplace and not self_contiguous)
+    buffers = list(dummies)
+    buffers[0] = self_t.reshape(-1) if self_contiguous else self_t.contiguous().reshape(-1)
+    index_t = inputs["index"]
+    buffers[1] = index_t.reshape(-1) if index_t.is_contiguous() else index_t.contiguous().reshape(-1)
+    value_t = inputs["value"]
+    buffers[2] = value_t.reshape(-1) if value_t.is_contiguous() else value_t.contiguous().reshape(-1)
+    if not inplace:
+        buffers[8] = torch.empty(state["out_len"], dtype=state["out_dtype"], device=device)
+    launcher = state["launchers"].get(backend)
+    if launcher is None:
+        key = state["launch_key"] + "|" + desc.tag + "|" + backend
+        prim = build_flat_prim_func(backend, desc.slots, desc.macro_factory(), desc.grid, desc.threads)
+        launcher = compile_prim_func(
+            "index_fill_" if inplace else "index_fill", key, prim, backend,
+        )
+        state["launchers"][backend] = launcher
+    launcher(*buffers)
+    if inplace:
+        if noncontiguous:
+            self_t.copy_(buffers[0].reshape(self_t.shape))
+        return self_t
+    return buffers[8].reshape(state["out_shape"])
 
-    def run(inputs, cfg_, backend, descs):
-        from ._common import alloc_buffers, exec_desc
 
-        buffers = alloc_buffers(descs[0], inputs["self"].device)
-        buffers[0] = inputs["self"].reshape(-1).contiguous()
-        buffers[1] = inputs["index"].reshape(-1).contiguous()
-        buffers[2] = inputs["value"].reshape(-1).contiguous()
-        exec_desc("index_fill", cfg_, backend, descs[0], buffers)
-        return buffers[8].reshape(shape)
+def _index_fill_build(cfg, inplace=False):
+    ident = id(cfg)
+    entry = _INDEX_FILL_BUILD_ID_CACHE.get(ident)
+    if entry is not None and entry[0] is cfg and entry[1] == bool(inplace):
+        return entry[2]
+    cache_key = _index_fill_cache_key(cfg, inplace)
+    cached = _INDEX_FILL_BUILD_CACHE.get(cache_key)
+    if cached is None:
+        cached = _make_index_fill_build(cfg, inplace, cache_key)
+    if len(_INDEX_FILL_BUILD_ID_CACHE) >= 32:
+        _INDEX_FILL_BUILD_ID_CACHE.clear()
+    _INDEX_FILL_BUILD_ID_CACHE[ident] = (cfg, bool(inplace), cached)
+    return cached
 
-    return [_index_fill_desc("main", cfg)], run
+
+def _make_index_fill_build(cfg, inplace, cache_key):
+    desc = _index_fill_desc("main", cfg, inplace=inplace)
+    descs = [desc]
+    out_slot = desc.slots[8]
+    state = {
+        "out_shape": tuple(int(d) for d in cfg["shape"]),
+        "out_len": max(1, int(out_slot.length)),
+        "out_dtype": TL_TO_TORCH_DTYPE[out_slot.dtype],
+        "dummies": {},
+        "launchers": {},
+        "launch_key": "index_fill:" + ":".join(str(v) for v in cache_key),
+    }
+
+    def run(inputs, cfg_, backend, descs_):
+        return _index_fill_runner(inputs, backend, descs_[0], state, inplace)
+
+    cached = (descs, run)
+    _INDEX_FILL_BUILD_CACHE[cache_key] = cached
+    return cached
+
+
+def _index_fill_inplace_build(cfg):
+    return _index_fill_build(cfg, inplace=True)
 
 
 register_indexing_case(
@@ -584,24 +674,12 @@ def _index_fill_inplace_ref(inputs, cfg):
     return aten("index_fill_", "int_Tensor", inputs["self"], int(cfg["dim"]), inputs["index"], inputs["value"])
 
 
-def _index_fill_inplace_run(inputs, cfg_, backend, descs):
-    from ._common import alloc_buffers, exec_desc
-
-    self_t = inputs["self"]
-    buffers = alloc_buffers(descs[0], self_t.device)
-    buffers[0] = self_t.reshape(-1).contiguous()
-    buffers[1] = inputs["index"].reshape(-1).contiguous()
-    buffers[2] = inputs["value"].reshape(-1).contiguous()
-    exec_desc("index_fill_", cfg_, backend, descs[0], buffers)
-    return self_t
-
-
 register_indexing_case(
     "tachyon_index_fill_",
     _INDEX_FILL_INPLACE_CFG,
     _dim_index_inputs(_INDEX_FILL_INPLACE_CFG, "fill"),
     _index_fill_inplace_ref,
-    lambda cfg: ([_index_fill_desc("main", cfg, inplace=True)], _index_fill_inplace_run),
+    _index_fill_inplace_build,
     inplace=True,
     notes="in-place; primary overload index_fill_.int_Tensor; test: shape [3,4], dim=0, index=[0,2], value=7.5",
 )

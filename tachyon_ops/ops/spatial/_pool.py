@@ -452,6 +452,14 @@ def _register_adaptive_max_pool(ndim, name, cfg, backward=False):
             op = "adaptive_max_pool2d" if ndim == 2 else "adaptive_max_pool3d"
             return _aten(op, None, inputs["self"], list(out_spatial))
 
+        if ndim == 2:
+            max_h = max(adaptive_end(o, OH, H) - adaptive_start(o, OH, H) for o in range(OH))
+            max_w = max(adaptive_end(o, OW, W) - adaptive_start(o, OW, W) for o in range(OW))
+        else:
+            max_d = max(adaptive_end(o, OD, D) - adaptive_start(o, OD, D) for o in range(OD))
+            max_h = max(adaptive_end(o, OH, H) - adaptive_start(o, OH, H) for o in range(OH))
+            max_w = max(adaptive_end(o, OW, W) - adaptive_start(o, OW, W) for o in range(OW))
+
         def build_plan(c, backend):
             def factory():
                 if ndim == 2:
@@ -468,10 +476,12 @@ def _register_adaptive_max_pool(ndim, name, cfg, backward=False):
                             best = NEG_INF
                             bi = T.alloc_var("int32")
                             bi = 0
-                            for ih in T.serial(H):
-                                if (ih >= hs) and (ih < he):
-                                    for iw in T.serial(W):
-                                        if (iw >= ws) and (iw < we):
+                            for kh in T.serial(max_h):
+                                if kh < he - hs:
+                                    ih = hs + kh
+                                    for kw in T.serial(max_w):
+                                        if kw < we - ws:
+                                            iw = ws + kw
                                             v = I0[((n * C + c0) * H + ih) * W + iw]
                                             if v > best:
                                                 best = v
@@ -495,12 +505,15 @@ def _register_adaptive_max_pool(ndim, name, cfg, backward=False):
                             best = NEG_INF
                             bi = T.alloc_var("int32")
                             bi = 0
-                            for id_ in T.serial(D):
-                                if (id_ >= ds) and (id_ < de):
-                                    for ih in T.serial(H):
-                                        if (ih >= hs) and (ih < he):
-                                            for iw in T.serial(W):
-                                                if (iw >= ws) and (iw < we):
+                            for kd in T.serial(max_d):
+                                if kd < de - ds:
+                                    id_ = ds + kd
+                                    for kh in T.serial(max_h):
+                                        if kh < he - hs:
+                                            ih = hs + kh
+                                            for kw in T.serial(max_w):
+                                                if kw < we - ws:
+                                                    iw = ws + kw
                                                     v = I0[(((n * C + c0) * D + id_) * H + ih) * W + iw]
                                                     if v > best:
                                                         best = v
@@ -538,6 +551,14 @@ def _register_adaptive_max_pool(ndim, name, cfg, backward=False):
         op = "adaptive_max_pool2d_backward" if ndim == 2 else "adaptive_max_pool3d_backward"
         return _aten(op, None, inputs["grad_output"], inputs["self"], inputs["indices"])
 
+    if ndim == 2:
+        max_oh = max(((h + 1) * OH - 1) // H - (h * OH) // H + 1 for h in range(H))
+        max_ow = max(((w + 1) * OW - 1) // W - (w * OW) // W + 1 for w in range(W))
+    else:
+        max_od = max(((d + 1) * OD - 1) // D - (d * OD) // D + 1 for d in range(D))
+        max_oh = max(((h + 1) * OH - 1) // H - (h * OH) // H + 1 for h in range(H))
+        max_ow = max(((w + 1) * OW - 1) // W - (w * OW) // W + 1 for w in range(W))
+
     def build_plan(c, backend):
         def factory():
             if ndim == 2:
@@ -549,11 +570,19 @@ def _register_adaptive_max_pool(ndim, name, cfg, backward=False):
                         target = T.cast(h * W + w, "int64")
                         acc = T.alloc_var("float32")
                         acc = 0.0
-                        for oh in T.serial(OH):
-                            for ow in T.serial(OW):
-                                oidx = ((n * C + c0) * OH + oh) * OW + ow
-                                if I1[oidx] == target:
-                                    acc = acc + I0[oidx]
+                        oh0 = (h * OH) // H
+                        oh1 = ((h + 1) * OH - 1) // H
+                        ow0 = (w * OW) // W
+                        ow1 = ((w + 1) * OW - 1) // W
+                        for kh in T.serial(max_oh):
+                            if kh < oh1 - oh0 + 1:
+                                oh = oh0 + kh
+                                for kw in T.serial(max_ow):
+                                    if kw < ow1 - ow0 + 1:
+                                        ow = ow0 + kw
+                                        oidx = ((n * C + c0) * OH + oh) * OW + ow
+                                        if I1[oidx] == target:
+                                            acc = acc + I0[oidx]
                         O0[j] = acc
                 return body
             else:
@@ -565,12 +594,24 @@ def _register_adaptive_max_pool(ndim, name, cfg, backward=False):
                         target = T.cast((d * H + h) * W + w, "int64")
                         acc = T.alloc_var("float32")
                         acc = 0.0
-                        for od in T.serial(OD):
-                            for oh in T.serial(OH):
-                                for ow in T.serial(OW):
-                                    oidx = (((n * C + c0) * OD + od) * OH + oh) * OW + ow
-                                    if I1[oidx] == target:
-                                        acc = acc + I0[oidx]
+                        od0 = (d * OD) // D
+                        od1 = ((d + 1) * OD - 1) // D
+                        oh0 = (h * OH) // H
+                        oh1 = ((h + 1) * OH - 1) // H
+                        ow0 = (w * OW) // W
+                        ow1 = ((w + 1) * OW - 1) // W
+                        for kd in T.serial(max_od):
+                            if kd < od1 - od0 + 1:
+                                od = od0 + kd
+                                for kh in T.serial(max_oh):
+                                    if kh < oh1 - oh0 + 1:
+                                        oh = oh0 + kh
+                                        for kw in T.serial(max_ow):
+                                            if kw < ow1 - ow0 + 1:
+                                                ow = ow0 + kw
+                                                oidx = (((n * C + c0) * OD + od) * OH + oh) * OW + ow
+                                                if I1[oidx] == target:
+                                                    acc = acc + I0[oidx]
                         O0[j] = acc
                 return body
 

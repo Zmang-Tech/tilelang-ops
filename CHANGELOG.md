@@ -4,6 +4,24 @@ All notable changes to **TachyonOps (超光算子库)** are documented in this f
 `MAJOR.MINOR.PATCH` version scheme; operator package versions are tracked in `tachyon_ops/_version.py` and
 `ops_manifest.json`.
 
+## [Unreleased]
+
+### Performance iteration (post-0.2.1)
+
+Optimises the worst canonical-config regressions while keeping operator semantics, strict-FP32 precision and CANN lowering intact. Package version remains 0.2.1 until a release is cut.
+
+- **Padding backward** (`tachyon_reflection_pad{1,2,3}d_backward`, `tachyon_replication_pad{1,2,3}d_backward`): replaced the full output-gradient scan with inverse-coordinate candidates / per-axis intervals; supports asymmetric, zero and negative padding and non-contiguous gradients, with static-window unrolling on small 1-D/2-D replication windows and a single-loop CANN path.
+- **Index fill** (`tachyon_index_fill`, `tachyon_index_fill_`): cached descriptors, compiled launchers, and per-device scratch buffers; added ATen-compatible negative-index wrapping and copy-back for non-contiguous in-place tensors.
+- **Adaptive max pooling** (`tachyon_adaptive_max_pool{2,3}d`, `_backward`): forward iterates only the active pooling window; backward scans only output windows that can contain the input position.
+- **Grid sampler backward** (`tachyon_grid_sampler_{2,3}d_backward`): materialised coordinates/floors/fractions into local registers to eliminate repeated expression expansion; 32-thread blocks for tiny grids.
+- **NLL loss** (`tachyon_nll_loss`, `tachyon_nll_loss_forward`, `tachyon_nll_loss2d_forward`): fused loss+reduction into a single kernel for small canonical targets while keeping the two-kernel plan for larger targets.
+- **`tachyon_stack`**: fused equal-shape inputs (N<=8) into a single copy kernel.
+- **`tachyon_upsample_nearest2d_backward`**: precomputed preimage ranges per input position with a full-scan fallback for large ranges.
+
+**Measured (RTX A5000, strict FP32, canonical configs, snapshot 2026-12-31 14:54 +0800):** all-operator regression 578 comparable, **432 faster (74.7%)**, 22 ties, 124 slower (146 not faster; previously 422/578, 73.0%, 156 not faster); geometric mean **1.3033×** (was 1.2591×), median **1.1428×** (was 1.1351×); CUDA-graph 421 wins / 113 losses (median 1.15×), wall-clock 11 wins / 11 losses (median 0.96×). Key flips: `reflection_pad2d_backward` 0.31→1.32×, `reflection_pad3d_backward` 0.08→0.94×, `replication_pad3d_backward` 0.30→1.03×, `index_fill` 0.33→1.75×, `index_fill_` 0.12→1.00×, `adaptive_max_pool3d` 0.47→1.64×, `grid_sampler_3d_backward` 0.22→1.22×, `grid_sampler_2d_backward` 0.62→1.20×, `nll_loss` 0.67→1.04×, `stack` 0.75→1.16×, `upsample_nearest2d_backward` 0.58→0.89×.
+**Verification:** 705/705 CUDA numeric PASS and 705/705 CANN lowering PASS (`./test_ops.sh --jobs 8`), 705/705 compile verification on both backends (`./build.sh --clean --jobs 8`); custom 32-config padding-backward, multi-shape index-fill, adaptive-pool, grid-sampler, NLL/stack and nearest-upsample checks pass.
+**Remaining gaps (not claimed faster in every case):** 2-D/N-D/real FFT direct-DFT fallback (0.30–0.91×), split/unbind/chunk copy kernels vs PyTorch views (0.21–0.32×), allocation/view metadata ops (~0.49–0.53×), host-synchronising dynamic-shape wall ops (`nonzero`, `masked_select`, `repeat_interleave`), batch-norm backward (0.68–0.86×), and a few near-parity kernels; see `performance/README.md` limitations and the boundary notes in each kernel.
+
 ## [0.2.1] — 2026-12-31
 
 Patch release publishing the refreshed metadata/documentation as a new PyPI version. **No operator, kernel or

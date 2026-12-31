@@ -1,5 +1,7 @@
 """Padding operators: constant_pad_nd, pad_sequence, reflection/replication pads and their backwards."""
 
+from itertools import product
+
 import torch
 import tilelang.language as T
 
@@ -87,42 +89,295 @@ def _register_spatial_pad(ndim, name, cfg, kind, backward=False):
         return register_flat_op(name=name, config=cfg, make_inputs=make_inputs, reference=reference, build_plan=build_plan)
 
     # backward
+    def layout(c):
+        shape = tuple(map(int, c["input_shape"]))
+        padding = list(map(int, c["padding"]))
+        if len(shape) != ndim + 2 or len(padding) != 2 * ndim:
+            raise ValueError("expected N,C and one padding pair per spatial axis")
+        target = _pad_out_shape(shape, padding)
+        if min(shape[2:]) <= 0 or min(target[2:]) <= 0:
+            raise ValueError("spatial extents must be positive")
+        if kind == "reflection" and any(max(pair) >= size for size, pair in
+                                        zip(shape[2:], spatial_pads(padding, ndim))):
+            raise ValueError("reflection padding must be smaller than the input extent")
+        return shape, padding, target
+
     def make_inputs(device, c):
-        return {
-            "grad_output": rand_tensor(out_shape, device, scale=0.8),
-            "self": rand_tensor(input_shape, device, scale=0.8),
-        }
+        shape, _, target = layout(c)
+        return {"grad_output": rand_tensor(target, device, scale=0.8),
+                "self": rand_tensor(shape, device, scale=0.8)}
 
     def reference(inputs, c):
-        return _aten(kind + "_pad" + str(ndim) + "d_backward", None, inputs["grad_output"], inputs["self"], list(pad))
+        _, padding, _ = layout(c)
+        return _aten(kind + "_pad" + str(ndim) + "d_backward", None,
+                     inputs["grad_output"], inputs["self"], padding)
 
     def build_plan(c, backend):
-        def factory():
+        shape, padding, target = layout(c)
+        sizes, extents = shape[2:], target[2:]
+        left = [pair[0] for pair in spatial_pads(padding, ndim)]
+        src_size, dst_size = prod(sizes), prod(extents)
+        count = prod(shape)
+        max_lengths = []
+        for axis in range(ndim):
+            longest = 1
+            for i in range(sizes[axis]):
+                center = i + left[axis]
+                start = 0 if i == 0 else max(0, center)
+                stop = extents[axis] if i == sizes[axis] - 1 else min(extents[axis], center + 1)
+                longest = max(longest, max(0, stop - start))
+            max_lengths.append(longest)
+        static_unroll = prod(max_lengths) <= 64
+        can_use_interior = False
+        if kind == "reflection":
+            can_use_interior = True
+            for axis in range(ndim):
+                size, extent = sizes[axis], extents[axis]
+                lo, hi = spatial_pads(padding, ndim)[axis]
+                if not any(i > lo and i < size - 1 - hi and 0 <= i + lo < extent
+                           for i in range(size)):
+                    can_use_interior = False
+                    break
+
+        def inverse(i, size, extent, offset):
+            center = i + offset
+            if kind == "reflection":
+                # At the two endpoints the reflected candidate equals the center.
+                return [(offset - i, i > 0), (center, i >= 0),
+                        (offset + 2 * (size - 1) - i, i < size - 1)]
+            # Clamping maps each boundary to a contiguous interval.
+            start = T.max(0, T.if_then_else(i == 0, 0, center))
+            stop = T.min(extent, T.if_then_else(i == size - 1, extent, center + 1))
+            return start, T.max(0, stop - start)
+
+        def candidates(coords):
+            axes = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+            for combination in product(*axes):
+                valid = None
+                for (pos, distinct), extent in zip(combination, extents):
+                    mask = T.And(distinct, T.And(pos >= 0, pos < extent))
+                    valid = mask if valid is None else T.And(valid, mask)
+                yield valid, flat_index([pos for pos, _ in combination], extents)
+
+        def interior(coords):
+            valid = None
+            for i, size, (lo, hi), extent in zip(coords, sizes, spatial_pads(padding, ndim), extents):
+                center = i + lo
+                # Only mirror-free center reads qualify; cropped negative-pad
+                # coordinates must fall back to the explicit candidate loop.
+                mask = T.And(i > lo, i < size - 1 - hi)
+                mask = T.And(mask, T.And(center >= 0, center < extent))
+                valid = mask if valid is None else T.And(valid, mask)
+            return valid
+
+        def body_reflection_interior():
             @T.macro
             def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
                 j = bx * threads + tid
-                if j < n_out:
-                    nc = j // S_in
-                    sp = j % S_in
+                if j < count:
+                    nc = j // src_size
+                    coords = decode_flat(j % src_size, sizes)
                     acc = T.alloc_var("float32")
                     acc = 0.0
-                    for k in T.serial(S_out):
-                        out_coords = decode_flat(k, out_spatial)
-                        mapped = map_coords(out_coords)
-                        if flat_index(mapped, spatial) == sp:
-                            acc = acc + I0[nc * S_out + k]
+                    if interior(coords):
+                        acc = I0[nc * dst_size + flat_index([i + l for i, l in zip(coords, left)], extents)]
+                    else:
+                        for valid, index in candidates(coords):
+                            if valid:
+                                acc = acc + I0[nc * dst_size + index]
                     O0[j] = acc
             return body
 
+        def body_reflection_plain():
+            @T.macro
+            def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                j = bx * threads + tid
+                if j < count:
+                    nc = j // src_size
+                    coords = decode_flat(j % src_size, sizes)
+                    acc = T.alloc_var("float32")
+                    acc = 0.0
+                    for valid, index in candidates(coords):
+                        if valid:
+                            acc = acc + I0[nc * dst_size + index]
+                    O0[j] = acc
+            return body
+
+        def body_replication_hybrid():
+            @T.macro
+            def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                j = bx * threads + tid
+                if j < count:
+                    nc = j // src_size
+                    coords = decode_flat(j % src_size, sizes)
+                    acc = T.alloc_var("float32")
+                    acc = 0.0
+                    ranges = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+                    base = nc * dst_size + flat_index([r[0] for r in ranges], extents)
+                    for z in T.serial(ranges[0][1]):
+                        for y in T.serial(ranges[1][1]):
+                            for x in T.unroll(max_lengths[2]):
+                                if x < ranges[2][1]:
+                                    acc = acc + I0[base + (z * extents[1] + y) * extents[2] + x]
+                    O0[j] = acc
+            return body
+
+        def body_replication_flat():
+            @T.macro
+            def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                j = bx * threads + tid
+                if j < count:
+                    nc = j // src_size
+                    coords = decode_flat(j % src_size, sizes)
+                    acc = T.alloc_var("float32")
+                    acc = 0.0
+                    ranges = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+                    base = nc * dst_size + flat_index([r[0] for r in ranges], extents)
+                    total = ranges[0][1]
+                    if ndim > 1:
+                        total = total * ranges[1][1]
+                    if ndim == 3:
+                        total = total * ranges[2][1]
+                    for k in T.serial(total):
+                        x = k % ranges[-1][1]
+                        if ndim == 1:
+                            acc = acc + I0[base + x]
+                        elif ndim == 2:
+                            y = (k // ranges[1][1]) % ranges[0][1]
+                            acc = acc + I0[base + y * extents[1] + x]
+                        else:
+                            y = (k // ranges[2][1]) % ranges[1][1]
+                            z = k // (ranges[1][1] * ranges[2][1])
+                            acc = acc + I0[base + (z * extents[1] + y) * extents[2] + x]
+                    O0[j] = acc
+            return body
+
+        def body_replication_unrolled():
+            if ndim == 1:
+                @T.macro
+                def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                    j = bx * threads + tid
+                    if j < count:
+                        nc = j // src_size
+                        coords = decode_flat(j % src_size, sizes)
+                        acc = T.alloc_var("float32")
+                        acc = 0.0
+                        ranges = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+                        base = nc * dst_size + flat_index([r[0] for r in ranges], extents)
+                        for x in T.unroll(max_lengths[0]):
+                            if x < ranges[0][1]:
+                                acc = acc + I0[base + x]
+                        O0[j] = acc
+                return body
+            if ndim == 2:
+                @T.macro
+                def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                    j = bx * threads + tid
+                    if j < count:
+                        nc = j // src_size
+                        coords = decode_flat(j % src_size, sizes)
+                        acc = T.alloc_var("float32")
+                        acc = 0.0
+                        ranges = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+                        base = nc * dst_size + flat_index([r[0] for r in ranges], extents)
+                        for y in T.unroll(max_lengths[0]):
+                            if y < ranges[0][1]:
+                                for x in T.unroll(max_lengths[1]):
+                                    if x < ranges[1][1]:
+                                        acc = acc + I0[base + y * extents[1] + x]
+                        O0[j] = acc
+                return body
+            @T.macro
+            def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                j = bx * threads + tid
+                if j < count:
+                    nc = j // src_size
+                    coords = decode_flat(j % src_size, sizes)
+                    acc = T.alloc_var("float32")
+                    acc = 0.0
+                    ranges = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+                    base = nc * dst_size + flat_index([r[0] for r in ranges], extents)
+                    for z in T.unroll(max_lengths[0]):
+                        if z < ranges[0][1]:
+                            for y in T.unroll(max_lengths[1]):
+                                if y < ranges[1][1]:
+                                    for x in T.unroll(max_lengths[2]):
+                                        if x < ranges[2][1]:
+                                            acc = acc + I0[base + (z * extents[1] + y) * extents[2] + x]
+                    O0[j] = acc
+            return body
+
+        def body_replication_dynamic():
+            if ndim == 1:
+                @T.macro
+                def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                    j = bx * threads + tid
+                    if j < count:
+                        nc = j // src_size
+                        coords = decode_flat(j % src_size, sizes)
+                        acc = T.alloc_var("float32")
+                        acc = 0.0
+                        ranges = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+                        base = nc * dst_size + flat_index([r[0] for r in ranges], extents)
+                        for x in T.serial(ranges[0][1]):
+                            acc = acc + I0[base + x]
+                        O0[j] = acc
+                return body
+            if ndim == 2:
+                @T.macro
+                def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                    j = bx * threads + tid
+                    if j < count:
+                        nc = j // src_size
+                        coords = decode_flat(j % src_size, sizes)
+                        acc = T.alloc_var("float32")
+                        acc = 0.0
+                        ranges = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+                        base = nc * dst_size + flat_index([r[0] for r in ranges], extents)
+                        for y in T.serial(ranges[0][1]):
+                            for x in T.serial(ranges[1][1]):
+                                acc = acc + I0[base + y * extents[1] + x]
+                        O0[j] = acc
+                return body
+            @T.macro
+            def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
+                j = bx * threads + tid
+                if j < count:
+                    nc = j // src_size
+                    coords = decode_flat(j % src_size, sizes)
+                    acc = T.alloc_var("float32")
+                    acc = 0.0
+                    ranges = [inverse(i, s, e, l) for i, s, e, l in zip(coords, sizes, extents, left)]
+                    base = nc * dst_size + flat_index([r[0] for r in ranges], extents)
+                    for z in T.serial(ranges[0][1]):
+                        for y in T.serial(ranges[1][1]):
+                            for x in T.serial(ranges[2][1]):
+                                acc = acc + I0[base + (z * extents[1] + y) * extents[2] + x]
+                    O0[j] = acc
+            return body
+
+        def factory():
+            if kind == "reflection":
+                if can_use_interior:
+                    return body_reflection_interior()
+                return body_reflection_plain()
+            if backend == "cann":
+                # CANN lowering rejects nested loops with dynamic bounds.
+                return body_replication_flat()
+            if static_unroll and ndim <= 2:
+                return body_replication_unrolled()
+            if ndim == 3:
+                return body_replication_hybrid()
+            return body_replication_dynamic()
+
         return make_flat_plan(
-            input_specs=[(prod(out_shape), "float32")],
-            out_specs=[(input_shape, torch.float32, "float32")],
+            input_specs=[(prod(target), "float32")],
+            out_specs=[(shape, torch.float32, "float32")],
             macro_factory=factory,
-            work=n_out,
+            work=count,
             threads=threads,
             input_getters=[lambda inp: inp["grad_output"]],
         )
-
     return register_flat_op(name=name, config=cfg, make_inputs=make_inputs, reference=reference, build_plan=build_plan)
 
 

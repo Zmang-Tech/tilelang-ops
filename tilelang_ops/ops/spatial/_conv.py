@@ -133,7 +133,7 @@ def _register_conv_like(name, cfg):
         )
 
     config = dict(cfg)
-    return register_flat_op(
+    case = register_flat_op(
         name=name,
         config=config,
         make_inputs=make_inputs,
@@ -141,6 +141,30 @@ def _register_conv_like(name, cfg):
         build_plan=build_plan,
         notes="2D convolution (dense, stride/padding/dilation/groups supported; bias required)",
     )
+    if name in ("conv2d", "convolution"):
+        from ...common import normalize_backend
+        from .tuned_conv import build_tuned_conv_prim, run_tuned_conv
+
+        base_impl = case.impl
+        base_build = case.build_kernels
+
+        def build_kernels(cfg, backend):
+            if normalize_backend(backend) == "cuda":
+                prim = build_tuned_conv_prim(cfg, _conv_params(cfg))
+                if prim is not None:
+                    return [prim]
+            return base_build(cfg, backend)
+
+        def impl(inputs, cfg, backend):
+            if normalize_backend(backend) == "cuda":
+                res = run_tuned_conv(inputs, cfg, _conv_params(cfg))
+                if res is not None:
+                    return res
+            return base_impl(inputs, cfg, backend)
+
+        case.build_kernels = build_kernels
+        case.impl = impl
+    return case
 
 
 CONV2D_CFG = {

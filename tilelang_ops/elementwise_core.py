@@ -10,6 +10,7 @@ import torch
 from .common import (
     broadcast_input_layout,
     broadcast_shapes,
+    compile_prim_func,
     config_key,
     contiguous_strides,
     flatten_tensor,
@@ -27,6 +28,22 @@ from .flat import (
     run_flat_kernel,
 )
 from .registry import OpCase, register
+from .tuned_elementwise import build_vectorized_prim_func, plan_vector
+
+_VECTOR_PRIM_CACHE: dict[str, Any] = {}
+
+
+def _buffers_aligned(buffers, plan, arity: int, num_outputs: int, inplace: bool) -> bool:
+    """Check that every buffer touched by a vectorized kernel is 16-byte aligned."""
+    align = plan.alignment
+    for i in range(arity):
+        if buffers[i].data_ptr() % align != 0:
+            return False
+    if not inplace:
+        for j in range(num_outputs):
+            if buffers[8 + j].data_ptr() % align != 0:
+                return False
+    return True
 
 
 def _aten(op: str, overload: Optional[str], *args, **kwargs):
@@ -168,6 +185,7 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
     out_dtypes = tuple(torch_dtype_of(d) for d in out_dtype_names)
     out_dtype = out_dtypes[0]
     in_names = tuple(spec.input_names[: spec.arity])
+    arity = spec.arity
     gens = tuple(spec.gens) + ("normal",) * max(0, spec.arity - len(spec.gens))
     gen_kwargs = tuple(spec.gen_kwargs) + ({},) * max(0, spec.arity - len(spec.gen_kwargs))
     n_in = prod(out_shape)
@@ -257,13 +275,43 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
             out_slots = [Slot(n, tl_out_dtypes[j]) for j in range(num_outputs)]
         return make_slots(in_slots, out_slots)
 
+    def _vector_plan(cfg: dict[str, Any]):
+        """Return a vectorization plan for contiguous equal-shaped operands."""
+        if not (1 <= arity <= 4) or not (1 <= num_outputs <= 2):
+            return None
+        if spec.inplace and spec.multi_output:
+            return None
+        oshape = tuple(int(d) for d in cfg["out_shape"])
+        for s in cfg["in_shapes"]:
+            if tuple(int(d) for d in s) != oshape:
+                return None
+        store_dtypes = tl_in_dtypes[:1] if spec.inplace else tl_out_dtypes[:num_outputs]
+        return plan_vector(prod(oshape), tuple(tl_in_dtypes[:arity]) + tuple(store_dtypes))
+
+    def _vector_prim(cfg: dict[str, Any], plan, slots):
+        return build_vectorized_prim_func(
+            plan=plan,
+            slots=slots,
+            arity=arity,
+            inplace=spec.inplace,
+            multi_output=spec.multi_output,
+            num_outputs=num_outputs,
+            in_tl_dtypes=tl_in_dtypes,
+            out_tl_dtypes=tl_out_dtypes,
+            formula=spec.formula(cfg),
+        )
+
     def build_kernels(cfg: dict[str, Any], backend: str):
         backend = normalize_backend(backend)
         oshape = tuple(int(d) for d in cfg["out_shape"])
         n = prod(oshape)
         thr = int(cfg.get("threads", threads))
-        grid = max(1, (n + thr - 1) // thr)
         slots = _slots_for(oshape, cfg)
+        if backend == "cuda":
+            plan = _vector_plan(cfg)
+            if plan is not None:
+                return [_vector_prim(cfg, plan, slots)]
+        grid = max(1, (n + thr - 1) // thr)
         return [build_flat_prim_func(backend, slots, _macro_factory(cfg), grid, thr)]
 
     def impl(inputs: dict[str, Any], cfg: dict[str, Any], backend: str):
@@ -276,14 +324,24 @@ def build_elementwise_case(spec: ElementwiseSpec) -> OpCase:
             return tuple(torch.empty(oshape, dtype=out_dtypes[j], device=inputs[in_names[0]].device) for j in range(num_outputs)) if num_outputs > 1 else torch.empty(oshape, dtype=out_dtype, device=inputs[in_names[0]].device)
         device = inputs[in_names[0]].device
         thr = int(cfg.get("threads", threads))
-        grid = max(1, (n + thr - 1) // thr)
         slots = _slots_for(oshape, cfg)
         buffers = [alloc_slot_tensor(s, device) for s in slots]
         self_t = inputs[in_names[0]]
         for i, name in enumerate(in_names):
             buffers[i] = flatten_tensor(inputs[name])
         key = config_key(cfg) + "|" + spec.name + "|" + backend
-        run_flat_kernel(spec.name, backend, key, slots, lambda: _macro_factory(cfg), grid, thr, buffers)
+        plan = _vector_plan(cfg) if backend == "cuda" else None
+        if plan is not None and _buffers_aligned(buffers, plan, arity, num_outputs, spec.inplace):
+            vkey = key + "|vec"
+            prim = _VECTOR_PRIM_CACHE.get(vkey)
+            if prim is None:
+                prim = _vector_prim(cfg, plan, slots)
+                _VECTOR_PRIM_CACHE[vkey] = prim
+            kernel = compile_prim_func(spec.name, vkey, prim, backend)
+            kernel(*buffers)
+        else:
+            grid = max(1, (n + thr - 1) // thr)
+            run_flat_kernel(spec.name, backend, key + "|scalar", slots, lambda: _macro_factory(cfg), grid, thr, buffers)
         if spec.inplace:
             if not self_t.is_contiguous():
                 res = unflatten_tensor(buffers[0], tuple(self_t.shape), self_t.dtype)

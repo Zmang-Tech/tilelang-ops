@@ -191,6 +191,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("sum", "dim_IntList", inputs["self"], [1], False),
     lambda c: _reduce1_macro(c, "float32", 0.0, _upd_add, _ident),
+    fast={"kind": "sum"},
     notes="Canonical dim_IntList overload: sum over dim=1 keepdim=False.",
 )
 
@@ -202,6 +203,7 @@ register_flat_op(
     lambda c: _reduce1_macro(
         c, "float32", 0.0, _upd_add, lambda acc, R: acc / float(R)
     ),
+    fast={"kind": "mean"},
     notes="Default full-reduction overload (dim=None) returning a 0-d tensor.",
 )
 
@@ -213,6 +215,7 @@ register_flat_op(
     },
     lambda inputs, cfg: aten("prod", None, inputs["self"]),
     lambda c: _reduce1_macro(c, "float32", 1.0, _upd_mul, _ident),
+    fast={"kind": "prod"},
     notes="Default full-reduction overload; inputs in [0.5, 1.5) keep the product modest.",
 )
 
@@ -222,6 +225,7 @@ register_flat_op(
     lambda device, cfg: {"self": _make_nan_input(device, cfg)},
     lambda inputs, cfg: aten("nansum", None, inputs["self"], None, False),
     lambda c: _reduce1_macro(c, "float32", 0.0, _upd_nansum, _ident),
+    fast={"kind": "nansum"},
     notes="Full reduction (dim=None, keepdim=False) with NaNs in the input; NaNs are skipped.",
 )
 
@@ -233,6 +237,7 @@ register_flat_op(
     lambda c: _reduce1_macro(
         c, "int32", 0, _upd_count_nz, lambda acc, R: T.cast(acc, "int64")
     ),
+    fast={"kind": "count_nonzero"},
     notes="Canonical dim_IntList overload (dim=[1]); input contains ~38% exact zeros.",
 )
 
@@ -247,6 +252,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("amax", None, inputs["self"], [1], False),
     lambda c: _reduce1_macro(c, "float32", -FLOAT32_MAX, _upd_max, _ident),
+    fast={"kind": "amax"},
     notes="Canonical overload with dim=[1], keepdim=False.",
 )
 
@@ -256,6 +262,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("amin", None, inputs["self"], [1], False),
     lambda c: _reduce1_macro(c, "float32", FLOAT32_MAX, _upd_min, _ident),
+    fast={"kind": "amin"},
     notes="Canonical overload with dim=[1], keepdim=False.",
 )
 
@@ -298,6 +305,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("aminmax", None, inputs["self"]),
     _aminmax_macro,
+    fast={"kind": "aminmax"},
     notes="Default full reduction (dim=None) returning (min, max) as two 0-d tensors.",
 )
 
@@ -347,6 +355,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("argmax", None, inputs["self"], 1, False),
     lambda c: _arg_macro(c, True, False),
+    fast={"kind": "argmax"},
     notes="dim=1 keepdim=False; continuous random input avoids ties (first index on ties).",
 )
 
@@ -356,6 +365,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("argmin", None, inputs["self"], 1, False),
     lambda c: _arg_macro(c, False, False),
+    fast={"kind": "argmin"},
     notes="dim=1 keepdim=False; continuous random input avoids ties (first index on ties).",
 )
 
@@ -371,6 +381,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("max", "dim", inputs["self"], 1, False),
     lambda c: _arg_macro(c, True, True),
+    fast={"kind": "max"},
     notes="Canonical max.dim variant: dim=1 keepdim=False returning (values, indices).",
 )
 
@@ -386,6 +397,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("min", "dim", inputs["self"], 1, False),
     lambda c: _arg_macro(c, False, True),
+    fast={"kind": "min"},
     notes="Canonical min.dim variant: dim=1 keepdim=False returning (values, indices).",
 )
 
@@ -427,6 +439,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("logsumexp", None, inputs["self"], [1], False),
     _logsumexp_macro,
+    fast={"kind": "logsumexp"},
     notes="dim=[1] keepdim=False; numerically stable two-pass max + sum-exp.",
 )
 
@@ -443,6 +456,7 @@ register_flat_op(
         "linalg_vector_norm", None, inputs["self"], 2.0, None, False, dtype=None
     ),
     _norm_macro,
+    fast={"kind": "norm", "p_key": "ord"},
     notes="Default canonical case: ord=2, dim=None (full vector norm), keepdim=False.",
 )
 
@@ -452,6 +466,7 @@ register_flat_op(
     lambda device, cfg: {"self": _randn(device, cfg["shape"])},
     lambda inputs, cfg: aten("norm", "Scalar", inputs["self"], 2.0),
     _norm_macro,
+    fast={"kind": "norm", "p_key": "p"},
     notes="Canonical norm.Scalar overload (p=2) full reduction over all dims.",
 )
 
@@ -510,6 +525,7 @@ for _name, _kind in (("std", "std"), ("var", "var")):
         lambda device, cfg: {"self": _randn(device, cfg["shape"])},
         (lambda nm: lambda inputs, cfg: aten(nm, None, inputs["self"], True))(_name),
         (lambda kd: lambda c: _stats_macro(c, kd))(_kind),
+        fast={"kind": _kind},
         notes="Default full-reduction overload with unbiased=True (correction=1).",
     )
 
@@ -527,6 +543,7 @@ for _name, _kind in (("std_mean", "std_mean"), ("var_mean", "var_mean")):
         lambda device, cfg: {"self": _randn(device, cfg["shape"])},
         (lambda nm: lambda inputs, cfg: aten(nm, None, inputs["self"], True))(_name),
         (lambda kd: lambda c: _stats_macro(c, kd))(_kind),
+        fast={"kind": _kind},
         notes="Default full-reduction overload with unbiased=True returning (std/var, mean).",
     )
 

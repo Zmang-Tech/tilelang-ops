@@ -47,9 +47,15 @@ def make_case(
     inplace: bool = False,
     cann_mode: str = "kernel",
     notes: str = "",
+    cuda_impl: Callable | None = None,
+    cuda_build_kernels: Callable | None = None,
 ) -> OpCase:
     def build_kernels(cfg: dict[str, Any], backend: str):
         backend = normalize_backend(backend)
+        if backend == "cuda" and cuda_build_kernels is not None:
+            tuned = cuda_build_kernels(cfg)
+            if tuned is not None:
+                return tuned
         in_slots, out_slots = slots_fn(cfg)
         slots = make_slots(in_slots, out_slots)
         grid, threads = grid_threads_fn(cfg)
@@ -57,6 +63,10 @@ def make_case(
 
     def impl(inputs: dict[str, Any], cfg: dict[str, Any], backend: str):
         backend = normalize_backend(backend)
+        if backend == "cuda" and cuda_impl is not None and not inplace:
+            tuned = cuda_impl(inputs, cfg)
+            if tuned is not None:
+                return tuned
         in_slots, out_slots = slots_fn(cfg)
         slots = make_slots(in_slots, out_slots)
         grid, threads = grid_threads_fn(cfg)

@@ -87,6 +87,9 @@ def _build_int_kernel(op_name, mode, cfg, backend, inplace):
     return build_flat_prim_func(backend, slots, body, grid, threads), slots, out_shape, n, threads
 
 
+_INT_KERNEL_CACHE = {}
+
+
 def _make_case(op_name, mode):
     inplace = op_name.endswith("_")
     shapes = [[4, 8, 8], [1, 8, 1]]
@@ -110,7 +113,15 @@ def _make_case(op_name, mode):
         return [prim]
 
     def impl(inputs, c, backend):
-        prim, slots, out_shape, n, threads = _build_int_kernel(op_name, mode, c, backend, inplace)
+        cache_key = (
+            op_name, mode, tuple(tuple(int(d) for d in s) for s in shapes), int(c["threads"]),
+            normalize_backend(backend), inplace,
+        )
+        cached = _INT_KERNEL_CACHE.get(cache_key)
+        if cached is None:
+            cached = _build_int_kernel(op_name, mode, c, backend, inplace)
+            _INT_KERNEL_CACHE[cache_key] = cached
+        prim, slots, out_shape, n, threads = cached
         device = inputs["self"].device
         buffers = [alloc_slot_tensor(s, device) for s in slots]
         buffers[0] = flatten_tensor(inputs["self"])

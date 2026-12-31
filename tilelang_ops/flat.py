@@ -115,6 +115,13 @@ def build_flat_prim_func(
     return main
 
 
+# Built PrimFuncs are cached on the host side as well: macro_factory() constructs a
+# fresh TIR PrimFunc on every call, which costs milliseconds of Python/TIR overhead
+# even though the compiled kernel is cached.  Reusing the PrimFunc keeps repeated
+# eager calls fast (important for graph-incompatible / wall-clock workloads).
+_PRIM_CACHE: dict[tuple[str, str, str], Any] = {}
+
+
 def run_flat_kernel(
     op_name: str,
     backend: str,
@@ -129,7 +136,11 @@ def run_flat_kernel(
     if len(buffers) != TOTAL_SLOTS:
         raise ValueError(f"expected {TOTAL_SLOTS} buffers, got {len(buffers)}")
     backend = normalize_backend(backend)
-    prim = build_flat_prim_func(backend, slots, macro_factory(), grid, threads)
+    cache_key = (backend, op_name, key)
+    prim = _PRIM_CACHE.get(cache_key)
+    if prim is None:
+        prim = build_flat_prim_func(backend, slots, macro_factory(), grid, threads)
+        _PRIM_CACHE[cache_key] = prim
     kernel = compile_prim_func(op_name, key, prim, backend)
     kernel(*buffers)
 

@@ -430,7 +430,7 @@ def _cat_build(cfg):
     return descs, run
 
 
-register_indexing_case(
+_cat_case = register_indexing_case(
     "cat",
     _CAT_CFG,
     _make_multi_tensor_inputs(_CAT_CFG),
@@ -438,6 +438,30 @@ register_indexing_case(
     _cat_build,
     notes="test: shapes [[2,3],[2,1],[2,2]], dim=1",
 )
+from ...common import normalize_backend as _norm_backend
+from .tuned_cat import build_tuned_cat_prim as _cat_tuned_prim, run_tuned_cat as _cat_tuned_run
+_cat_base_build = _cat_case.build_kernels
+_cat_base_impl = _cat_case.impl
+
+
+def _cat_build_kernels(cfg, backend):
+    if _norm_backend(backend) == "cuda":
+        prim = _cat_tuned_prim(cfg)
+        if prim is not None:
+            return [prim]
+    return _cat_base_build(cfg, backend)
+
+
+def _cat_impl(inputs, cfg, backend):
+    if _norm_backend(backend) == "cuda":
+        out = _cat_tuned_run(inputs, cfg)
+        if out is not None:
+            return out
+    return _cat_base_impl(inputs, cfg, backend)
+
+
+_cat_case.build_kernels = _cat_build_kernels
+_cat_case.impl = _cat_impl
 
 # stack: aten::stack(Tensor[] tensors, int dim=0)
 _STACK_CFG = {"tensor_shapes": [[2, 3], [2, 3]], "dim": 1, "dtype": "float32"}

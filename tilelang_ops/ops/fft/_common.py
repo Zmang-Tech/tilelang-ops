@@ -1,9 +1,12 @@
-"""Shared implementation for FFT operators: direct TileLang DFT kernels, shifts and STFT/ISTFT.
+"""Shared implementation for FFT operators: direct DFT fallback/macros, shifts and STFT/ISTFT.
 
-All transforms are implemented as direct discrete Fourier transforms inside TileLang
-macros over flat float buffers (complex values use the interleaved real/imag view).
-The transforms are small (N in 4..16, total sizes <= 64), so a direct DFT is both
-accurate and fast enough while lowering cleanly to both CUDA and AscendC.
+Power-of-two one-dimensional complex transforms (fft/ifft along the last dim,
+complex64) take the optimised CUDA radix-FFT path in _fast.py: warp-shuffle FFT
+for N <= 128 and fused shared-memory Stockham radix-4/8 FFT for N = 256..1024.
+Every other transform (multi-dimensional, real-valued, non-power-of-two lengths,
+complex128 and the whole CANN backend) falls back to the direct discrete Fourier
+transform implemented here inside TileLang macros over flat float buffers
+(complex values use the interleaved real/imag view).
 
 Unified conventions (verified against PyTorch 2.11):
   * fft/fft2/fftn, rfft*, hfft*  use forward-like normalisation:
@@ -26,6 +29,7 @@ from tilelang_ops.common import (
     config_key,
     contiguous_strides,
     flatten_tensor,
+    normalize_backend,
     prod,
     torch_dtype_of,
     triton_tl_dtype,
@@ -39,6 +43,8 @@ from tilelang_ops.flat import (
     run_flat_kernel,
 )
 from tilelang_ops.registry import OpCase, register
+
+from ._fast import build_fast_prim, fast_plan, run_fast
 
 GROUP = "fft"
 THREADS = 64
@@ -382,6 +388,10 @@ def _register_transform(name, kind, config, *, notes=""):
 
     def build_kernels(cfg, backend):
         spec = _spec(cfg)
+        if normalize_backend(backend) == "cuda":
+            plan = fast_plan(spec)
+            if plan is not None:
+                return [build_fast_prim(plan)]
         slots = slots_for(
             [(spec["in_storage"], spec["work"])], [(spec["out_storage"], spec["work"])]
         )
@@ -395,6 +405,11 @@ def _register_transform(name, kind, config, *, notes=""):
     def impl(inputs, cfg, backend):
         spec = _spec(cfg)
         self_t = inputs["self"]
+        backend_norm = normalize_backend(backend)
+        if backend_norm == "cuda":
+            plan = fast_plan(spec)
+            if plan is not None:
+                return run_fast(name, cfg, plan, self_t)
         slots = slots_for(
             [(spec["in_storage"], spec["work"])], [(spec["out_storage"], spec["work"])]
         )

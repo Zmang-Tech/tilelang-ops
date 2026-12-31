@@ -15,6 +15,8 @@ import tilelang.language as T
 
 from tilelang_ops.common import (
     ceildiv,
+    compile_prim_func,
+    config_key,
     flatten_tensor,
     normalize_backend,
     prod,
@@ -54,6 +56,173 @@ def _ln_dims(c):
     rows = total // d
     mean_shape = shape[: len(shape) - len(nshape)] + (1,) * len(nshape)
     return shape, nshape, d, rows, total, mean_shape
+
+
+# ---------------------------------------------------------------------------
+# CUDA fast path for layer norm forward: one fused kernel, one warp per row.
+# Statistics (mean / rstd) and the affine write-back happen in a single launch
+# with vectorized loads and warp-shuffle reductions; CANN keeps the generic
+# two-kernel flat plan below.
+# ---------------------------------------------------------------------------
+
+_LN_FAST_CACHE_LIMIT = 1024
+_LN_FAST_PLAN_CACHE = {}
+
+
+def _ln_fast_prim_cached(rows, d, vec, threads, eps):
+    chunks = d // vec
+    per_lane = ceildiv(chunks, 32)
+    warps = threads // 32
+    grid = ceildiv(rows, warps)
+
+    @T.prim_func
+    def main(
+        I0: T.Tensor((rows * d,), "float32"),
+        W: T.Tensor((d,), "float32"),
+        B: T.Tensor((d,), "float32"),
+        O0: T.Tensor((rows * d,), "float32"),
+        O1: T.Tensor((rows,), "float32"),
+        O2: T.Tensor((rows,), "float32"),
+    ):
+        with T.Kernel(grid, threads=threads) as bx:
+            for tid in T.Parallel(threads):
+                lane = tid % 32
+                wid = tid // 32
+                row = bx * warps + wid
+                cache = T.alloc_local((per_lane, vec), "float32")
+                wbuf = T.alloc_local((vec,), "float32")
+                bbuf = T.alloc_local((vec,), "float32")
+                obuf = T.alloc_local((vec,), "float32")
+                if row < rows:
+                    acc = T.alloc_var("float32")
+                    acc = 0.0
+                    for k in T.serial(per_lane):
+                        c = lane + k * 32
+                        if c < chunks:
+                            for v in T.vectorized(vec):
+                                cache[k, v] = I0[row * d + c * vec + v]
+                            for v in T.serial(vec):
+                                acc = acc + cache[k, v]
+                    mean = T.alloc_var("float32")
+                    mean = T.warp_reduce_sum(acc) / float(d)
+                    ss = T.alloc_var("float32")
+                    ss = 0.0
+                    for k in T.serial(per_lane):
+                        c = lane + k * 32
+                        if c < chunks:
+                            for v in T.serial(vec):
+                                diff = cache[k, v] - mean
+                                ss = ss + diff * diff
+                    rstd = T.alloc_var("float32")
+                    rstd = T.rsqrt(T.warp_reduce_sum(ss) / float(d) + eps)
+                    if lane == 0:
+                        O1[row] = mean
+                        O2[row] = rstd
+                    for k in T.serial(per_lane):
+                        c = lane + k * 32
+                        if c < chunks:
+                            for v in T.vectorized(vec):
+                                wbuf[v] = W[c * vec + v]
+                            for v in T.vectorized(vec):
+                                bbuf[v] = B[c * vec + v]
+                            for v in T.serial(vec):
+                                obuf[v] = (cache[k, v] - mean) * rstd * wbuf[v] + bbuf[v]
+                            for v in T.vectorized(vec):
+                                O0[row * d + c * vec + v] = obuf[v]
+
+    return main
+
+
+def _ln_fast_prim_reread(rows, d, vec, threads, eps):
+    chunks = d // vec
+    per_lane = ceildiv(chunks, 32)
+    warps = threads // 32
+    grid = ceildiv(rows, warps)
+
+    @T.prim_func
+    def main(
+        I0: T.Tensor((rows * d,), "float32"),
+        W: T.Tensor((d,), "float32"),
+        B: T.Tensor((d,), "float32"),
+        O0: T.Tensor((rows * d,), "float32"),
+        O1: T.Tensor((rows,), "float32"),
+        O2: T.Tensor((rows,), "float32"),
+    ):
+        with T.Kernel(grid, threads=threads) as bx:
+            for tid in T.Parallel(threads):
+                lane = tid % 32
+                wid = tid // 32
+                row = bx * warps + wid
+                buf = T.alloc_local((vec,), "float32")
+                wbuf = T.alloc_local((vec,), "float32")
+                bbuf = T.alloc_local((vec,), "float32")
+                obuf = T.alloc_local((vec,), "float32")
+                if row < rows:
+                    acc = T.alloc_var("float32")
+                    acc = 0.0
+                    for k in T.serial(per_lane):
+                        c = lane + k * 32
+                        if c < chunks:
+                            for v in T.vectorized(vec):
+                                buf[v] = I0[row * d + c * vec + v]
+                            for v in T.serial(vec):
+                                acc = acc + buf[v]
+                    mean = T.alloc_var("float32")
+                    mean = T.warp_reduce_sum(acc) / float(d)
+                    ss = T.alloc_var("float32")
+                    ss = 0.0
+                    for k in T.serial(per_lane):
+                        c = lane + k * 32
+                        if c < chunks:
+                            for v in T.vectorized(vec):
+                                buf[v] = I0[row * d + c * vec + v]
+                            for v in T.serial(vec):
+                                diff = buf[v] - mean
+                                ss = ss + diff * diff
+                    rstd = T.alloc_var("float32")
+                    rstd = T.rsqrt(T.warp_reduce_sum(ss) / float(d) + eps)
+                    if lane == 0:
+                        O1[row] = mean
+                        O2[row] = rstd
+                    for k in T.serial(per_lane):
+                        c = lane + k * 32
+                        if c < chunks:
+                            for v in T.vectorized(vec):
+                                buf[v] = I0[row * d + c * vec + v]
+                            for v in T.vectorized(vec):
+                                wbuf[v] = W[c * vec + v]
+                            for v in T.vectorized(vec):
+                                bbuf[v] = B[c * vec + v]
+                            for v in T.serial(vec):
+                                obuf[v] = (buf[v] - mean) * rstd * wbuf[v] + bbuf[v]
+                            for v in T.vectorized(vec):
+                                O0[row * d + c * vec + v] = obuf[v]
+
+    return main
+
+
+def _ln_fast_plan(c):
+    key = config_key(c)
+    if key in _LN_FAST_PLAN_CACHE:
+        return _LN_FAST_PLAN_CACHE[key]
+    _, _, d, rows, _, _ = _ln_dims(c)
+    plan = None
+    if d > 0 and rows > 0:
+        eps = float(c["eps"])
+        vec = 4 if d % 4 == 0 else (2 if d % 2 == 0 else 1)
+        if rows < 256:
+            threads = 128
+        elif rows < 1024:
+            threads = 256
+        else:
+            threads = 64
+        if d <= _LN_FAST_CACHE_LIMIT:
+            prim = _ln_fast_prim_cached(rows, d, vec, threads, eps)
+        else:
+            prim = _ln_fast_prim_reread(rows, d, vec, threads, eps)
+        plan = {"prim": prim, "rows": rows, "d": d}
+    _LN_FAST_PLAN_CACHE[key] = plan
+    return plan
 
 
 def _ln_fwd_plan(c):
@@ -129,14 +298,37 @@ def _ln_ref(inputs, c):
 
 def _ln_fwd_build(c, backend):
     backend = normalize_backend(backend)
+    if backend == "cuda":
+        plan = _ln_fast_plan(c)
+        if plan is not None:
+            return [plan["prim"]]
     return [plan_prim(backend, k) for k in _ln_fwd_plan(c)]
 
 
 def _ln_fwd_impl(inputs, c, backend):
     backend = normalize_backend(backend)
-    plan = _ln_fwd_plan(c)
     device = inputs["input"].device
     shape, nshape, d, rows, total, mean_shape = _ln_dims(c)
+
+    if backend == "cuda":
+        fast = _ln_fast_plan(c)
+        if fast is not None:
+            x = flatten_tensor(inputs["input"])
+            w = flatten_tensor(inputs["weight"])
+            b = flatten_tensor(inputs["bias"])
+            out = torch.empty(total, dtype=torch.float32, device=device)
+            mean_buf = torch.empty(rows, dtype=torch.float32, device=device)
+            rstd_buf = torch.empty(rows, dtype=torch.float32, device=device)
+            key = config_key(c) + "|native_layer_norm|lnfast|cuda"
+            kernel = compile_prim_func("native_layer_norm", key, fast["prim"], "cuda")
+            kernel(x, w, b, out, mean_buf, rstd_buf)
+            return (
+                unflatten_tensor(out, shape, torch.float32),
+                mean_buf.reshape(mean_shape).to(torch.float32),
+                rstd_buf.reshape(mean_shape).to(torch.float32),
+            )
+
+    plan = _ln_fwd_plan(c)
 
     def bind(i, results):
         if i == 0:

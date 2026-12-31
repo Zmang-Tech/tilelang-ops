@@ -78,12 +78,22 @@ def _grid(n, thr):
     return max(1, (int(n) + int(thr) - 1) // int(thr))
 
 
+_VALUE_TENSOR_CACHE = {}
+
+
 def _value_tensor(inputs, cfg):
     v = inputs.get("value", cfg.get("value", 0.0))
     device = inputs["self"].device
     if isinstance(v, torch.Tensor):
         return v.reshape(-1)[:1].contiguous()
-    return torch.tensor([float(v)], dtype=torch_of(cfg["dtype"]), device=device)
+    # Cache the 1-element value tensor: creating it with torch.tensor(...) inside
+    # every call performs a host-to-device copy, which CUDA graph capture rejects.
+    key = (str(device), cfg["dtype"], float(v))
+    t = _VALUE_TENSOR_CACHE.get(key)
+    if t is None:
+        t = torch.tensor([float(v)], dtype=torch_of(cfg["dtype"]), device=device)
+        _VALUE_TENSOR_CACHE[key] = t
+    return t
 
 
 # ---------------------------------------------------------------------------

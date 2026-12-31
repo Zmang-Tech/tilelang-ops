@@ -10,6 +10,16 @@ import tilelang.language as T
 from ...common import broadcast_shapes, ceildiv, contiguous_strides, flatten_tensor, prod, unflatten_tensor
 from ...flat import Slot
 from ._core import deterministic_complex, deterministic_tensor, make_case
+from .tuned_gemm import (
+    cuda_build_kernels_addmm,
+    cuda_build_kernels_bmm,
+    cuda_build_kernels_matmul,
+    cuda_build_kernels_mm,
+    cuda_impl_addmm,
+    cuda_impl_bmm,
+    cuda_impl_matmul,
+    cuda_impl_mm,
+)
 
 THREADS = 64
 
@@ -60,7 +70,8 @@ def _register_mm():
     def unpack_outputs(out_bufs, c, inputs):
         return unflatten_tensor(out_bufs[0], (c["m"], c["n"]), torch.float32)
 
-    make_case("mm", "matmul", cfg, make_inputs, reference, slots_fn, macro_fn, grid_threads_fn, pack_inputs, unpack_outputs)
+    make_case("mm", "matmul", cfg, make_inputs, reference, slots_fn, macro_fn, grid_threads_fn, pack_inputs, unpack_outputs,
+              cuda_impl=cuda_impl_mm, cuda_build_kernels=cuda_build_kernels_mm)
 
 
 # ---------------------------------------------------------------------------
@@ -112,7 +123,8 @@ def _register_bmm():
     def unpack_outputs(out_bufs, c, inputs):
         return unflatten_tensor(out_bufs[0], (c["b"], c["m"], c["n"]), torch.float32)
 
-    make_case("bmm", "matmul", cfg, make_inputs, reference, slots_fn, macro_fn, grid_threads_fn, pack_inputs, unpack_outputs)
+    make_case("bmm", "matmul", cfg, make_inputs, reference, slots_fn, macro_fn, grid_threads_fn, pack_inputs, unpack_outputs,
+              cuda_impl=cuda_impl_bmm, cuda_build_kernels=cuda_build_kernels_bmm)
 
 
 # ---------------------------------------------------------------------------
@@ -256,7 +268,8 @@ def _register_matmul():
         out_shape = _matmul_layout(c)[-1]
         return unflatten_tensor(out_bufs[0], out_shape, torch.float32)
 
-    make_case("matmul", "matmul", cfg, make_inputs, reference, slots_fn, macro_fn, grid_threads_fn, pack_inputs, unpack_outputs)
+    make_case("matmul", "matmul", cfg, make_inputs, reference, slots_fn, macro_fn, grid_threads_fn, pack_inputs, unpack_outputs,
+              cuda_impl=cuda_impl_matmul, cuda_build_kernels=cuda_build_kernels_matmul)
 
 
 # ---------------------------------------------------------------------------
@@ -487,7 +500,9 @@ def _register_addmm(name, inplace):
     def unpack_outputs(out_bufs, c, inputs):
         return unflatten_tensor(out_bufs[0], (c["m"], c["n"]), torch.float32)
 
-    make_case(name, "matmul", cfg, make_inputs, reference, slots_fn, macro_fn, grid_threads_fn, pack_inputs, unpack_outputs, inplace=inplace)
+    make_case(name, "matmul", cfg, make_inputs, reference, slots_fn, macro_fn, grid_threads_fn, pack_inputs, unpack_outputs, inplace=inplace,
+              cuda_impl=(None if inplace else cuda_impl_addmm),
+              cuda_build_kernels=(None if inplace else cuda_build_kernels_addmm))
 
 
 # ---------------------------------------------------------------------------

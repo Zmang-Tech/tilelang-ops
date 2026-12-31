@@ -19,6 +19,7 @@ from ...flat import (
     run_flat_kernel,
 )
 from ...registry import OpCase, register
+from .fast_reduce import get_fast_plan, run_fast_plan
 
 GROUP = "reduction"
 
@@ -212,8 +213,14 @@ def register_flat_op(
     notes="",
     cann_mode="kernel",
     assemble=assemble_outputs,
+    fast=None,
 ):
-    """Register one reduction operator backed by a single flat TileLang kernel."""
+    """Register one reduction operator backed by a single flat TileLang kernel.
+
+    ``fast`` optionally carries a spec dict (see ``fast_reduce``) that enables
+    a CUDA-only warp-parallel row-reduction kernel when the reduction dims form
+    a contiguous suffix; CANN always keeps the generic flat macro.
+    """
 
     def _grid_threads(cfg):
         thr = int(cfg.get("threads", 32))
@@ -225,12 +232,20 @@ def register_flat_op(
 
     def build_kernels(cfg, backend):
         backend = normalize_backend(backend)
+        if backend == "cuda" and fast is not None:
+            plan = get_fast_plan(name, cfg, fast)
+            if plan is not None:
+                return list(plan["prims"])
         grid, thr = _grid_threads(cfg)
         slots = _slots(cfg)
         return [build_flat_prim_func(backend, slots, macro_factory(cfg), grid, thr)]
 
     def impl(inputs, cfg, backend):
         backend = normalize_backend(backend)
+        if backend == "cuda" and fast is not None and not inplace:
+            plan = get_fast_plan(name, cfg, fast)
+            if plan is not None:
+                return run_fast_plan(name, cfg, plan, inputs, assemble)
         grid, thr = _grid_threads(cfg)
         slots = _slots(cfg)
         specs = _input_specs(cfg)

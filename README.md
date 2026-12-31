@@ -3,7 +3,7 @@
 **English** | [简体中文](README_zh.md)
 
 > Repository: <https://github.com/Zmang-Tech/tilelang-ops> · Branch **`ops-v001`** — first operator release of `tilelang-ops`.
-> Implements **all 705 ATen base operators** listed in [`docs/OPS.md`](docs/OPS.md) with TileLang kernels that target both **NVIDIA CUDA** and **Huawei Ascend CANN**.
+> Implements **all 705 ATen base operators** with TileLang kernels that target both **NVIDIA CUDA** and **Huawei Ascend CANN**.
 
 ## What is in this release
 
@@ -12,7 +12,8 @@
 - **CANN backend**: every device kernel is generated from a shared TileLang macro and lowered to **AscendC** source through TileLang's Ascend pipeline. On an Ascend host with CANN `bisheng` and `torch_npu`, the same tests execute on NPU (`./test_ops.sh --backend cann --cann-mode run`).
 - **Per-op entrypoints**: `src/<op>/<op>.py` (`build_kernel(config=None, backend=...)`) and `src/<op>/test_<op>.py`, compatible with the original `TileLangOperators` scaffold.
 - **Verification & build scripts**: `test_ops.sh` (full numeric + lowering verification) and `build.sh` (compile verification producing CUDA `.so` libraries and AscendC sources).
-- **Documentation**: bilingual README, developer guide ([`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md)), operator catalog ([`docs/OPERATOR_CATALOG.md`](docs/OPERATOR_CATALOG.md)) and generated verification report ([`docs/VERIFICATION.md`](docs/VERIFICATION.md)).
+- **Performance atlas**: a benchmark harness plus matplotlib charts (TFLOPS, bandwidth, batch-size scaling, precision) for common operators in [`performance/`](performance/README.md).
+- **Documentation**: bilingual README and the [`performance/`](performance/README.md) atlas README. The developer guide, operator catalog, verification report and operator list (`DEV_GUIDE.md`, `OPERATOR_CATALOG.md`, `VERIFICATION.md`, `OPS.md`, `ops_schemas.json`) live in the local `docs/` workspace directory and are intentionally not committed to Git.
 
 ### Verification snapshot (`ops-v001`)
 
@@ -23,7 +24,29 @@
 | CANN source-lowering verification (`target=ascend`, all device kernels) | **705 / 705 PASS**, 0 failures |
 | `./build.sh --jobs 8` — compile verification | **705 / 705 PASS** on both backends: CUDA `.so` + host/device source, AscendC `.cu` sources (~13 s) |
 
-See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the full per-operator report and [`docs/OPERATOR_CATALOG.md`](docs/OPERATOR_CATALOG.md) for the canonical test case of each operator.
+The per-operator verification report (`VERIFICATION.md`) and canonical test cases (`OPERATOR_CATALOG.md`) are generated locally from these reports; they are not committed to Git.
+
+### Performance atlas (RTX A5000, strict FP32)
+
+Measured with CUDA-graph replay (GPU kernel time, host overhead excluded) and TF32 disabled on both sides. The `v001` kernels are correctness-first scalar implementations; the charts document this baseline against PyTorch's cuBLAS/cuDNN/cuFFT paths.
+
+![GEMM (mm) throughput and latency scaling](performance/mm_tflops_scaling.png)
+
+*GEMM (`mm`): 0.75 TFLOPS at 128³ (vs 0.79 cuBLAS) and 1.14 TFLOPS at 512³ (vs 9.73 cuBLAS) — correctness-first scalar dot products, no shared-memory tiling yet.*
+
+![Batch-size scaling for bmm and conv2d](performance/batch_size_scaling.png)
+
+*Batch-size scaling: `bmm` reaches 1.42 TFLOPS at BS=16 and `conv2d` 1.63 TFLOPS; at small batches the scalar kernels can beat cuBLAS/cuDNN on launch overhead (e.g. `bmm` BS=2: 1.14 vs 0.44 TFLOPS).*
+
+![Elementwise memory bandwidth and latency](performance/elementwise_bandwidth.png)
+
+*Elementwise `add`/`gelu`/`exp` reach ~645 GB/s at N=64M, matching PyTorch elementwise bandwidth; at 1M elements PyTorch's vectorized kernels are ~25% faster.*
+
+![Numerical precision vs PyTorch/ATen reference](performance/precision_summary.png)
+
+*Numerical precision: all operators stay within FP32 rounding (largest relative L2 error 9.52e-06 for the direct-DFT `fft_fft`); `add`, `exp` and `bmm` match the reference bit-for-bit on the measured workloads.*
+
+The full atlas — including `native_layer_norm` / `sum` / `fft_fft` scaling, methodology, result tables and reproduce commands — is in [`performance/README.md`](performance/README.md).
 
 ### Operator families
 
@@ -71,7 +94,7 @@ python -m tilelang_ops.runner --backend both --json logs/verify/report.json
 ./test_ops.sh --cann-mode run                   # run on Ascend NPU (needs torch_npu)
 ```
 
-`test_ops.sh` first checks that all 705 manifest operators are registered and that generated `src/` entrypoints are up to date, then launches parallel shards and writes `logs/verify/report.json`. The [verification report](docs/VERIFICATION.md) is generated from that JSON with:
+`test_ops.sh` first checks that all 705 manifest operators are registered and that generated `src/` entrypoints are up to date, then launches parallel shards and writes `logs/verify/report.json`. The local verification report (`docs/VERIFICATION.md`, not committed) is generated from that JSON with:
 
 ```bash
 python scripts/make_verification_doc.py logs/verify/report.json --build-report logs/build/report.json
@@ -103,6 +126,15 @@ python src/add/test_add.py --backend cuda
 ./build/gelu/test_gelu --backend both --json logs/gelu.json
 ```
 
+### Benchmark & performance atlas
+
+```bash
+python performance/benchmark_ops.py   # benchmark 9 common operators -> performance/results.json
+python performance/plot_metrics.py    # regenerate the 5 matplotlib charts in performance/
+```
+
+See [`performance/README.md`](performance/README.md) for the hardware/software snapshot, measurement methodology, result tables and all charts.
+
 ### Library usage
 
 ```python
@@ -117,7 +149,7 @@ x = torch.randn(1024, device="cuda")
 y = run_op("abs", "cuda", inputs={"self": x})
 ```
 
-Each `OpCase` also exposes `make_inputs`, `reference`, `impl` and `build_kernels`; see [`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md).
+Each `OpCase` also exposes `make_inputs`, `reference`, `impl` and `build_kernels`; see the workspace developer guide `docs/DEV_GUIDE.md` (not committed).
 
 ## Design
 
@@ -161,10 +193,13 @@ tilelang_ops/
 src/<op>/<op>.py        # generated per-op entrypoint (build_kernel)
 src/<op>/test_<op>.py   # generated per-op test entrypoint
 scripts/                # manifest/coverage/src generation, build driver, report tools
-docs/                   # OPS.md, schemas, developer guide, verification report
+performance/            # benchmark harness, results.json, matplotlib atlas + README
 build.sh                # compile verification script
 test_ops.sh             # full verification script
 ops_manifest.json       # 705 operators -> family mapping
+# local-only (not committed, listed in .gitignore):
+# docs/                 # OPS.md, schemas, developer guide, catalog, verification report, paradigm notes
+# build/ logs/ outputs/ # build artifacts and reports
 ```
 
 ## Verification methodology
@@ -177,22 +212,23 @@ ops_manifest.json       # 705 operators -> family mapping
 | Stochastic ops | Deterministic seeds + property checks (range, dtype/shape, moments, mask statistics, permutation validity, formula invariants). |
 | Ambiguous outputs | Eigen/SVD use invariant-based comparisons (sorted spectra, reconstruction `A V = V diag(lambda)` / singular values); tie/order-sensitive ops use deterministic inputs. |
 
-See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the generated per-operator report and platform notes.
+The generated per-operator report and platform notes are kept in the local `docs/VERIFICATION.md` (not committed).
 
 ## Notes and limitations
 
 - **CANN runtime on this host**: the development machine is a CUDA-only host without the CANN toolkit or `torch_npu`. CANN adaptation is therefore verified at the source-lowering level (every kernel produces AscendC code); NPU runtime execution should be re-run with `./test_ops.sh --backend cann --cann-mode run` on an Ascend host.
 - **Vendor/legacy entrypoints** (`cudnn_batch_norm*`, `miopen_*`, `mkldnn_rnn_layer*`, `quantized_gru/lstm`) implement the same mathematical contract as the native equivalent on the canonical test cases documented in the family modules; they do not dispatch to vendor libraries.
 - **Random outputs** are statistically verified rather than compared bit-for-bit to PyTorch's RNG stream.
-- **Performance**: the v001 kernels prioritise correctness, dual-backend coverage and maintainability; tiled performance tuning is left for later versions.
+- **Performance**: the v001 kernels prioritise correctness, dual-backend coverage and maintainability; tiled performance tuning is left for later versions. The `performance/` atlas quantifies this baseline (see [`performance/README.md`](performance/README.md)).
+- **Docs**: `docs/` is workspace-local documentation and is not tracked in Git; only the READMEs and the `performance/` atlas are committed.
 - No build artifacts (`build/`, `logs/`, `outputs/`) are committed.
 
 ## References
 
-- TileLang programming paradigm and operator layout: [`docs/TileLang算子编写范式.md`](docs/TileLang算子编写范式.md), `source_codes/tilelang` (`examples/`, `tilelang/language/`).
-- Ascend C pipeline paradigm and CANN engineering conventions: [`docs/AscendC算子编写范式.md`](docs/AscendC算子编写范式.md), `source_codes/tilelang-ascend` (`examples/`, `docs/`, `tilelang/language/`).
+- TileLang programming paradigm and operator layout: local `docs/TileLang算子编写范式.md` (not committed), `source_codes/tilelang` (`examples/`, `tilelang/language/`).
+- Ascend C pipeline paradigm and CANN engineering conventions: local `docs/AscendC算子编写范式.md` (not committed), `source_codes/tilelang-ascend` (`examples/`, `docs/`, `tilelang/language/`).
 - Spec-driven operator/test reference: `source_codes/TileOPs` (`src/tileops/_ops/`, `tests/`).
-- Operator list and schemas: [`docs/OPS.md`](docs/OPS.md), [`docs/ops_schemas.json`](docs/ops_schemas.json).
+- Operator list and schemas (local workspace): `docs/OPS.md`, `docs/ops_schemas.json`.
 
 ## License
 

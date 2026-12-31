@@ -6,3 +6,4 @@ logs/
 outputs/
 .pytest_cache/
 *.egg-info/
+/docs/

@@ -3,7 +3,7 @@
 [English](README.md) | **简体中文**
 
 > 仓库地址：<https://github.com/Zmang-Tech/tilelang-ops> · 分支 **`ops-v001`** —— `tilelang-ops` 的第一个算子版本。
-> 使用 TileLang 实现 [`docs/OPS.md`](docs/OPS.md) 中列出的 **全部 705 个 ATen 基础算子**，并同时适配 **NVIDIA CUDA** 与 **华为昇腾 CANN** 两个平台。
+> 使用 TileLang 实现 **全部 705 个 ATen 基础算子**，并同时适配 **NVIDIA CUDA** 与 **华为昇腾 CANN** 两个平台。
 
 ## 版本内容
 
@@ -12,7 +12,8 @@
 - **CANN 后端**：所有设备端 kernel 由同一份 TileLang 计算宏生成，并通过 TileLang Ascend 流水线 lower 为 **AscendC** 源码。在具备 CANN `bisheng` 与 `torch_npu` 的昇腾机器上，可用 `./test_ops.sh --backend cann --cann-mode run` 在 NPU 上执行同一套测试。
 - **单算子入口**：`src/<op>/<op>.py`（`build_kernel(config=None, backend=...)`）与 `src/<op>/test_<op>.py`，兼容原始 `TileLangOperators` 工程脚手架。
 - **验证与编译脚本**：`test_ops.sh`（全量数值 + lower 验证）与 `build.sh`（编译验证，生成 CUDA `.so` 与 AscendC 源码）。
-- **文档**：中英文 README、开发指南 [`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md)、算子目录 [`docs/OPERATOR_CATALOG.md`](docs/OPERATOR_CATALOG.md) 与自动生成的验证报告 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
+- **性能图集**：常用算子的基准脚本与 matplotlib 图表（TFLOPS、带宽、BS 扩展、精度），位于 [`performance/`](performance/README.md)。
+- **文档**：中英文 README 与 [`performance/`](performance/README.md) 图集说明；开发指南、算子目录、验证报告与算子清单（`DEV_GUIDE.md`、`OPERATOR_CATALOG.md`、`VERIFICATION.md`、`OPS.md`、`ops_schemas.json`）保留在本地 `docs/` 工作区目录，不纳入 Git 仓库。
 
 ### 验证快照（`ops-v001`）
 
@@ -23,7 +24,29 @@
 | CANN 源码 lower 验证（`target=ascend`，全部设备 kernel） | **705 / 705 PASS**，0 失败 |
 | `./build.sh --jobs 8` — 编译验证 | 双后端 **705 / 705 PASS**：CUDA 生成 `.so` 与主机/设备源码，CANN 生成 `.cu` 源码（约 13 秒） |
 
-逐算子结果与平台说明见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)，每个算子的规范测试用例见 [`docs/OPERATOR_CATALOG.md`](docs/OPERATOR_CATALOG.md)。
+逐算子验证报告（`VERIFICATION.md`）与规范测试用例（`OPERATOR_CATALOG.md`）在本地由上述报告生成，不纳入 Git 仓库。
+
+### 性能图集（RTX A5000，严格 FP32）
+
+采用 CUDA Graph 捕获 + 回放计时（仅 GPU kernel 时间，不含 host 开销），双端关闭 TF32。`v001` kernel 以正确性优先、采用标量实现；以下图表记录其相对 PyTorch cuBLAS/cuDNN/cuFFT 的基线表现。
+
+![GEMM（mm）吞吐与延迟随矩阵规模变化](performance/mm_tflops_scaling.png)
+
+*GEMM（`mm`）：128³ 时 0.75 TFLOPS（cuBLAS 0.79），512³ 时 1.14 TFLOPS（cuBLAS 9.73）——v001 为逐元素标量点积，尚未做共享内存分块。*
+
+![bmm 与 conv2d 的 Batch Size 扩展](performance/batch_size_scaling.png)
+
+*BS 扩展：`bmm` 在 BS=16 达到 1.42 TFLOPS，`conv2d` 达到 1.63 TFLOPS；小 batch 下 TileLang 标量 kernel 可凭借更低的启动开销领先（如 `bmm` BS=2：1.14 对 0.44 TFLOPS）。*
+
+![逐元素算子带宽与延迟](performance/elementwise_bandwidth.png)
+
+*逐元素 `add`/`gelu`/`exp` 在 N=64M 时达到约 645 GB/s，与 PyTorch 逐元素带宽持平；N=1M 时 PyTorch 向量化 kernel 快约 25%。*
+
+![相对 PyTorch/ATen 参考的数值精度](performance/precision_summary.png)
+
+*数值精度：全部算子均在 FP32 舍入误差范围内（直接 DFT 的 `fft_fft` 相对 L2 误差最大，为 9.52e-06）；`add`、`exp`、`bmm` 在所测用例上与参考逐 bit 一致。*
+
+完整图集（含 `native_layer_norm` / `sum` / `fft_fft` 扩展图、测量方法、结果表与复现命令）见 [`performance/README.md`](performance/README.md)。
 
 ### 算子族划分
 
@@ -71,7 +94,7 @@ python -m tilelang_ops.runner --backend both --json logs/verify/report.json
 ./test_ops.sh --cann-mode run                   # 在昇腾 NPU 上运行（需 torch_npu）
 ```
 
-`test_ops.sh` 会先校验 705 个清单算子全部注册、`src/` 生成文件无过期，然后并行分片运行并输出 `logs/verify/report.json`。验证报告由以下命令生成：
+`test_ops.sh` 会先校验 705 个清单算子全部注册、`src/` 生成文件无过期，然后并行分片运行并输出 `logs/verify/report.json`。本地验证报告（`docs/VERIFICATION.md`，不提交）由以下命令生成：
 
 ```bash
 python scripts/make_verification_doc.py logs/verify/report.json --build-report logs/build/report.json
@@ -103,6 +126,15 @@ python src/add/test_add.py --backend cuda
 ./build/gelu/test_gelu --backend both --json logs/gelu.json
 ```
 
+### 基准测试与性能图集
+
+```bash
+python performance/benchmark_ops.py   # 基准测试 9 个常用算子 -> performance/results.json
+python performance/plot_metrics.py    # 重新生成 performance/ 下的 5 张 matplotlib 图表
+```
+
+硬件/软件环境、计时口径、结果表与全部图表见 [`performance/README.md`](performance/README.md)。
+
 ### 作为库调用
 
 ```python
@@ -117,7 +149,7 @@ x = torch.randn(1024, device="cuda")
 y = run_op("abs", "cuda", inputs={"self": x})
 ```
 
-每个 `OpCase` 还暴露 `make_inputs`、`reference`、`impl`、`build_kernels` 接口，详见 [`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md)。
+每个 `OpCase` 还暴露 `make_inputs`、`reference`、`impl`、`build_kernels` 接口，详见本地开发指南 `docs/DEV_GUIDE.md`（不提交）。
 
 ## 设计说明
 
@@ -161,10 +193,13 @@ tilelang_ops/
 src/<op>/<op>.py        # 生成的单算子入口（build_kernel）
 src/<op>/test_<op>.py   # 生成的单算子测试入口
 scripts/                # 清单/覆盖率/src 生成、编译驱动、报告工具
-docs/                   # OPS.md、schema、开发指南、验证报告
+performance/            # 基准脚本、results.json、matplotlib 图集与说明
 build.sh                # 编译验证脚本
 test_ops.sh             # 全量验证脚本
 ops_manifest.json       # 705 个算子与算子族映射
+# 仅保留在本地（不提交，已写入 .gitignore）：
+# docs/                 # OPS.md、schema、开发指南、算子目录、验证报告、编写范式
+# build/ logs/ outputs/ # 构建产物与报告
 ```
 
 ## 验证方法
@@ -177,22 +212,23 @@ ops_manifest.json       # 705 个算子与算子族映射
 | 随机算子 | 固定种子 + 性质检查（取值范围、dtype/形状、矩统计、mask 比例、排列合法性、公式不变量）。 |
 | 非唯一输出 | 特征值/SVD 采用不变量比较（排序后的谱、重构 `A V = V diag(lambda)` / 奇异值）；对顺序/并列敏感算子使用确定性输入。 |
 
-逐算子结果与平台说明见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
+逐算子验证报告与平台说明保留在本地 `docs/VERIFICATION.md`（不提交）。
 
 ## 说明与限制
 
 - **本机 CANN 运行**：当前开发机为纯 CUDA 环境，未安装 CANN 工具链与 `torch_npu`。因此 CANN 适配在源码 lower 层完成验证（每个 kernel 均生成 AscendC 源码）；建议在昇腾环境使用 `./test_ops.sh --backend cann --cann-mode run` 复跑 NPU 运行时测试。
 - **厂商/遗留入口**（`cudnn_batch_norm*`、`miopen_*`、`mkldnn_rnn_layer*`、`quantized_gru/lstm`）在规范测试用例上实现了与原生等价算子相同的数学语义，不调用厂商私有库。
 - **随机算子**采用统计性质验证，不与 PyTorch RNG 逐 bit 比较。
-- **性能**：v001 以正确性、双后端覆盖与可维护性为优先；分块性能调优留待后续版本。
+- **性能**：v001 以正确性、双后端覆盖与可维护性为优先，分块调优留待后续版本；`performance/` 图集量化了这一基线（见 [`performance/README.md`](performance/README.md)）。
+- **文档**：`docs/` 为本地工作区文档，不纳入 Git 跟踪；仓库仅提交中英文 README 与 `performance/` 图集。
 - 不提交任何构建产物（`build/`、`logs/`、`outputs/` 已忽略）。
 
 ## 参考资料
 
-- TileLang 编程范式与算子目录结构：[`docs/TileLang算子编写范式.md`](docs/TileLang算子编写范式.md)、`source_codes/tilelang`（`examples/`、`tilelang/language/`）。
-- Ascend C 三级流水范式与 CANN 工程约定：[`docs/AscendC算子编写范式.md`](docs/AscendC算子编写范式.md)、`source_codes/tilelang-ascend`（`examples/`、`docs/`、`tilelang/language/`）。
+- TileLang 编程范式与算子目录结构：本地 `docs/TileLang算子编写范式.md`（不提交）、`source_codes/tilelang`（`examples/`、`tilelang/language/`）。
+- Ascend C 三级流水范式与 CANN 工程约定：本地 `docs/AscendC算子编写范式.md`（不提交）、`source_codes/tilelang-ascend`（`examples/`、`docs/`、`tilelang/language/`）。
 - 规格驱动的算子与测试参考：`source_codes/TileOPs`（`src/tileops/_ops/`、`tests/`）。
-- 算子清单与 schema：[`docs/OPS.md`](docs/OPS.md)、[`docs/ops_schemas.json`](docs/ops_schemas.json)。
+- 算子清单与 schema（本地工作区）：`docs/OPS.md`、`docs/ops_schemas.json`。
 
 ## 许可证
 

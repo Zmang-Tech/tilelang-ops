@@ -91,6 +91,7 @@ def main() -> int:
     lines.append("")
 
     out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)  # docs/ is workspace-local and not tracked in Git
     out.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {out} ({total} ops, {len(host)} host/meta)")
     return 0

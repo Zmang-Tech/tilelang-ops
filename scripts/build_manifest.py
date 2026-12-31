@@ -8,7 +8,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 def read_names():
-    text = (ROOT / "docs" / "OPS.md").read_text(encoding="utf-8")
+    ops_md = ROOT / "docs" / "OPS.md"
+    if not ops_md.exists():
+        raise SystemExit(
+            "docs/OPS.md not found: it is a workspace-local document that is not committed to Git. "
+            "The generated ops_manifest.json is committed and used by all scripts/tests."
+        )
+    text = ops_md.read_text(encoding="utf-8")
     names = [n.strip() for n in re.findall(r"^## (.+)$", text, re.M)]
     return [n for n in names if n not in ("统计概览", "目录")]
 

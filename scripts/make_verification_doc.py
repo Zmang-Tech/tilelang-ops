@@ -126,7 +126,9 @@ def main() -> int:
             cells.append(st)
         L.append(f"| `{rec['name']}` | {rec.get('group', '')} | " + " | ".join(cells) + " |")
     L.append("")
-    Path(args.out).write_text("\n".join(L), encoding="utf-8")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)  # docs/ is workspace-local and not tracked in Git
+    out.write_text("\n".join(L), encoding="utf-8")
     print(f"wrote {args.out} ({len(results)} ops, {len(failures)} failures)")
     return 0
 

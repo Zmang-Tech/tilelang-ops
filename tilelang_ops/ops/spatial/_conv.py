@@ -27,15 +27,15 @@ def _conv_out_hw(input_shape, weight_shape, stride, padding, dilation):
     return OH, OW
 
 
-def _register_conv_like(name, cfg):
-    input_shape = tuple(cfg["input_shape"])
-    weight_shape = tuple(cfg["weight_shape"])
-    bias_shape = tuple(cfg["bias_shape"])
-    stride = cfg["stride"]
-    padding = cfg["padding"]
-    dilation = cfg["dilation"]
-    groups = int(cfg["groups"])
-    out_shape = tuple(cfg["out_shape"])
+def _conv_params(c):
+    """Derive all convolution shapes and hyper-parameters from a config dict."""
+    input_shape = tuple(int(d) for d in c["input_shape"])
+    weight_shape = tuple(int(d) for d in c["weight_shape"])
+    bias_shape = tuple(int(d) for d in c["bias_shape"])
+    stride = c["stride"]
+    padding = c["padding"]
+    dilation = c["dilation"]
+    groups = int(c["groups"])
     N, Cin, H, W = input_shape
     Cout, Cin_g, kH, kW = weight_shape
     sH, sW = as_pair(stride)
@@ -43,29 +43,66 @@ def _register_conv_like(name, cfg):
     dH, dW = as_pair(dilation)
     cpg = Cout // groups
     cin_g = Cin // groups
-    n_out = prod(out_shape)
-    work = n_out
-    threads = 128
+    if c.get("out_shape") is not None:
+        out_shape = tuple(int(d) for d in c["out_shape"])
+    else:
+        OH, OW = _conv_out_hw(input_shape, weight_shape, stride, padding, dilation)
+        out_shape = (N, Cout, OH, OW)
+    threads = int(c.get("threads", 128))
+    return {
+        "input_shape": input_shape,
+        "weight_shape": weight_shape,
+        "bias_shape": bias_shape,
+        "stride": stride,
+        "padding": padding,
+        "dilation": dilation,
+        "groups": groups,
+        "out_shape": out_shape,
+        "N": N, "Cin": Cin, "H": H, "W": W,
+        "Cout": Cout, "kH": kH, "kW": kW,
+        "sH": sH, "sW": sW, "pH": pH, "pW": pW, "dH": dH, "dW": dW,
+        "cpg": cpg, "cin_g": cin_g,
+        "n_out": prod(out_shape),
+        "threads": threads,
+    }
 
+
+def _register_conv_like(name, cfg):
     def make_inputs(device, c):
+        p = _conv_params(c)
         return {
-            "input": rand_tensor(input_shape, device, scale=0.7),
-            "weight": rand_tensor(weight_shape, device, scale=0.5),
-            "bias": rand_tensor(bias_shape, device, scale=0.5),
+            "input": rand_tensor(p["input_shape"], device, scale=0.7),
+            "weight": rand_tensor(p["weight_shape"], device, scale=0.5),
+            "bias": rand_tensor(p["bias_shape"], device, scale=0.5),
         }
 
     def reference(inputs, c):
+        p = _conv_params(c)
         if name == "conv2d":
             return _aten(
                 "conv2d", None, inputs["input"], inputs["weight"], inputs["bias"],
-                list(stride), list(padding), list(dilation), groups,
+                list(p["stride"]), list(p["padding"]), list(p["dilation"]), p["groups"],
             )
         return _aten(
             "convolution", None, inputs["input"], inputs["weight"], inputs["bias"],
-            list(stride), list(padding), list(dilation), False, [0, 0], groups,
+            list(p["stride"]), list(p["padding"]), list(p["dilation"]),
+            bool(c.get("transposed", False)), list(c.get("output_padding", [0, 0])), p["groups"],
         )
 
     def build_plan(c, backend):
+        p = _conv_params(c)
+        input_shape = p["input_shape"]
+        weight_shape = p["weight_shape"]
+        bias_shape = p["bias_shape"]
+        out_shape = p["out_shape"]
+        N, Cin, H, W = p["N"], p["Cin"], p["H"], p["W"]
+        Cout, kH, kW = p["Cout"], p["kH"], p["kW"]
+        sH, sW = p["sH"], p["sW"]
+        pH, pW = p["pH"], p["pW"]
+        dH, dW = p["dH"], p["dW"]
+        cpg, cin_g = p["cpg"], p["cin_g"]
+        n_out, threads = p["n_out"], p["threads"]
+
         def factory():
             @T.macro
             def body(I0, I1, I2, I3, I4, I5, I6, I7, O0, O1, O2, O3, bx, tid):
@@ -90,7 +127,7 @@ def _register_conv_like(name, cfg):
             input_specs=[(prod(input_shape), "float32"), (prod(weight_shape), "float32"), (prod(bias_shape), "float32")],
             out_specs=[(out_shape, torch.float32, "float32")],
             macro_factory=factory,
-            work=work,
+            work=n_out,
             threads=threads,
             input_getters=[lambda inp: inp["input"], lambda inp: inp["weight"], lambda inp: inp["bias"]],
         )

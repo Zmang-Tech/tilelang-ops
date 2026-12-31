@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Driver for performance/benchmark_all_ops.py with fresh-process recovery.
+"""Driver for performance/benchmark_all_ops.py (TachyonOps) with fresh-process recovery.
 
 Graph-incompatible operators (dynamic-shape ops such as ``nonzero``) invalidate
 the CUDA stream-capture state of the whole process.  This driver resumes the

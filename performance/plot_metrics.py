@@ -26,7 +26,7 @@ PT = "#f59e0b"          # PyTorch amber
 INK = "#0f172a"
 MUTED = "#64748b"
 GRID = "#e2e8f0"
-OP_COLORS = {"add": "#2563eb", "gelu": "#10b981", "exp": "#8b5cf6"}
+OP_COLORS = {"tachyon_add": "#2563eb", "tachyon_gelu": "#10b981", "tachyon_exp": "#8b5cf6"}
 GROUP_ORDER = ["elementwise", "reduction", "matmul", "linalg", "fft", "spatial", "nn", "random", "indexing", "meta", "rnn", "special"]
 
 plt.rcParams.update({
@@ -124,13 +124,13 @@ def _speedup_panel(ax, x, rows, labels, colors, title, tag, xlabel, xticks, xtic
 # 1. GEMM (mm): throughput + latency + speed-up
 # ---------------------------------------------------------------------------
 def plot_mm(recs, meta, out: Path):
-    x, rows = _series(recs, "mm")
+    x, rows = _series(recs, "tachyon_mm")
     tl_tf = np.array([r["tflops_tl"] for r in rows])
     pt_tf = np.array([r["tflops_torch"] for r in rows])
     tl_us = np.array([r["tl_ms"] * 1000 for r in rows])
     pt_us = np.array([r["torch_ms"] * 1000 for r in rows])
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.6, 4.5), gridspec_kw={"width_ratios": [1.15, 1.15, 0.9]})
-    fig.suptitle("GEMM (mm) Performance — RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("TachyonOps — GEMM (tachyon_mm) Performance on RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     _panel_title(ax1, "a", "Compute throughput vs matrix size")
     ax1.plot(x, tl_tf, "-o", color=TL, lw=2.3, ms=7, label="TileLang (tiled SIMT)", zorder=3)
     ax1.plot(x, pt_tf, "-s", color=PT, lw=2.0, ms=6.5, label="PyTorch (cuBLAS)", zorder=2)
@@ -150,10 +150,10 @@ def plot_mm(recs, meta, out: Path):
     ax2.set_ylim(min(pt_us.min(), tl_us.min()) * 0.62, max(pt_us.max(), tl_us.max()) * 1.45)
     ax2.legend(loc="upper left")
 
-    _speedup_panel(ax3, x, [rows], ["mm speed-up"], [TL], "PyTorch-to-TileLang speed-up", "c",
+    _speedup_panel(ax3, x, [rows], ["tachyon_mm speed-up"], [TL], "PyTorch-to-TileLang speed-up", "c",
                    "Matrix size  M = N = K", x, [str(int(v)) for v in x])
     _finish(fig, meta, out, bottom=0.23,
-            note="TileLang: shared-memory tiling + register accumulation (TM×TN) + T.Pipelined T.copy, strict FP32; PyTorch: cuBLAS SGEMM with TF32 disabled. TileLang stays ahead at every size (1.00–1.20×) and reaches 14.1 TFLOPS at 1024³ vs 13.3 for cuBLAS. FLOPs = 2·M·N·K; values above 1.0 mean TileLang is faster.")
+            note="TachyonOps tachyon_mm: shared-memory tiling + register accumulation (TM×TN) + T.Pipelined T.copy, strict FP32; PyTorch: cuBLAS SGEMM with TF32 disabled. TileLang stays ahead at every size (1.00–1.21×) and reaches 14.17 TFLOPS at 1024³ vs 13.12 for cuBLAS. FLOPs = 2·M·N·K; values above 1.0 mean TileLang is faster.")
 
 
 # ---------------------------------------------------------------------------
@@ -161,10 +161,10 @@ def plot_mm(recs, meta, out: Path):
 # ---------------------------------------------------------------------------
 def plot_batch_scaling(recs, meta, out: Path):
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.6, 4.5), gridspec_kw={"width_ratios": [1.0, 1.0, 1.0]})
-    fig.suptitle("Batch-Size (BS) Scaling — bmm and conv2d on RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("TachyonOps — Batch-Size (BS) Scaling: tachyon_bmm and tachyon_conv2d on RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     panels = [
-        (ax1, "bmm", "a", "bmm (BS×128×128×128)", "FLOPs = 2·BS·128³"),
-        (ax2, "conv2d", "b", "conv2d (BS×32×32×32, 32ch, k=3, pad=1)", "FLOPs = 2·BS·Cin·Cout·H·W·k²"),
+        (ax1, "tachyon_bmm", "a", "tachyon_bmm (BS×128³)", "FLOPs = 2·BS·128³"),
+        (ax2, "tachyon_conv2d", "b", "tachyon_conv2d (BS×32², 32ch, k=3, pad=1)", "FLOPs = 2·BS·Cin·Cout·H·W·k²"),
     ]
     series_rows = {}
     for ax, op, tag, label, flops_note in panels:
@@ -182,15 +182,15 @@ def plot_batch_scaling(recs, meta, out: Path):
         ax.set_ylim(0, max(pt_tf.max(), tl_tf.max()) * 1.25)
         ax.legend(loc="upper left")
         _panel_title(ax, tag, label)
-    xb, rb = series_rows["bmm"]
-    xc, rc = series_rows["conv2d"]
+    xb, rb = series_rows["tachyon_bmm"]
+    xc, rc = series_rows["tachyon_conv2d"]
     # speed-up on shared x positions (both use the same BS grid)
     xs = sorted(set(int(v) for v in xb) | set(int(v) for v in xc))
     rb_map = {int(r["x"]): r for r in rb}
     rc_map = {int(r["x"]): r for r in rc}
     pos = np.arange(len(xs))
     w = 0.36
-    for k, (rmap, lab, col) in enumerate([(rb_map, "bmm", TL), (rc_map, "conv2d", "#0d9488")]):
+    for k, (rmap, lab, col) in enumerate([(rb_map, "tachyon_bmm", TL), (rc_map, "tachyon_conv2d", "#0d9488")]):
         vals = [(rmap[v].get("speedup") or rmap[v]["torch_ms"] / rmap[v]["tl_ms"]) if v in rmap else 0 for v in xs]
         off = (k - 0.5) * w
         ax3.bar(pos + off, vals, width=w, color=col, alpha=0.88, label=lab, zorder=3)
@@ -207,7 +207,7 @@ def plot_batch_scaling(recs, meta, out: Path):
     ax3.legend(loc="upper right")
     _panel_title(ax3, "c", "Speed-up vs PyTorch")
     _finish(fig, meta, out, bottom=0.24,
-            note="bmm: pipelined 32×32 tiled kernel (1.18–4.15× faster across BS); conv2d: shared-halo implicit GEMM (BN=16/32, register accumulation) wins at BS≤4 (1.18–1.44×) and trails cuDNN at BS=8/16 (~0.89×, cuDNN remains ahead). Higher = faster.")
+            note="tachyon_bmm: pipelined 32×32 tiled kernel (1.18–4.16× faster across BS); tachyon_conv2d: shared-halo implicit GEMM (BN=16/32, register accumulation) wins at BS≤4 (1.18–1.44×) and trails cuDNN at BS=8/16 (~0.84–0.87×, cuDNN remains ahead). Higher = faster.")
 
 
 # ---------------------------------------------------------------------------
@@ -215,9 +215,9 @@ def plot_batch_scaling(recs, meta, out: Path):
 # ---------------------------------------------------------------------------
 def plot_elementwise(recs, meta, out: Path):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6))
-    fig.suptitle("Elementwise Operators — Memory Bandwidth & Latency (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("TachyonOps — Elementwise (tachyon_add / tachyon_gelu / tachyon_exp) Memory Bandwidth & Latency (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     summary_bw, summary_lat = [], []
-    for op in ("add", "gelu", "exp"):
+    for op in ("tachyon_add", "tachyon_gelu", "tachyon_exp"):
         x, rows = _series(recs, op)
         tl_bw = np.array([r["gbps_tl"] for r in rows])
         pt_bw = np.array([r["gbps_torch"] for r in rows])
@@ -256,7 +256,7 @@ def plot_elementwise(recs, meta, out: Path):
              fontsize=8.2, color=INK, bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#cbd5e1", alpha=0.95))
     _panel_title(ax2, "b", "Kernel latency (lower is better)")
     _finish(fig, meta, out, bottom=0.28,
-            note="Vectorised 128-bit loads/stores with block-local 8 elements/thread and grid-stride tails for contiguous homogeneous 32/64-bit operands (broadcast, mixed-dtype and half operands fall back to the scalar kernel, which is shared by all 251 elementwise ops). At N=64M both implementations are HBM-bandwidth bound (~620–690 GB/s) and match within ~1–2%; the N=16M add point at 0.93× is run-to-run clock noise. At N=1M the vectorised path is ~1.2–1.3× faster than the old scalar kernel (gelu/exp/relu).")
+            note="Vectorised 128-bit loads/stores with block-local 8 elements/thread and grid-stride tails for contiguous homogeneous 32/64-bit operands (broadcast, mixed-dtype and half operands fall back to the scalar kernel, which is shared by all 251 elementwise ops). At N=64M both implementations are HBM-bandwidth bound (~628–637 GB/s; ~630–690 GB/s across sizes) and match within ~1–4% (0.94–1.04×; the 16M add point at 0.94× is run-to-run clock noise). At N=1M the vectorised path is ~1.2–1.3× faster than the old scalar kernel (gelu/exp/relu).")
 
 
 # ---------------------------------------------------------------------------
@@ -267,13 +267,13 @@ def plot_precision(recs, meta, out: Path):
     rows.sort(key=lambda r: (r["rel_l2_err"], r["max_abs_err"]), reverse=True)
     labels, workloads = [], []
     workload_note = {
-        "add": "N=1M", "gelu": "N=1M", "exp": "N=1M", "mm": "512³", "bmm": "BS=8×128³",
-        "conv2d": "BS=4, 32ch, 32², k=3", "native_layer_norm": "[4,128,256], norm=256",
-        "sum": "[16384,256], dim=1",
+        "tachyon_add": "N=1M", "tachyon_gelu": "N=1M", "tachyon_exp": "N=1M", "tachyon_mm": "512³", "tachyon_bmm": "BS=8×128³",
+        "tachyon_conv2d": "BS=4, 32ch, 32², k=3", "tachyon_native_layer_norm": "[4,128,256], norm=256",
+        "tachyon_sum": "[16384,256], dim=1",
     }
     for r in rows:
-        if r["op"] == "fft_fft":
-            labels.append(f"fft_fft (BS={r.get('batch')},N={r['x']})")
+        if r["op"] == "tachyon_fft_fft":
+            labels.append(f"tachyon_fft_fft (BS={r.get('batch')},N={r['x']})")
             workloads.append(f"BS={r.get('batch')}, N={r['x']}, complex64")
         else:
             labels.append(r["op"])
@@ -282,7 +282,7 @@ def plot_precision(recs, meta, out: Path):
     rel_l2 = np.array([r["rel_l2_err"] for r in rows])
     floor = 1e-10
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.9), sharey=True)
-    fig.suptitle("Numerical Precision vs PyTorch/ATen Reference — strict FP32", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("TachyonOps — Numerical Precision vs PyTorch/ATen Reference (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     y = np.arange(len(labels))[::-1]
     c1, c2 = "#2563eb", "#0d9488"
     ax1.barh(y, np.maximum(max_abs, floor), color=c1, alpha=0.85, height=0.62)
@@ -303,8 +303,8 @@ def plot_precision(recs, meta, out: Path):
     ax1.set_yticks(y)
     ax1.set_yticklabels(labels)
     ax1.set_ylabel("Operator (representative workload)")
-    note = ("Exact zeros (add, exp, bmm) are plotted at the 1e-10 floor and labelled 0 (exact).\n"
-            "Workloads: add/gelu/exp N=1M · mm 512³ · bmm BS=8×128³ · conv2d BS=4 (32ch, 32²) · layer_norm [4,128,256] · sum [16384,256] · fft [BS=32, N=256].")
+    note = ("Exact zeros (tachyon_add, tachyon_exp, tachyon_bmm) are plotted at the 1e-10 floor and labelled 0 (exact).\n"
+            "Workloads: tachyon_add/gelu/exp N=1M · tachyon_mm 512³ · tachyon_bmm BS=8×128³ · tachyon_conv2d BS=4 (32ch, 32²) · tachyon_native_layer_norm [4,128,256] · tachyon_sum [16384,256] · tachyon_fft_fft [BS=32, N=256].")
     _finish(fig, meta, out, bottom=0.23, note=note)
 
 
@@ -313,9 +313,9 @@ def plot_precision(recs, meta, out: Path):
 # ---------------------------------------------------------------------------
 def plot_norm_reduce(recs, meta, out: Path):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6))
-    fig.suptitle("Normalization & Reduction — Parallel Row Kernels on RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("TachyonOps — Normalization & Reduction (tachyon_native_layer_norm / tachyon_sum) on RTX A5000 (strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     # layer norm latency vs BS
-    x, rows = _series(recs, "native_layer_norm")
+    x, rows = _series(recs, "tachyon_native_layer_norm")
     tl = np.array([r["tl_ms"] * 1000 for r in rows])
     pt = np.array([r["torch_ms"] * 1000 for r in rows])
     ax1.plot(x, tl, "-o", color=TL, lw=2.2, ms=6.5, label="TileLang (warp/row fused)")
@@ -326,15 +326,15 @@ def plot_norm_reduce(recs, meta, out: Path):
     ax1.set_ylabel("Latency (µs)")
     ax1.set_ylim(0, max(tl.max(), pt.max()) * 1.48)
     ax1.legend(loc="upper left")
-    sp_ln = pt / tl
+    sp_ln = np.array([r.get("speedup") or (r["torch_ms"] / r["tl_ms"]) for r in rows])
     for xi, vt, vp in zip(x, tl, pt):
         ax1.annotate(f"{vt:.1f}", (xi, vt), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=7.8, color=TL, fontweight="bold")
         ax1.annotate(f"{vp:.1f}", (xi, vp), textcoords="offset points", xytext=(0, -15), ha="center", fontsize=7.6, color=PT)
     ax1.text(0.98, 0.05, f"TileLang {sp_ln.min():.2f}–{sp_ln.max():.2f}× faster than PyTorch", transform=ax1.transAxes, ha="right", va="bottom",
              fontsize=8.2, color=INK, bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#cbd5e1", alpha=0.95))
-    _panel_title(ax1, "a", "native_layer_norm latency vs BS")
+    _panel_title(ax1, "a", "tachyon_native_layer_norm latency vs BS")
     # sum bandwidth vs rows
-    x, rows = _series(recs, "sum")
+    x, rows = _series(recs, "tachyon_sum")
     tl = np.array([r["gbps_tl"] for r in rows])
     pt = np.array([r["gbps_torch"] for r in rows])
     ax2.plot(x, tl, "-o", color=TL, lw=2.2, ms=6.5, label="TileLang (warp/row)")
@@ -357,22 +357,22 @@ def plot_norm_reduce(recs, meta, out: Path):
         ax2.annotate(f"{top:.0f}", (xi, top), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=7.8, color=top_col, fontweight="bold" if top_col == TL else "normal")
         low = bot < ymax_sum * 0.2
         ax2.annotate(f"{bot:.0f}", (xi, bot), textcoords="offset points", xytext=(0, 4 if low else -15), ha="center", fontsize=7.6, color=bot_col, fontweight="bold" if bot_col == TL else "normal")
-    _panel_title(ax2, "b", "sum bandwidth vs rows")
+    _panel_title(ax2, "b", "tachyon_sum bandwidth vs rows")
     _finish(fig, meta, out, bottom=0.27,
-            note="Both kernels assign one warp per row with vectorised loads and warp-shuffle reduction; native_layer_norm fuses statistics and normalisation into a single kernel. TileLang beats PyTorch on all layer_norm BS (1.66–2.35×) and on all sum shapes (1.01–1.50×). At 4096 rows the 2 MB working set fits in L2 (>1 TB/s); larger rows are HBM-bound at ~650–690 GB/s.")
+            note="Both kernels assign one warp per row with vectorised loads and warp-shuffle reduction; tachyon_native_layer_norm fuses statistics and normalisation into a single kernel. TileLang beats PyTorch on all layer_norm BS (1.60–2.32×) and on all sum shapes (1.01–1.50×). At 4096 rows the ~4.2 MB working set fits in L2 (1198 GB/s); larger rows are HBM-bound at ~658–694 GB/s.")
 
 
 # ---------------------------------------------------------------------------
 # 6. FFT scaling
 # ---------------------------------------------------------------------------
 def plot_fft(recs, meta, out: Path):
-    batches = sorted({r.get("batch", 0) for r in recs if r["op"] == "fft_fft"})
+    batches = sorted({r.get("batch", 0) for r in recs if r["op"] == "tachyon_fft_fft"})
     n = len(batches)
     fig, axes = plt.subplots(1, n, figsize=(4.8 * n, 4.4), squeeze=False)
     axes = axes[0]
-    fig.suptitle("FFT (fft_fft, complex64) — Radix-2/4 FFT vs cuFFT on RTX A5000", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("TachyonOps — FFT (tachyon_fft_fft, complex64) vs cuFFT on RTX A5000", fontsize=13.5, fontweight="bold", y=0.99)
     for k, (ax, batch) in enumerate(zip(axes, batches)):
-        x, rows = _series(recs, "fft_fft", batch=batch)
+        x, rows = _series(recs, "tachyon_fft_fft", batch=batch)
         tl = np.array([r["tl_ms"] * 1000 for r in rows])
         pt = np.array([r["torch_ms"] * 1000 for r in rows])
         sp = np.array([r.get("speedup") or (r["torch_ms"] / r["tl_ms"]) for r in rows])
@@ -389,7 +389,7 @@ def plot_fft(recs, meta, out: Path):
                 fontsize=8.2, color=INK, bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#cbd5e1", alpha=0.95))
         _panel_title(ax, "abc"[k], f"BS={batch} latency vs N")
     _finish(fig, meta, out, bottom=0.27,
-            note="TileLang kernels: warp-shuffle 32-point radix-2 + register DFT for N≤128; shared-memory Stockham radix-4/8 for larger N. cuFFT is launch-bound for tiny batches (~2 µs floor); 17 of the 18 points beat cuFFT (1.01–1.59×). The only exception is BS=128, N=1024 at 0.95× (4.33 vs 4.16 µs), where both solutions sit at the DRAM copy-bandwidth floor.")
+            note="tachyon_fft_fft kernels: warp-shuffle 32-point radix-2 + register DFT for N≤128; shared-memory Stockham radix-4/8 for larger N. cuFFT is launch-bound for tiny batches (~2 µs floor); in the latest run all 18 points beat cuFFT (1.02–1.47×), including BS=128, N=1024 (3.52 vs 3.75 µs), where both solutions sit near the DRAM copy-bandwidth floor.")
 
 
 # ---------------------------------------------------------------------------
@@ -401,7 +401,7 @@ def plot_all_ops(all_ops: dict, out: Path):
     by_group = summary["by_group"]
     groups = [g for g in GROUP_ORDER if g in by_group]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.0), gridspec_kw={"width_ratios": [1.15, 1.0]})
-    fig.suptitle("All-Operator Canonical Regression — TileLang vs PyTorch (RTX A5000, strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
+    fig.suptitle("TachyonOps — All-Operator Canonical Regression vs PyTorch (RTX A5000, strict FP32)", fontsize=13.5, fontweight="bold", y=0.99)
     # (a) geomean speed-up per family
     vals = [by_group[g]["geomean"] for g in groups]
     y = np.arange(len(groups))[::-1]
@@ -446,7 +446,7 @@ def plot_all_ops(all_ops: dict, out: Path):
     n_cpu = sum(1 for r in skipped if "CPU" in (r.get("reason") or "") and r.get("group") != "special")
     n_mut = sum(1 for r in skipped if "in-place" in (r.get("reason") or ""))
     foot = (
-        "Each operator is timed on its canonical test configuration from ops_manifest.json (small/tiny shapes); "
+        "Each TachyonOps operator (canonical tachyon_<op> name) is timed on its canonical test configuration from ops_manifest.json (small/tiny shapes); "
         "the tuned families above additionally have large-workload charts. Excluded from the statistics "
         f"({summary['skipped']} ops): {n_host} host/meta operators with no device kernel, {n_special} special ops "
         f"whose PyTorch reference runs on CPU, {n_cpu} further CPU-reference ops, {n_mut} shape-mutating in-place op."

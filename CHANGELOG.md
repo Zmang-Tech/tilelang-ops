@@ -1,0 +1,87 @@
+# Changelog
+
+All notable changes to **TachyonOps (超光算子库)** are documented in this file. The project follows a
+`MAJOR.MINOR.PATCH` version scheme; operator package versions are tracked in `tachyon_ops/_version.py` and
+`ops_manifest.json`.
+
+## [0.2.0] — 2026-12-31
+
+The first TachyonOps-branded release (`tilelang-tachyon-ops`, branch `ops-v001`, tag `v0.2.0`). It rebrands the
+705-operator dual-backend CUDA/CANN library, gives every operator a canonical `tachyon_<op>` name, ships a
+`tachyon_ops` Python package/wheel with declared runtime dependencies, and refreshes the strict-FP32 performance atlas
+and verification snapshot.
+
+### Added
+
+- **TachyonOps package** `tachyon_ops` with `tachyon_ops.__version__ == "0.2.0"`, brand/version metadata and naming
+  helpers in `tachyon_ops/naming.py` (`BRAND_NAME`, `BRAND_NAME_ZH`, `PACKAGE_NAME`, `REPO_NAME`, `OP_PREFIX`,
+  `prefix_op_name`, `strip_op_prefix`, `is_prefixed_op_name`).
+- **Packaging** via `pyproject.toml` (setuptools): builds `dist/tachyon_ops-0.2.0-py3-none-any.whl` with runtime
+  dependencies declared in the wheel metadata (`torch>=2.0`, `tilelang>=0.1.16`, `numpy>=1.24`), so
+  `pip install dist/tachyon_ops-0.2.0-py3-none-any.whl` installs them automatically. Optional `bench`/`dev` extras
+  provide `matplotlib>=3.7` and `pillow>=9` for the performance scripts. Adds the `tachyon-ops` console script
+  (`tachyon-ops --list` lists the 705 canonical operators).
+- **`CHANGELOG.md`** (this file) and an **Installation** section in `README.md` / `README_zh.md` covering wheel install,
+  editable/dev install (`pip install -e .`), version check, plotting extras and the `tachyon-ops` CLI.
+- **Lazy operator loading**: `tachyon_ops.list_names()`, `get_case()`, `all_cases()` and `run_op()` load the 705
+  operator cases on first use, so the wheel works with a plain `import tachyon_ops`.
+- **Refreshed performance atlas** from the latest strict-FP32 runs on NVIDIA RTX A5000:
+  - Tuned suite (`performance/results.json`, 54 measurements, 2026-12-31 11:02:27 +0800): `tachyon_mm` 1.00–1.21×
+    (1.21 / 1.00 / 1.01 / 1.08 / 1.10×; 14.17 vs 13.12 TFLOPS at 1024³), `tachyon_bmm` 1.18–4.16×, `tachyon_conv2d`
+    1.44 / 1.18 / 1.21× at BS=1/2/4 and 0.87 / 0.84× at BS=8/16, `tachyon_native_layer_norm` 1.60–2.32×, `tachyon_sum`
+    1.01–1.50× (1198 GB/s at 4K rows), `tachyon_fft_fft` 18/18 points faster (1.02–1.47×), elementwise
+    `tachyon_add`/`tachyon_gelu`/`tachyon_exp` 0.94–1.04× parity.
+  - All-operator canonical regression (`performance/all_ops_results.json`, 705 operators, 2026-12-31 11:04:20 +0800):
+    578 comparable, **422 faster (73.0%)**, 24 exact ties and 132 slower (156 not faster in total); geomean **1.26×**
+    (1.2591), median **1.14×** (1.1351); 556 CUDA-graph timed and 22 wall-clock timed (9 wins / 13 losses, median 0.77×); 127 excluded (49 host/meta,
+    63 special CPU references, 14 other CPU references, 1 shape-mutating op).
+  - All seven charts regenerated with TachyonOps titles and canonical `tachyon_*` labels; `performance/README.md`
+    rewritten from the fresh JSON snapshots (methodology, per-family tables, all-ops breakdown, limitations, files table).
+- **Documentation** updates: rebranded `README.md` and `README_zh.md`; refreshed `docs/DEV_GUIDE.md`; TachyonOps
+  0.2.0 notes and `tachyon_*` examples in `docs/TileLang算子编写范式.md` and `docs/AscendC算子编写范式.md`; local
+  generated docs (`VERIFICATION.md`, `OPERATOR_CATALOG.md`, `OPS.md`) updated with TachyonOps headers and the
+  ATen → `tachyon_<op>` mapping.
+
+### Changed
+
+- **Brand**: TileLang Operators → **TachyonOps** (English) / **超光算子库** (Chinese).
+- **Repository**: renamed to <https://github.com/Zmang-Tech/tilelang-tachyon-ops> (branch `ops-v001`, tag `v0.2.0`).
+- **Operator names**: all 705 registered operators now use canonical `tachyon_<op>` names in the registry, manifest,
+  runner output, generated entrypoints and performance records (e.g. `tachyon_add`, `tachyon_mm`, `tachyon_bmm`,
+  `tachyon_conv2d`, `tachyon_native_layer_norm`, `tachyon_sum`, `tachyon_fft_fft`, `tachyon_logsumexp`). ATen/PyTorch
+  names without the prefix remain the reference/base names; bare names are accepted as convenience aliases in
+  `get_case`, `run_op` and `--ops`, while canonical docs/API use `tachyon_<op>`.
+- **Per-operator entrypoints**: `src/<op>/<op>.py` → `src/tachyon_<op>/tachyon_<op>.py`; `src/<op>/test_<op>.py` →
+  `src/tachyon_<op>/test_tachyon_<op>.py`.
+- **Build artifacts**: `build/<op>/<backend>/<op>.{cu,so}` → `build/tachyon_<op>/<backend>/tachyon_<op>.{cu,so}`
+  (plus `tachyon_<op>_host.c`, `kernel_meta.json`, and the `build/tachyon_<op>/test_tachyon_<op>` launcher).
+- **Runner/CLI**: `python -m tachyon_ops.runner --ops tachyon_add --backend both`; `tachyon-ops` is the console entry
+  point for the same runner.
+- **Performance narrative**: numbers in READMEs and chart notes now come from the 2026-12-31 11:02 tuned snapshot and
+  11:04 all-ops snapshot; elementwise parity is 0.94–1.04×, FFT is 18/18 wins (1.02–1.47×), and `tachyon_conv2d` at
+  BS=8/16 is 0.87 / 0.84×. Limitations now also note the isolated `tachyon_acos_` canonical outlier (0.16×),
+  `tachyon_stack` (0.75×), `tachyon_fft_rfft` (0.87×), linalg (20/21 wins) and matmul (16/17; `tachyon_addmm_` tie).
+
+### Verification
+
+- CUDA numeric verification: **705 / 705 PASS** on NVIDIA RTX A5000 (sm_86) against PyTorch 2.11 ATen references.
+- CANN source-lowering verification: **705 / 705 PASS** (`target=ascend`, all device kernels; NPU execution available
+  via `./test_ops.sh --backend cann --cann-mode run` on an Ascend host with `torch_npu`).
+- Compile verification: **705 / 705 PASS** on both backends (CUDA `.so` + host/device source; AscendC `.cu` sources),
+  12–35 s with 8 shards warm/cold.
+- Coverage: 705 operators in 12 families (656 TileLang device-kernel operators + 49 host/meta operators).
+
+### Migration notes
+
+- Replace `tilelang_ops` imports with `tachyon_ops`; `from tachyon_ops.registry import get_case, run_op` and
+  `import tachyon_ops` are sufficient (lazy loading).
+- Prefer canonical `tachyon_<op>` names in scripts and configs. Bare ATen names (e.g. `add`) still resolve via the alias
+  path; per-op directories and build artifacts use the prefixed names.
+- Install with `pip install dist/tachyon_ops-0.2.0-py3-none-any.whl` (dependencies resolved automatically) or
+  `pip install -e .`; for the performance scripts also install the plotting extras (`pip install -e ".[bench]"` or
+  `pip install matplotlib Pillow`).
+
+## Earlier snapshots
+
+This is the first public TachyonOps-branded release. Earlier `ops-v001` previews under the previous project name are
+superseded by 0.2.0.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark tuned/common TileLang operators on CUDA and record performance/precision data.
+"""Benchmark tuned/common TachyonOps operators on CUDA and record performance/precision data.
 
 Timing uses CUDA graph capture + replay (CUDA events, GPU kernel time) so Python/host
 launch overhead is excluded and both the TileLang operator and its PyTorch/ATen
@@ -25,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from tachyon_ops.naming import strip_op_prefix  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
@@ -127,7 +129,7 @@ def _precision(actual, expected):
 def _elementwise(op, sizes):
     out = []
     for n in sizes:
-        if op == "add":
+        if strip_op_prefix(op) == "add":
             cfg = {"in_shapes": [[n], [n]], "out_shape": [n]}
             bytes_ = 3 * n * 4
         else:
@@ -141,7 +143,7 @@ def _elementwise(op, sizes):
 def _mm_sizes(sizes):
     recs = []
     for s in sizes:
-        recs.append({"op": "mm", "series": "mm", "x": s, "x_label": "Matrix size M=N=K",
+        recs.append({"op": "tachyon_mm", "series": "mm", "x": s, "x_label": "Matrix size M=N=K",
                      "config": {"m": s, "k": s, "n": s}, "flops": 2 * s ** 3, "bytes": None})
     return recs
 
@@ -149,7 +151,7 @@ def _mm_sizes(sizes):
 def _bmm_batches(batches, m=128, k=128, n=128):
     recs = []
     for b in batches:
-        recs.append({"op": "bmm", "series": "bmm", "x": b, "x_label": "Batch size BS",
+        recs.append({"op": "tachyon_bmm", "series": "bmm", "x": b, "x_label": "Batch size BS",
                      "config": {"b": b, "m": m, "k": k, "n": n},
                      "flops": 2 * b * m * n * k, "bytes": None})
     return recs
@@ -168,7 +170,7 @@ def _conv_batches(batches, c=32, h=32, w=32, k=3):
             "groups": 1,
             "out_shape": [n, c, h, w],
         }
-        recs.append({"op": "conv2d", "series": "conv2d", "x": n, "x_label": "Batch size BS",
+        recs.append({"op": "tachyon_conv2d", "series": "conv2d", "x": n, "x_label": "Batch size BS",
                      "config": cfg, "flops": 2 * n * c * h * w * (c * k * k), "bytes": None})
     return recs
 
@@ -176,7 +178,7 @@ def _conv_batches(batches, c=32, h=32, w=32, k=3):
 def _layer_norm_batches(batches, seq=128, dim=256):
     recs = []
     for b in batches:
-        recs.append({"op": "native_layer_norm", "series": "layer_norm", "x": b, "x_label": "Batch size BS",
+        recs.append({"op": "tachyon_native_layer_norm", "series": "layer_norm", "x": b, "x_label": "Batch size BS",
                      "config": {"input_shape": [b, seq, dim], "normalized_shape": [dim]},
                      "flops": None, "bytes": (2 * b * seq * dim + 2 * dim) * 4})
     return recs
@@ -188,7 +190,7 @@ def _sum_rows(rows, cols=256):
         cfg = {"shape": [r, cols], "in_shapes": [[r, cols]], "out_shapes": [[r]],
                "out_dtypes": ["float32"], "dims": [1], "keepdim": False,
                "work": r, "threads": 256}
-        recs.append({"op": "sum", "series": "sum", "x": r, "x_label": "Rows (cols=256)",
+        recs.append({"op": "tachyon_sum", "series": "sum", "x": r, "x_label": "Rows (cols=256)",
                      "config": cfg, "flops": None, "bytes": (r * cols + r) * 4})
     return recs
 
@@ -198,7 +200,7 @@ def _fft_sizes(sizes, batches=(4, 32, 128)):
     for batch in batches:
         for n in sizes:
             # complex64 I/O: 2 * (re+im) float32 values per element in and out = 16 bytes/elem.
-            recs.append({"op": "fft_fft", "series": "fft", "x": n, "x_label": "FFT length N",
+            recs.append({"op": "tachyon_fft_fft", "series": "fft", "x": n, "x_label": "FFT length N",
                          "batch": batch, "config": {"in_shape": [batch, n]},
                          "flops": None, "bytes": 2 * batch * n * 8})
     return recs
@@ -207,9 +209,9 @@ def _fft_sizes(sizes, batches=(4, 32, 128)):
 def workloads(quick=False):
     elem_sizes = [1 << 20, 4 << 20, 16 << 20, 64 << 20] if not quick else [1 << 20, 16 << 20]
     recs = []
-    recs += _elementwise("add", elem_sizes)
-    recs += _elementwise("gelu", elem_sizes)
-    recs += _elementwise("exp", elem_sizes)
+    recs += _elementwise("tachyon_add", elem_sizes)
+    recs += _elementwise("tachyon_gelu", elem_sizes)
+    recs += _elementwise("tachyon_exp", elem_sizes)
     recs += _mm_sizes([128, 256, 384, 512, 1024] if not quick else [128, 256, 512])
     recs += _bmm_batches([1, 2, 4, 8, 16] if not quick else [2, 8])
     recs += _conv_batches([1, 2, 4, 8, 16] if not quick else [2, 8])
@@ -222,7 +224,7 @@ def workloads(quick=False):
 
 # Mark one representative workload per operator for the precision chart.
 def _is_precision_pick(spec):
-    op = spec["op"]
+    op = strip_op_prefix(spec["op"])
     x = spec["x"]
     if op in ("add", "gelu", "exp"):
         return x == (1 << 20)
@@ -242,7 +244,7 @@ def _is_precision_pick(spec):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Benchmark tuned/common TileLang operators on CUDA")
+    parser = argparse.ArgumentParser(description="Benchmark tuned/common TachyonOps operators on CUDA")
     parser.add_argument("--quick", action="store_true", help="smaller workload set for smoke tests")
     parser.add_argument("--output", default=str(HERE / "results.json"))
     parser.add_argument("--iters", type=int, default=30)
@@ -251,9 +253,9 @@ def main():
 
     _quiet_tilelang()
     import tilelang
-    import tilelang_ops.ops  # noqa: F401
-    from tilelang_ops.common import clone_inputs
-    from tilelang_ops.registry import get_case
+    import tachyon_ops.ops  # noqa: F401
+    from tachyon_ops.common import clone_inputs
+    from tachyon_ops.registry import get_case
 
     if not torch.cuda.is_available():
         raise SystemExit("CUDA GPU is required for benchmarking")
@@ -266,6 +268,10 @@ def main():
     torch.backends.cudnn.benchmark = True
     props = torch.cuda.get_device_properties(0)
     meta = {
+        "brand": "TachyonOps",
+        "brand_zh": "超光算子库",
+        "package": "tachyon_ops",
+        "version": getattr(__import__("tachyon_ops"), "__version__", "unknown"),
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S %z"),
         "gpu": torch.cuda.get_device_name(0),
         "gpu_memory_gb": round(props.total_memory / 1e9, 1),

@@ -147,7 +147,7 @@ def _input_shapes(inputs):
 
 def _make_and_check(case, device):
     """Run one correctness pass; return (cfg, inputs, skip_reason)."""
-    from tilelang_ops.common import clone_inputs
+    from tachyon_ops.common import clone_inputs
 
     cfg = dict(case.config)
     torch.manual_seed(0)
@@ -170,7 +170,7 @@ def _make_and_check(case, device):
 
 
 def _bench_graph(case, cfg, inputs, graph_iters=20, graph_rounds=3):
-    from tilelang_ops.common import clone_inputs
+    from tachyon_ops.common import clone_inputs
 
     g_tl = g_ref = None
     try:
@@ -187,7 +187,7 @@ def _bench_graph(case, cfg, inputs, graph_iters=20, graph_rounds=3):
 
 
 def _bench_wall(case, cfg, inputs):
-    from tilelang_ops.common import clone_inputs
+    from tachyon_ops.common import clone_inputs
 
     tl_inputs = clone_inputs(inputs)
     ref_inputs = clone_inputs(inputs)
@@ -250,7 +250,7 @@ def summarize(meta, records):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Canonical-config performance regression for all operators")
+    parser = argparse.ArgumentParser(description="TachyonOps canonical-config performance regression for all operators")
     parser.add_argument("--ops", default="", help="comma-separated subset of operators")
     parser.add_argument("--output", default=str(HERE / "all_ops_results.json"))
     parser.add_argument("--resume", action="store_true", help="load existing output and skip already recorded ops")
@@ -259,8 +259,8 @@ def main():
 
     _quiet_tilelang()
     import tilelang
-    import tilelang_ops.ops  # noqa: F401
-    from tilelang_ops.registry import CASES
+    import tachyon_ops.ops  # noqa: F401
+    from tachyon_ops.registry import CASES, resolve_op_name
 
     if not torch.cuda.is_available():
         raise SystemExit("CUDA GPU is required for benchmarking")
@@ -277,11 +277,18 @@ def main():
     names = sorted(CASES)
     if args.ops:
         wanted = [x.strip() for x in args.ops.split(",") if x.strip()]
-        names = [n for n in wanted if n in CASES]
+        unknown = [n for n in wanted if resolve_op_name(n) is None]
+        if unknown:
+            raise SystemExit(f"unknown operators: {unknown}")
+        names = sorted({resolve_op_name(n) for n in wanted})
     elif args.resume:
         names = [n for n in names if n not in existing]
     props = torch.cuda.get_device_properties(0)
     meta = {
+        "brand": "TachyonOps",
+        "brand_zh": "超光算子库",
+        "package": "tachyon_ops",
+        "version": getattr(__import__("tachyon_ops"), "__version__", "unknown"),
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S %z"),
         "gpu": torch.cuda.get_device_name(0),
         "compute_capability": f"sm_{props.major}{props.minor}",
